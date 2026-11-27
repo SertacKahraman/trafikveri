@@ -1,0 +1,100 @@
+{
+  "spark_eda_agg_sec": 21.34,
+  "plotting_8_figs_sec": 3.68,
+  "generated_figures": [
+    "report\\figures\\01_eda_csv_vs_parquet.png",
+    "report\\figures\\02_eda_monthly_volume_hours.png",
+    "report\\figures\\03_eda_hourly_weekday_vs_weekend.png",
+    "report\\figures\\04_eda_dow_hour_heatmap.png",
+    "report\\figures\\05_eda_season_timeslot.png",
+    "report\\figures\\06_eda_istanbul_spatial_map.png",
+    "report\\figures\\07_eda_top15_districts.png",
+    "report\\figures\\08_eda_fundamental_diagram.png"
+  ],
+  "weekday_peak_highlights": {
+    "slowest_hour": {
+      "hour": 18,
+      "avg_speed": 51.98,
+      "avg_vehicles": 162.59
+    },
+    "busiest_hour": {
+      "hour": 7,
+      "avg_speed": 56.43,
+      "avg_vehicles": 180.21
+    }
+  },
+  "fundamental_diagram_bins": [
+    {
+      "bin_id": 1,
+      "veh_bin": "1-10",
+      "rows": 2891333,
+      "avg_speed": 59.09,
+      "p25_speed": 37,
+      "p75_speed": 80
+    },
+    {
+      "bin_id": 2,
+      "veh_bin": "11-25",
+      "rows": 2984315,
+      "avg_speed": 57.26,
+      "p25_speed": 34,
+      "p75_speed": 80
+    },
+    {
+      "bin_id": 3,
+      "veh_bin": "26-50",
+      "rows": 3313436,
+      "avg_speed": 56.24,
+      "p25_speed": 32,
+      "p75_speed": 81
+    },
+    {
+      "bin_id": 4,
+      "veh_bin": "51-100",
+      "rows": 3928644,
+      "avg_speed": 54.67,
+      "p25_speed": 29,
+      "p75_speed": 80
+    },
+    {
+      "bin_id": 5,
+      "veh_bin": "101-150",
+      "rows": 2220837,
+      "avg_speed": 55.53,
+      "p25_speed": 29,
+      "p75_speed": 83
+    },
+    {
+      "bin_id": 6,
+      "veh_bin": "151-200",
+      "rows": 1328354,
+      "avg_speed": 57.93,
+      "p25_speed": 32,
+      "p75_speed": 84
+    },
+    {
+      "bin_id": 7,
+      "veh_bin": "201-300",
+      "rows": 1568835,
+      "avg_speed": 59.76,
+      "p25_speed": 38,
+      "p75_speed": 84
+    },
+    {
+      "bin_id": 8,
+      "veh_bin": "301-450",
+      "rows": 956381,
+      "avg_speed": 56.62,
+      "p25_speed": 38,
+      "p75_speed": 73
+    },
+    {
+      "bin_id": 9,
+      "veh_bin": "450+",
+      "rows": 695148,
+      "avg_speed": 47.35,
+      "p25_speed": 34,
+      "p75_speed": 58
+    }
+  ]
+}

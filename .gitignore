@@ -1,0 +1,19 @@
+# Python & sanal ortam
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Buyuk ham ve islenmis veri dosyalari (GitHub 100 MB limiti)
+# Diger ekip uyeleri: scripts/download_ibb_traffic.ps1 ile ham veriyi indirebilir
+data/raw/
+data/processed/
+
+# Windows lokal Hadoop/Spark binary araclari
+tools/hadoop/
+
+# Sistem ve IDE dosyalari
+.DS_Store
+Thumbs.db
+*.log
+.vscode/

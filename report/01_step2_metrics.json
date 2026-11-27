@@ -1,0 +1,127 @@
+{
+  "write_engine": "PySpark",
+  "csv_size_mb": 1475.59,
+  "parquet_size_mb": 137.95,
+  "compression_ratio_pct": 90.65,
+  "size_reduction_x": 10.7,
+  "conversion_sec": 17.11,
+  "total_rows_csv": 19887283,
+  "total_rows_parquet": 19887283,
+  "benchmarks": {
+    "full_count": {
+      "csv_sec": 1.07,
+      "parquet_sec": 0.59,
+      "speedup_x": 1.81
+    },
+    "columnar_groupby": {
+      "csv_sec": 5.05,
+      "parquet_sec": 1.54,
+      "speedup_x": 3.28
+    },
+    "single_month_filter_2025_01": {
+      "csv_sec": 3.94,
+      "parquet_sec": 0.2,
+      "speedup_x": 19.7,
+      "rows_csv": 1763963,
+      "rows_parquet": 1763963
+    }
+  },
+  "monthly_summary": [
+    {
+      "year_month": "2024-02",
+      "rows": 1597848,
+      "unique_hours": 673,
+      "unique_geohashes": 2458,
+      "avg_speed": 55.96,
+      "avg_vehicles": 113.5
+    },
+    {
+      "year_month": "2024-03",
+      "rows": 1745209,
+      "unique_hours": 733,
+      "unique_geohashes": 2457,
+      "avg_speed": 56.38,
+      "avg_vehicles": 112.8
+    },
+    {
+      "year_month": "2024-04",
+      "rows": 1613448,
+      "unique_hours": 711,
+      "unique_geohashes": 2458,
+      "avg_speed": 57.42,
+      "avg_vehicles": 105.54
+    },
+    {
+      "year_month": "2024-05",
+      "rows": 1659879,
+      "unique_hours": 696,
+      "unique_geohashes": 2459,
+      "avg_speed": 56.47,
+      "avg_vehicles": 130.5
+    },
+    {
+      "year_month": "2024-06",
+      "rows": 1546301,
+      "unique_hours": 648,
+      "unique_geohashes": 2457,
+      "avg_speed": 57.6,
+      "avg_vehicles": 101.74
+    },
+    {
+      "year_month": "2024-07",
+      "rows": 1777494,
+      "unique_hours": 744,
+      "unique_geohashes": 2459,
+      "avg_speed": 56.82,
+      "avg_vehicles": 109.36
+    },
+    {
+      "year_month": "2024-08",
+      "rows": 1720457,
+      "unique_hours": 721,
+      "unique_geohashes": 2457,
+      "avg_speed": 57.01,
+      "avg_vehicles": 104.17
+    },
+    {
+      "year_month": "2024-09",
+      "rows": 1716507,
+      "unique_hours": 720,
+      "unique_geohashes": 2460,
+      "avg_speed": 56.57,
+      "avg_vehicles": 109.81
+    },
+    {
+      "year_month": "2024-10",
+      "rows": 1769643,
+      "unique_hours": 744,
+      "unique_geohashes": 2458,
+      "avg_speed": 56.41,
+      "avg_vehicles": 113.86
+    },
+    {
+      "year_month": "2024-11",
+      "rows": 1710138,
+      "unique_hours": 720,
+      "unique_geohashes": 2458,
+      "avg_speed": 55.89,
+      "avg_vehicles": 101.55
+    },
+    {
+      "year_month": "2024-12",
+      "rows": 1266396,
+      "unique_hours": 533,
+      "unique_geohashes": 2457,
+      "avg_speed": 55.3,
+      "avg_vehicles": 99.95
+    },
+    {
+      "year_month": "2025-01",
+      "rows": 1763963,
+      "unique_hours": 744,
+      "unique_geohashes": 2458,
+      "avg_speed": 56.18,
+      "avg_vehicles": 88.96
+    }
+  ]
+}

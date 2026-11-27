@@ -1,0 +1,153 @@
+{
+  "input_size_mb": 137.95,
+  "output_size_mb": 149.48,
+  "added_columns": [
+    "year",
+    "month",
+    "day",
+    "hour",
+    "day_of_week",
+    "day_name",
+    "is_weekend",
+    "season",
+    "time_slot"
+  ],
+  "total_columns": 18,
+  "total_rows": 19887283,
+  "enrichment_write_sec": 17.75,
+  "summary_queries_sec": 4.87,
+  "null_checks": {
+    "year": 0,
+    "month": 0,
+    "day": 0,
+    "hour": 0,
+    "day_of_week": 0,
+    "day_name": 0,
+    "is_weekend": 0,
+    "season": 0,
+    "time_slot": 0
+  },
+  "by_time_slot": [
+    {
+      "time_slot": "Aksam Pik (16-20)",
+      "rows": 4154245,
+      "avg_speed": 54.21,
+      "avg_vehicles": 132.39
+    },
+    {
+      "time_slot": "Gunduz (10-15)",
+      "rows": 5079574,
+      "avg_speed": 54.55,
+      "avg_vehicles": 133.08
+    },
+    {
+      "time_slot": "Sabah Pik (06-09)",
+      "rows": 3358676,
+      "avg_speed": 57.01,
+      "avg_vehicles": 141.41
+    },
+    {
+      "time_slot": "Aksam (21-23)",
+      "rows": 2439421,
+      "avg_speed": 57.22,
+      "avg_vehicles": 89.76
+    },
+    {
+      "time_slot": "Gece (00-05)",
+      "rows": 4855367,
+      "avg_speed": 59.85,
+      "avg_vehicles": 45.99
+    }
+  ],
+  "by_weekend": [
+    {
+      "is_weekend": false,
+      "rows": 14276916,
+      "avg_speed": 55.98,
+      "avg_vehicles": 117.5
+    },
+    {
+      "is_weekend": true,
+      "rows": 5610367,
+      "avg_speed": 57.89,
+      "avg_vehicles": 83.01
+    }
+  ],
+  "by_season": [
+    {
+      "season": "Kis",
+      "rows": 4628207,
+      "avg_speed": 55.86,
+      "avg_vehicles": 100.44
+    },
+    {
+      "season": "Sonbahar",
+      "rows": 5196288,
+      "avg_speed": 56.29,
+      "avg_vehicles": 108.47
+    },
+    {
+      "season": "Ilkbahar",
+      "rows": 5018536,
+      "avg_speed": 56.74,
+      "avg_vehicles": 116.32
+    },
+    {
+      "season": "Yaz",
+      "rows": 5044252,
+      "avg_speed": 57.12,
+      "avg_vehicles": 105.26
+    }
+  ],
+  "by_day_of_week": [
+    {
+      "day_of_week": 1,
+      "day_name": "Pazartesi",
+      "rows": 2772542,
+      "avg_speed": 56.36,
+      "avg_vehicles": 115.29
+    },
+    {
+      "day_of_week": 2,
+      "day_name": "Sali",
+      "rows": 2840069,
+      "avg_speed": 56.05,
+      "avg_vehicles": 115.89
+    },
+    {
+      "day_of_week": 3,
+      "day_name": "Carsamba",
+      "rows": 2775551,
+      "avg_speed": 55.98,
+      "avg_vehicles": 115.68
+    },
+    {
+      "day_of_week": 4,
+      "day_name": "Persembe",
+      "rows": 2941675,
+      "avg_speed": 55.83,
+      "avg_vehicles": 120.67
+    },
+    {
+      "day_of_week": 5,
+      "day_name": "Cuma",
+      "rows": 2947079,
+      "avg_speed": 55.68,
+      "avg_vehicles": 119.68
+    },
+    {
+      "day_of_week": 6,
+      "day_name": "Cumartesi",
+      "rows": 2797547,
+      "avg_speed": 56.65,
+      "avg_vehicles": 98.57
+    },
+    {
+      "day_of_week": 7,
+      "day_name": "Pazar",
+      "rows": 2812820,
+      "avg_speed": 59.13,
+      "avg_vehicles": 67.53
+    }
+  ]
+}

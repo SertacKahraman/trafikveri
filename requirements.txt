@@ -1,0 +1,7 @@
+pyspark
+pyarrow
+pandas
+matplotlib
+seaborn
+shapely
+requests
