@@ -1,64 +1,32 @@
 {
   "write_engine": "PySpark",
-  "csv_size_mb": 1475.59,
-  "parquet_size_mb": 137.95,
-  "compression_ratio_pct": 90.65,
-  "size_reduction_x": 10.7,
-  "conversion_sec": 17.11,
-  "total_rows_csv": 19887283,
-  "total_rows_parquet": 19887283,
+  "csv_size_mb": 775.1,
+  "parquet_size_mb": 67.87,
+  "compression_ratio_pct": 91.24,
+  "size_reduction_x": 11.42,
+  "conversion_sec": 14.29,
+  "total_rows_csv": 10240540,
+  "total_rows_parquet": 10240540,
   "benchmarks": {
     "full_count": {
-      "csv_sec": 1.07,
-      "parquet_sec": 0.59,
-      "speedup_x": 1.81
+      "csv_sec": 0.74,
+      "parquet_sec": 0.48,
+      "speedup_x": 1.54
     },
     "columnar_groupby": {
-      "csv_sec": 5.05,
-      "parquet_sec": 1.54,
-      "speedup_x": 3.28
+      "csv_sec": 3.15,
+      "parquet_sec": 1.21,
+      "speedup_x": 2.6
     },
-    "single_month_filter_2025_01": {
-      "csv_sec": 3.94,
-      "parquet_sec": 0.2,
-      "speedup_x": 19.7,
-      "rows_csv": 1763963,
-      "rows_parquet": 1763963
+    "single_month_filter_2024_11": {
+      "csv_sec": 2.09,
+      "parquet_sec": 0.18,
+      "speedup_x": 11.61,
+      "rows_csv": 1710138,
+      "rows_parquet": 1710138
     }
   },
   "monthly_summary": [
-    {
-      "year_month": "2024-02",
-      "rows": 1597848,
-      "unique_hours": 673,
-      "unique_geohashes": 2458,
-      "avg_speed": 55.96,
-      "avg_vehicles": 113.5
-    },
-    {
-      "year_month": "2024-03",
-      "rows": 1745209,
-      "unique_hours": 733,
-      "unique_geohashes": 2457,
-      "avg_speed": 56.38,
-      "avg_vehicles": 112.8
-    },
-    {
-      "year_month": "2024-04",
-      "rows": 1613448,
-      "unique_hours": 711,
-      "unique_geohashes": 2458,
-      "avg_speed": 57.42,
-      "avg_vehicles": 105.54
-    },
-    {
-      "year_month": "2024-05",
-      "rows": 1659879,
-      "unique_hours": 696,
-      "unique_geohashes": 2459,
-      "avg_speed": 56.47,
-      "avg_vehicles": 130.5
-    },
     {
       "year_month": "2024-06",
       "rows": 1546301,
@@ -106,22 +74,6 @@
       "unique_geohashes": 2458,
       "avg_speed": 55.89,
       "avg_vehicles": 101.55
-    },
-    {
-      "year_month": "2024-12",
-      "rows": 1266396,
-      "unique_hours": 533,
-      "unique_geohashes": 2457,
-      "avg_speed": 55.3,
-      "avg_vehicles": 99.95
-    },
-    {
-      "year_month": "2025-01",
-      "rows": 1763963,
-      "unique_hours": 744,
-      "unique_geohashes": 2458,
-      "avg_speed": 56.18,
-      "avg_vehicles": 88.96
     }
   ]
 }

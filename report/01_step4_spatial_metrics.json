@@ -1,38 +1,38 @@
 {
-  "unique_geohashes_12m": 2463,
+  "unique_geohashes_6m": 2462,
   "unique_geohash_5": 199,
   "unique_districts_matched": 38,
   "match_breakdown": {
-    "exact_polygon": 2290,
+    "exact_polygon": 2289,
     "nearest_coastal_or_bridge_le_3km": 131,
     "outside_istanbul_gt_3km": 42
   },
   "timings_sec": {
-    "extract_unique_geohashes": 5.73,
-    "shapely_spatial_join": 0.18,
-    "spark_broadcast_join_19_89M": 6.34
+    "extract_unique_geohashes": 4.99,
+    "shapely_spatial_join": 0.27,
+    "spark_broadcast_join_10_24M": 4.0
   },
   "by_side": [
     {
       "SIDE": "Avrupa",
-      "geohashes": 1518,
-      "rows": 12263188,
-      "avg_speed": 57.17,
-      "avg_vehicles": 100.03
+      "geohashes": 1517,
+      "rows": 6311848,
+      "avg_speed": 57.32,
+      "avg_vehicles": 98.8
     },
     {
       "SIDE": "Anadolu",
       "geohashes": 903,
-      "rows": 7291705,
-      "avg_speed": 54.95,
-      "avg_vehicles": 121.74
+      "rows": 3757664,
+      "avg_speed": 55.19,
+      "avg_vehicles": 121.34
     },
     {
       "SIDE": "Il Disi",
       "geohashes": 42,
-      "rows": 332390,
-      "avg_speed": 66.85,
-      "avg_vehicles": 86.73
+      "rows": 171028,
+      "avg_speed": 66.84,
+      "avg_vehicles": 87.86
     }
   ],
   "slowest_10_districts": [
@@ -40,123 +40,123 @@
       "DISTRICT": "Gaziosmanpaşa",
       "SIDE": "Avrupa",
       "geohashes": 18,
-      "rows": 150332,
-      "avg_speed": 26.47,
-      "avg_vehicles": 135.06
+      "rows": 77326,
+      "avg_speed": 26.61,
+      "avg_vehicles": 130.49
     },
     {
       "DISTRICT": "Güngören",
       "SIDE": "Avrupa",
       "geohashes": 12,
-      "rows": 100199,
-      "avg_speed": 26.94,
-      "avg_vehicles": 115.08
+      "rows": 51540,
+      "avg_speed": 27.24,
+      "avg_vehicles": 113.1
     },
     {
       "DISTRICT": "Şişli",
       "SIDE": "Avrupa",
       "geohashes": 20,
-      "rows": 167048,
-      "avg_speed": 30.06,
-      "avg_vehicles": 170.18
+      "rows": 85916,
+      "avg_speed": 30.16,
+      "avg_vehicles": 168.13
     },
     {
       "DISTRICT": "Kadıköy",
       "SIDE": "Anadolu",
       "geohashes": 51,
-      "rows": 423981,
-      "avg_speed": 30.42,
-      "avg_vehicles": 101.42
-    },
-    {
-      "DISTRICT": "Bahçelievler",
-      "SIDE": "Avrupa",
-      "geohashes": 31,
-      "rows": 258976,
-      "avg_speed": 31.67,
-      "avg_vehicles": 188.43
+      "rows": 218143,
+      "avg_speed": 30.7,
+      "avg_vehicles": 99.37
     },
     {
       "DISTRICT": "Beyoğlu",
       "SIDE": "Avrupa",
       "geohashes": 20,
-      "rows": 167005,
-      "avg_speed": 31.83,
-      "avg_vehicles": 132.33
+      "rows": 85912,
+      "avg_speed": 31.82,
+      "avg_vehicles": 132.11
+    },
+    {
+      "DISTRICT": "Bahçelievler",
+      "SIDE": "Avrupa",
+      "geohashes": 31,
+      "rows": 133181,
+      "avg_speed": 31.95,
+      "avg_vehicles": 183.58
     },
     {
       "DISTRICT": "Üsküdar",
       "SIDE": "Anadolu",
       "geohashes": 72,
-      "rows": 585662,
-      "avg_speed": 32.58,
-      "avg_vehicles": 77.71
+      "rows": 301296,
+      "avg_speed": 32.73,
+      "avg_vehicles": 75.91
     },
     {
       "DISTRICT": "Bağcılar",
       "SIDE": "Avrupa",
       "geohashes": 43,
-      "rows": 359129,
-      "avg_speed": 32.67,
-      "avg_vehicles": 203.44
+      "rows": 184715,
+      "avg_speed": 32.74,
+      "avg_vehicles": 199.48
     },
     {
       "DISTRICT": "Küçükçekmece",
       "SIDE": "Avrupa",
       "geohashes": 65,
-      "rows": 536668,
-      "avg_speed": 34.2,
-      "avg_vehicles": 98.05
+      "rows": 276062,
+      "avg_speed": 34.26,
+      "avg_vehicles": 94.94
     },
     {
       "DISTRICT": "Fatih",
       "SIDE": "Avrupa",
       "geohashes": 36,
-      "rows": 300374,
-      "avg_speed": 34.59,
-      "avg_vehicles": 85.99
+      "rows": 154529,
+      "avg_speed": 34.3,
+      "avg_vehicles": 84.65
     }
   ],
   "fastest_5_districts": [
     {
       "DISTRICT": "Büyükçekmece",
       "SIDE": "Avrupa",
-      "geohashes": 88,
-      "rows": 705585,
-      "avg_speed": 71.11,
-      "avg_vehicles": 89.94
+      "geohashes": 87,
+      "rows": 362592,
+      "avg_speed": 70.81,
+      "avg_vehicles": 90.29
     },
     {
       "DISTRICT": "Şile",
       "SIDE": "Anadolu",
       "geohashes": 53,
-      "rows": 383398,
-      "avg_speed": 77.88,
-      "avg_vehicles": 14.81
+      "rows": 201072,
+      "avg_speed": 78.07,
+      "avg_vehicles": 16.4
     },
     {
       "DISTRICT": "Silivri",
       "SIDE": "Avrupa",
       "geohashes": 244,
-      "rows": 1946281,
-      "avg_speed": 80.75,
-      "avg_vehicles": 39.95
+      "rows": 1003841,
+      "avg_speed": 80.7,
+      "avg_vehicles": 40.79
     },
     {
       "DISTRICT": "Çekmeköy",
       "SIDE": "Anadolu",
       "geohashes": 89,
-      "rows": 714099,
-      "avg_speed": 81.1,
-      "avg_vehicles": 93.84
+      "rows": 368595,
+      "avg_speed": 81.52,
+      "avg_vehicles": 94.73
     },
     {
       "DISTRICT": "Çatalca",
       "SIDE": "Avrupa",
       "geohashes": 116,
-      "rows": 923217,
-      "avg_speed": 81.59,
-      "avg_vehicles": 42.67
+      "rows": 475834,
+      "avg_speed": 81.93,
+      "avg_vehicles": 43.05
     }
   ],
   "busiest_10_districts_by_vehicles": [
@@ -164,81 +164,81 @@
       "DISTRICT": "Sultanbeyli",
       "SIDE": "Anadolu",
       "geohashes": 17,
-      "rows": 133767,
-      "avg_speed": 56.5,
-      "avg_vehicles": 237.23
+      "rows": 68806,
+      "avg_speed": 56.14,
+      "avg_vehicles": 238.66
     },
     {
       "DISTRICT": "Bağcılar",
       "SIDE": "Avrupa",
       "geohashes": 43,
-      "rows": 359129,
-      "avg_speed": 32.67,
-      "avg_vehicles": 203.44
-    },
-    {
-      "DISTRICT": "Bahçelievler",
-      "SIDE": "Avrupa",
-      "geohashes": 31,
-      "rows": 258976,
-      "avg_speed": 31.67,
-      "avg_vehicles": 188.43
+      "rows": 184715,
+      "avg_speed": 32.74,
+      "avg_vehicles": 199.48
     },
     {
       "DISTRICT": "Bayrampaşa",
       "SIDE": "Avrupa",
       "geohashes": 17,
-      "rows": 141989,
-      "avg_speed": 38.51,
-      "avg_vehicles": 187.89
+      "rows": 73029,
+      "avg_speed": 38.74,
+      "avg_vehicles": 185.45
+    },
+    {
+      "DISTRICT": "Bahçelievler",
+      "SIDE": "Avrupa",
+      "geohashes": 31,
+      "rows": 133181,
+      "avg_speed": 31.95,
+      "avg_vehicles": 183.58
     },
     {
       "DISTRICT": "Esenyurt",
       "SIDE": "Avrupa",
       "geohashes": 43,
-      "rows": 359118,
-      "avg_speed": 52.39,
-      "avg_vehicles": 183.94
-    },
-    {
-      "DISTRICT": "Kağıthane",
-      "SIDE": "Avrupa",
-      "geohashes": 24,
-      "rows": 200443,
-      "avg_speed": 36.31,
-      "avg_vehicles": 175.96
+      "rows": 184707,
+      "avg_speed": 52.68,
+      "avg_vehicles": 181.43
     },
     {
       "DISTRICT": "Sancaktepe",
       "SIDE": "Anadolu",
       "geohashes": 50,
-      "rows": 407868,
-      "avg_speed": 52.68,
-      "avg_vehicles": 175.35
+      "rows": 209816,
+      "avg_speed": 52.87,
+      "avg_vehicles": 175.7
     },
     {
-      "DISTRICT": "Avcılar",
+      "DISTRICT": "Kağıthane",
       "SIDE": "Avrupa",
-      "geohashes": 43,
-      "rows": 351754,
-      "avg_speed": 39.01,
-      "avg_vehicles": 171.11
-    },
-    {
-      "DISTRICT": "Şişli",
-      "SIDE": "Avrupa",
-      "geohashes": 20,
-      "rows": 167048,
-      "avg_speed": 30.06,
-      "avg_vehicles": 170.18
+      "geohashes": 24,
+      "rows": 103099,
+      "avg_speed": 36.56,
+      "avg_vehicles": 172.38
     },
     {
       "DISTRICT": "Pendik",
       "SIDE": "Anadolu",
       "geohashes": 98,
-      "rows": 804192,
-      "avg_speed": 61.13,
-      "avg_vehicles": 168.73
+      "rows": 413913,
+      "avg_speed": 61.25,
+      "avg_vehicles": 169.49
+    },
+    {
+      "DISTRICT": "Avcılar",
+      "SIDE": "Avrupa",
+      "geohashes": 43,
+      "rows": 180842,
+      "avg_speed": 38.93,
+      "avg_vehicles": 168.27
+    },
+    {
+      "DISTRICT": "Şişli",
+      "SIDE": "Avrupa",
+      "geohashes": 20,
+      "rows": 85916,
+      "avg_speed": 30.16,
+      "avg_vehicles": 168.13
     }
   ],
   "all_districts": [
@@ -246,313 +246,313 @@
       "DISTRICT": "Gaziosmanpaşa",
       "SIDE": "Avrupa",
       "geohashes": 18,
-      "rows": 150332,
-      "avg_speed": 26.47,
-      "avg_vehicles": 135.06
+      "rows": 77326,
+      "avg_speed": 26.61,
+      "avg_vehicles": 130.49
     },
     {
       "DISTRICT": "Güngören",
       "SIDE": "Avrupa",
       "geohashes": 12,
-      "rows": 100199,
-      "avg_speed": 26.94,
-      "avg_vehicles": 115.08
+      "rows": 51540,
+      "avg_speed": 27.24,
+      "avg_vehicles": 113.1
     },
     {
       "DISTRICT": "Şişli",
       "SIDE": "Avrupa",
       "geohashes": 20,
-      "rows": 167048,
-      "avg_speed": 30.06,
-      "avg_vehicles": 170.18
+      "rows": 85916,
+      "avg_speed": 30.16,
+      "avg_vehicles": 168.13
     },
     {
       "DISTRICT": "Kadıköy",
       "SIDE": "Anadolu",
       "geohashes": 51,
-      "rows": 423981,
-      "avg_speed": 30.42,
-      "avg_vehicles": 101.42
-    },
-    {
-      "DISTRICT": "Bahçelievler",
-      "SIDE": "Avrupa",
-      "geohashes": 31,
-      "rows": 258976,
-      "avg_speed": 31.67,
-      "avg_vehicles": 188.43
+      "rows": 218143,
+      "avg_speed": 30.7,
+      "avg_vehicles": 99.37
     },
     {
       "DISTRICT": "Beyoğlu",
       "SIDE": "Avrupa",
       "geohashes": 20,
-      "rows": 167005,
-      "avg_speed": 31.83,
-      "avg_vehicles": 132.33
+      "rows": 85912,
+      "avg_speed": 31.82,
+      "avg_vehicles": 132.11
+    },
+    {
+      "DISTRICT": "Bahçelievler",
+      "SIDE": "Avrupa",
+      "geohashes": 31,
+      "rows": 133181,
+      "avg_speed": 31.95,
+      "avg_vehicles": 183.58
     },
     {
       "DISTRICT": "Üsküdar",
       "SIDE": "Anadolu",
       "geohashes": 72,
-      "rows": 585662,
-      "avg_speed": 32.58,
-      "avg_vehicles": 77.71
+      "rows": 301296,
+      "avg_speed": 32.73,
+      "avg_vehicles": 75.91
     },
     {
       "DISTRICT": "Bağcılar",
       "SIDE": "Avrupa",
       "geohashes": 43,
-      "rows": 359129,
-      "avg_speed": 32.67,
-      "avg_vehicles": 203.44
+      "rows": 184715,
+      "avg_speed": 32.74,
+      "avg_vehicles": 199.48
     },
     {
       "DISTRICT": "Küçükçekmece",
       "SIDE": "Avrupa",
       "geohashes": 65,
-      "rows": 536668,
-      "avg_speed": 34.2,
-      "avg_vehicles": 98.05
+      "rows": 276062,
+      "avg_speed": 34.26,
+      "avg_vehicles": 94.94
     },
     {
       "DISTRICT": "Fatih",
       "SIDE": "Avrupa",
       "geohashes": 36,
-      "rows": 300374,
-      "avg_speed": 34.59,
-      "avg_vehicles": 85.99
+      "rows": 154529,
+      "avg_speed": 34.3,
+      "avg_vehicles": 84.65
     },
     {
       "DISTRICT": "Ataşehir",
       "SIDE": "Anadolu",
       "geohashes": 47,
-      "rows": 391805,
-      "avg_speed": 35.58,
-      "avg_vehicles": 153.51
+      "rows": 201489,
+      "avg_speed": 35.91,
+      "avg_vehicles": 151.03
     },
     {
       "DISTRICT": "Beşiktaş",
       "SIDE": "Avrupa",
       "geohashes": 37,
-      "rows": 308619,
-      "avg_speed": 36.24,
-      "avg_vehicles": 125.74
+      "rows": 158781,
+      "avg_speed": 36.25,
+      "avg_vehicles": 123.71
     },
     {
       "DISTRICT": "Kağıthane",
       "SIDE": "Avrupa",
       "geohashes": 24,
-      "rows": 200443,
-      "avg_speed": 36.31,
-      "avg_vehicles": 175.96
+      "rows": 103099,
+      "avg_speed": 36.56,
+      "avg_vehicles": 172.38
     },
     {
       "DISTRICT": "Zeytinburnu",
       "SIDE": "Avrupa",
       "geohashes": 20,
-      "rows": 166951,
-      "avg_speed": 36.82,
-      "avg_vehicles": 136.16
+      "rows": 85878,
+      "avg_speed": 36.97,
+      "avg_vehicles": 132.1
     },
     {
       "DISTRICT": "Ümraniye",
       "SIDE": "Anadolu",
       "geohashes": 78,
-      "rows": 650054,
-      "avg_speed": 37.79,
-      "avg_vehicles": 158.18
+      "rows": 334346,
+      "avg_speed": 38.09,
+      "avg_vehicles": 156.56
     },
     {
       "DISTRICT": "Bayrampaşa",
       "SIDE": "Avrupa",
       "geohashes": 17,
-      "rows": 141989,
-      "avg_speed": 38.51,
-      "avg_vehicles": 187.89
+      "rows": 73029,
+      "avg_speed": 38.74,
+      "avg_vehicles": 185.45
     },
     {
       "DISTRICT": "Avcılar",
       "SIDE": "Avrupa",
       "geohashes": 43,
-      "rows": 351754,
-      "avg_speed": 39.01,
-      "avg_vehicles": 171.11
+      "rows": 180842,
+      "avg_speed": 38.93,
+      "avg_vehicles": 168.27
     },
     {
       "DISTRICT": "Maltepe",
       "SIDE": "Anadolu",
       "geohashes": 81,
-      "rows": 643993,
-      "avg_speed": 40.79,
-      "avg_vehicles": 92.61
+      "rows": 331526,
+      "avg_speed": 41.05,
+      "avg_vehicles": 92.05
     },
     {
       "DISTRICT": "Sultangazi",
       "SIDE": "Avrupa",
       "geohashes": 31,
-      "rows": 258577,
-      "avg_speed": 40.98,
-      "avg_vehicles": 115.55
+      "rows": 133007,
+      "avg_speed": 41.3,
+      "avg_vehicles": 113.2
     },
     {
       "DISTRICT": "Bakırköy",
       "SIDE": "Avrupa",
       "geohashes": 48,
-      "rows": 399260,
-      "avg_speed": 42.05,
-      "avg_vehicles": 103.02
+      "rows": 205464,
+      "avg_speed": 42.04,
+      "avg_vehicles": 101.13
     },
     {
       "DISTRICT": "Kartal",
       "SIDE": "Anadolu",
       "geohashes": 48,
-      "rows": 400728,
+      "rows": 206135,
       "avg_speed": 43.99,
-      "avg_vehicles": 122.22
+      "avg_vehicles": 122.43
     },
     {
       "DISTRICT": "Beylikdüzü",
       "SIDE": "Avrupa",
       "geohashes": 17,
-      "rows": 132372,
-      "avg_speed": 46.25,
-      "avg_vehicles": 158.44
+      "rows": 68183,
+      "avg_speed": 46.56,
+      "avg_vehicles": 157.85
     },
     {
       "DISTRICT": "Esenler",
       "SIDE": "Avrupa",
       "geohashes": 29,
-      "rows": 242117,
-      "avg_speed": 47.27,
-      "avg_vehicles": 122.22
+      "rows": 124531,
+      "avg_speed": 47.56,
+      "avg_vehicles": 118.27
     },
     {
       "DISTRICT": "Sarıyer",
       "SIDE": "Avrupa",
       "geohashes": 154,
-      "rows": 1184551,
-      "avg_speed": 51.71,
-      "avg_vehicles": 60.95
+      "rows": 610126,
+      "avg_speed": 51.77,
+      "avg_vehicles": 60.24
     },
     {
       "DISTRICT": "Esenyurt",
       "SIDE": "Avrupa",
       "geohashes": 43,
-      "rows": 359118,
-      "avg_speed": 52.39,
-      "avg_vehicles": 183.94
+      "rows": 184707,
+      "avg_speed": 52.68,
+      "avg_vehicles": 181.43
     },
     {
       "DISTRICT": "Sancaktepe",
       "SIDE": "Anadolu",
       "geohashes": 50,
-      "rows": 407868,
-      "avg_speed": 52.68,
-      "avg_vehicles": 175.35
-    },
-    {
-      "DISTRICT": "Başakşehir",
-      "SIDE": "Avrupa",
-      "geohashes": 81,
-      "rows": 664261,
-      "avg_speed": 56.27,
-      "avg_vehicles": 132.43
+      "rows": 209816,
+      "avg_speed": 52.87,
+      "avg_vehicles": 175.7
     },
     {
       "DISTRICT": "Sultanbeyli",
       "SIDE": "Anadolu",
       "geohashes": 17,
-      "rows": 133767,
-      "avg_speed": 56.5,
-      "avg_vehicles": 237.23
+      "rows": 68806,
+      "avg_speed": 56.14,
+      "avg_vehicles": 238.66
+    },
+    {
+      "DISTRICT": "Başakşehir",
+      "SIDE": "Avrupa",
+      "geohashes": 81,
+      "rows": 341462,
+      "avg_speed": 56.52,
+      "avg_vehicles": 130.19
     },
     {
       "DISTRICT": "Pendik",
       "SIDE": "Anadolu",
       "geohashes": 98,
-      "rows": 804192,
-      "avg_speed": 61.13,
-      "avg_vehicles": 168.73
+      "rows": 413913,
+      "avg_speed": 61.25,
+      "avg_vehicles": 169.49
     },
     {
       "DISTRICT": "Eyüpsultan",
       "SIDE": "Avrupa",
       "geohashes": 133,
-      "rows": 1064654,
-      "avg_speed": 62.4,
-      "avg_vehicles": 137.95
+      "rows": 547202,
+      "avg_speed": 62.84,
+      "avg_vehicles": 135.82
     },
     {
       "DISTRICT": "Il Siniri Disi",
       "SIDE": "Il Disi",
       "geohashes": 42,
-      "rows": 332390,
-      "avg_speed": 66.85,
-      "avg_vehicles": 86.73
+      "rows": 171028,
+      "avg_speed": 66.84,
+      "avg_vehicles": 87.86
     },
     {
       "DISTRICT": "Arnavutköy",
       "SIDE": "Avrupa",
       "geohashes": 148,
-      "rows": 1173708,
-      "avg_speed": 68.21,
-      "avg_vehicles": 72.47
+      "rows": 604089,
+      "avg_speed": 68.68,
+      "avg_vehicles": 72.94
     },
     {
       "DISTRICT": "Beykoz",
       "SIDE": "Anadolu",
       "geohashes": 107,
-      "rows": 854132,
-      "avg_speed": 68.55,
-      "avg_vehicles": 93.35
+      "rows": 440070,
+      "avg_speed": 68.7,
+      "avg_vehicles": 93.4
     },
     {
       "DISTRICT": "Tuzla",
       "SIDE": "Anadolu",
       "geohashes": 112,
-      "rows": 898026,
-      "avg_speed": 68.78,
-      "avg_vehicles": 151.72
+      "rows": 462457,
+      "avg_speed": 69.0,
+      "avg_vehicles": 151.58
     },
     {
       "DISTRICT": "Büyükçekmece",
       "SIDE": "Avrupa",
-      "geohashes": 88,
-      "rows": 705585,
-      "avg_speed": 71.11,
-      "avg_vehicles": 89.94
+      "geohashes": 87,
+      "rows": 362592,
+      "avg_speed": 70.81,
+      "avg_vehicles": 90.29
     },
     {
       "DISTRICT": "Şile",
       "SIDE": "Anadolu",
       "geohashes": 53,
-      "rows": 383398,
-      "avg_speed": 77.88,
-      "avg_vehicles": 14.81
+      "rows": 201072,
+      "avg_speed": 78.07,
+      "avg_vehicles": 16.4
     },
     {
       "DISTRICT": "Silivri",
       "SIDE": "Avrupa",
       "geohashes": 244,
-      "rows": 1946281,
-      "avg_speed": 80.75,
-      "avg_vehicles": 39.95
+      "rows": 1003841,
+      "avg_speed": 80.7,
+      "avg_vehicles": 40.79
     },
     {
       "DISTRICT": "Çekmeköy",
       "SIDE": "Anadolu",
       "geohashes": 89,
-      "rows": 714099,
-      "avg_speed": 81.1,
-      "avg_vehicles": 93.84
+      "rows": 368595,
+      "avg_speed": 81.52,
+      "avg_vehicles": 94.73
     },
     {
       "DISTRICT": "Çatalca",
       "SIDE": "Avrupa",
       "geohashes": 116,
-      "rows": 923217,
-      "avg_speed": 81.59,
-      "avg_vehicles": 42.67
+      "rows": 475834,
+      "avg_speed": 81.93,
+      "avg_vehicles": 43.05
     }
   ]
 }

@@ -74,7 +74,9 @@ def main():
     csv_glob = str(RAW_DIR / "*_ibb_trafik.csv")
     csv_size_bytes = dir_size_bytes(RAW_DIR)
 
-    # 1. CSV -> Partitioned Parquet donusumu
+    # 1. CSV -> Partitioned Parquet donusumu (eski kalinti kalmamasi icin temiz basla)
+    if PARQUET_DIR.exists():
+        shutil.rmtree(PARQUET_DIR)
     t0 = time.perf_counter()
     write_engine = "PySpark"
     try:
@@ -137,20 +139,20 @@ def main():
     )
     pq_agg_sec = round(time.perf_counter() - t0, 2)
 
-    # 4. Benchmark 3: Partition Pruning (Tek Ay Filtresi: 2025-01)
+    # 4. Benchmark 3: Partition Pruning (Tek Ay Filtresi: 2024-11)
     t0 = time.perf_counter()
-    csv_jan_rows = (
+    csv_nov_rows = (
         spark.read.option("header", True).option("quote", '"')
         .schema(SCHEMA).csv(csv_glob)
-        .filter((F.col("DATE_TIME") >= "2025-01-01") & (F.col("DATE_TIME") < "2025-02-01"))
+        .filter((F.col("DATE_TIME") >= "2024-11-01") & (F.col("DATE_TIME") < "2024-12-01"))
         .count()
     )
     csv_filter_sec = round(time.perf_counter() - t0, 2)
 
     t0 = time.perf_counter()
-    pq_jan_rows = (
+    pq_nov_rows = (
         spark.read.parquet(str(PARQUET_DIR))
-        .filter(F.col("year_month") == "2025-01")
+        .filter(F.col("year_month") == "2024-11")
         .count()
     )
     pq_filter_sec = round(time.perf_counter() - t0, 2)
@@ -191,12 +193,12 @@ def main():
                 "parquet_sec": pq_agg_sec,
                 "speedup_x": round(csv_agg_sec / max(pq_agg_sec, 0.01), 2),
             },
-            "single_month_filter_2025_01": {
+            "single_month_filter_2024_11": {
                 "csv_sec": csv_filter_sec,
                 "parquet_sec": pq_filter_sec,
                 "speedup_x": round(csv_filter_sec / max(pq_filter_sec, 0.01), 2),
-                "rows_csv": csv_jan_rows,
-                "rows_parquet": pq_jan_rows,
+                "rows_csv": csv_nov_rows,
+                "rows_parquet": pq_nov_rows,
             },
         },
         "monthly_summary": monthly_summary,

@@ -1,6 +1,6 @@
 {
-  "input_size_mb": 137.95,
-  "output_size_mb": 149.48,
+  "input_size_mb": 67.87,
+  "output_size_mb": 70.13,
   "added_columns": [
     "year",
     "month",
@@ -13,9 +13,9 @@
     "time_slot"
   ],
   "total_columns": 18,
-  "total_rows": 19887283,
-  "enrichment_write_sec": 17.75,
-  "summary_queries_sec": 4.87,
+  "total_rows": 10240540,
+  "enrichment_write_sec": 12.18,
+  "summary_queries_sec": 3.66,
   "null_checks": {
     "year": 0,
     "month": 0,
@@ -30,67 +30,55 @@
   "by_time_slot": [
     {
       "time_slot": "Aksam Pik (16-20)",
-      "rows": 4154245,
-      "avg_speed": 54.21,
-      "avg_vehicles": 132.39
+      "rows": 2139507,
+      "avg_speed": 54.28,
+      "avg_vehicles": 131.09
     },
     {
       "time_slot": "Gunduz (10-15)",
-      "rows": 5079574,
-      "avg_speed": 54.55,
-      "avg_vehicles": 133.08
-    },
-    {
-      "time_slot": "Sabah Pik (06-09)",
-      "rows": 3358676,
-      "avg_speed": 57.01,
-      "avg_vehicles": 141.41
+      "rows": 2600018,
+      "avg_speed": 54.72,
+      "avg_vehicles": 131.23
     },
     {
       "time_slot": "Aksam (21-23)",
-      "rows": 2439421,
-      "avg_speed": 57.22,
-      "avg_vehicles": 89.76
+      "rows": 1263136,
+      "avg_speed": 57.04,
+      "avg_vehicles": 89.79
+    },
+    {
+      "time_slot": "Sabah Pik (06-09)",
+      "rows": 1729289,
+      "avg_speed": 57.43,
+      "avg_vehicles": 140.0
     },
     {
       "time_slot": "Gece (00-05)",
-      "rows": 4855367,
-      "avg_speed": 59.85,
-      "avg_vehicles": 45.99
+      "rows": 2508590,
+      "avg_speed": 60.14,
+      "avg_vehicles": 46.81
     }
   ],
   "by_weekend": [
     {
       "is_weekend": false,
-      "rows": 14276916,
-      "avg_speed": 55.98,
-      "avg_vehicles": 117.5
+      "rows": 7224780,
+      "avg_speed": 56.18,
+      "avg_vehicles": 116.58
     },
     {
       "is_weekend": true,
-      "rows": 5610367,
-      "avg_speed": 57.89,
-      "avg_vehicles": 83.01
+      "rows": 3015760,
+      "avg_speed": 57.94,
+      "avg_vehicles": 83.68
     }
   ],
   "by_season": [
-    {
-      "season": "Kis",
-      "rows": 4628207,
-      "avg_speed": 55.86,
-      "avg_vehicles": 100.44
-    },
     {
       "season": "Sonbahar",
       "rows": 5196288,
       "avg_speed": 56.29,
       "avg_vehicles": 108.47
-    },
-    {
-      "season": "Ilkbahar",
-      "rows": 5018536,
-      "avg_speed": 56.74,
-      "avg_vehicles": 116.32
     },
     {
       "season": "Yaz",
@@ -103,51 +91,51 @@
     {
       "day_of_week": 1,
       "day_name": "Pazartesi",
-      "rows": 2772542,
-      "avg_speed": 56.36,
-      "avg_vehicles": 115.29
+      "rows": 1485299,
+      "avg_speed": 56.64,
+      "avg_vehicles": 112.28
     },
     {
       "day_of_week": 2,
       "day_name": "Sali",
-      "rows": 2840069,
-      "avg_speed": 56.05,
-      "avg_vehicles": 115.89
+      "rows": 1430526,
+      "avg_speed": 56.29,
+      "avg_vehicles": 114.72
     },
     {
       "day_of_week": 3,
       "day_name": "Carsamba",
-      "rows": 2775551,
-      "avg_speed": 55.98,
-      "avg_vehicles": 115.68
+      "rows": 1416707,
+      "avg_speed": 56.08,
+      "avg_vehicles": 117.12
     },
     {
       "day_of_week": 4,
       "day_name": "Persembe",
-      "rows": 2941675,
-      "avg_speed": 55.83,
-      "avg_vehicles": 120.67
+      "rows": 1477147,
+      "avg_speed": 55.95,
+      "avg_vehicles": 119.9
     },
     {
       "day_of_week": 5,
       "day_name": "Cuma",
-      "rows": 2947079,
-      "avg_speed": 55.68,
-      "avg_vehicles": 119.68
+      "rows": 1415101,
+      "avg_speed": 55.94,
+      "avg_vehicles": 118.97
     },
     {
       "day_of_week": 6,
       "day_name": "Cumartesi",
-      "rows": 2797547,
-      "avg_speed": 56.65,
-      "avg_vehicles": 98.57
+      "rows": 1532611,
+      "avg_speed": 56.79,
+      "avg_vehicles": 98.27
     },
     {
       "day_of_week": 7,
       "day_name": "Pazar",
-      "rows": 2812820,
-      "avg_speed": 59.13,
-      "avg_vehicles": 67.53
+      "rows": 1483149,
+      "avg_speed": 59.12,
+      "avg_vehicles": 68.6
     }
   ]
 }

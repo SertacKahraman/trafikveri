@@ -1,6 +1,6 @@
 param(
-    [string]$StartMonth = "202402",
-    [string]$EndMonth = "202501",
+    [string]$StartMonth = "202406",
+    [string]$EndMonth = "202411",
     [string]$OutDir = "data\raw"
 )
 

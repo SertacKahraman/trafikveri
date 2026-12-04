@@ -110,7 +110,7 @@ def main():
             "SIDE": side,
             "MATCH_TYPE": match_type,
             "NEAREST_KM": nearest_km,
-            "OBS_COUNT_12M": int(row["obs_count"]),
+            "OBS_COUNT_6M": int(row["obs_count"]),
         })
 
     pdf_lookup = pd.DataFrame(lookup_records)
@@ -151,7 +151,7 @@ def main():
     broadcast_agg_sec = round(time.perf_counter() - t2, 2)
 
     metrics = {
-        "unique_geohashes_12m": len(lookup_records),
+        "unique_geohashes_6m": len(lookup_records),
         "unique_geohash_5": int(pdf_lookup["GEOHASH_5"].nunique()),
         "unique_districts_matched": int(pdf_lookup[pdf_lookup["DISTRICT"] != "Il Siniri Disi"]["DISTRICT"].nunique()),
         "match_breakdown": {
@@ -162,7 +162,7 @@ def main():
         "timings_sec": {
             "extract_unique_geohashes": extract_sec,
             "shapely_spatial_join": spatial_join_sec,
-            "spark_broadcast_join_19_89M": broadcast_agg_sec,
+            "spark_broadcast_join_10_24M": broadcast_agg_sec,
         },
         "by_side": by_side,
         "slowest_10_districts": by_district[:10],

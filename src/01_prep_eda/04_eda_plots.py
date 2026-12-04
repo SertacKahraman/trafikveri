@@ -38,9 +38,8 @@ plt.rcParams.update({
 })
 
 EXPECTED_HOURS = {
-    "2024-02": 696, "2024-03": 744, "2024-04": 720, "2024-05": 744,
-    "2024-06": 720, "2024-07": 744, "2024-08": 744, "2024-09": 720,
-    "2024-10": 744, "2024-11": 720, "2024-12": 744, "2025-01": 744,
+    "2024-06": 720, "2024-07": 744, "2024-08": 744,
+    "2024-09": 720, "2024-10": 744, "2024-11": 720,
 }
 
 
@@ -56,19 +55,19 @@ def plot_1_csv_vs_parquet(m2: dict) -> str:
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13, 5))
 
     # Sol: Disk boyutu
-    labels = ["Ham CSV\n(12 Dosya)", "Partitioned Parquet\n(Snappy)"]
+    labels = ["Ham CSV\n(6 Dosya)", "Partitioned Parquet\n(Snappy)"]
     sizes = [m2["csv_size_mb"], m2["parquet_size_mb"]]
     colors = ["#EF4444", "#10B981"]
     bars = ax1.bar(labels, sizes, color=colors, width=0.52, edgecolor="none")
-    ax1.set_title("Disk Boyutu Karşılaştırması (19,89M Satır)")
+    ax1.set_title("Disk Boyutu Karşılaştırması (10,24M Satır)")
     ax1.set_ylabel("Boyut (MB)")
     ax1.set_ylim(0, max(sizes) * 1.18)
     ax1.grid(axis="y", linestyle="--", alpha=0.4)
     for b, v in zip(bars, sizes):
-        ax1.text(b.get_x() + b.get_width() / 2, v + 25, f"{v:,.1f} MB", ha="center", fontweight="bold", fontsize=10.5)
+        ax1.text(b.get_x() + b.get_width() / 2, v + 15, f"{v:,.1f} MB", ha="center", fontweight="bold", fontsize=10.5)
     ax1.annotate(
         f"-%{m2['compression_ratio_pct']} sıkıştırma\n({m2['size_reduction_x']}× daha küçük)",
-        xy=(1, sizes[1] + 50), xytext=(0.45, sizes[0] * 0.62),
+        xy=(1, sizes[1] + 25), xytext=(0.45, sizes[0] * 0.62),
         arrowprops=dict(arrowstyle="->", color="#059669", lw=1.8),
         fontsize=10.5, fontweight="bold", color="#065F46",
         bbox=dict(boxstyle="round,pad=0.4", facecolor="#D1FAE5", edgecolor="#10B981")
@@ -76,10 +75,10 @@ def plot_1_csv_vs_parquet(m2: dict) -> str:
 
     # Sag: Sorgu hizlari
     bm = m2["benchmarks"]
-    q_labels = ["Tam Tarama\n(count)", "Kolon Agregasyon\n(groupBy GEOHASH)", "Tek Ay Filtresi\n(Partition Pruning)"]
-    csv_t = [bm["full_count"]["csv_sec"], bm["columnar_groupby"]["csv_sec"], bm["single_month_filter_2025_01"]["csv_sec"]]
-    pq_t = [bm["full_count"]["parquet_sec"], bm["columnar_groupby"]["parquet_sec"], bm["single_month_filter_2025_01"]["parquet_sec"]]
-    sp = [bm["full_count"]["speedup_x"], bm["columnar_groupby"]["speedup_x"], bm["single_month_filter_2025_01"]["speedup_x"]]
+    q_labels = ["Tam Tarama\n(count)", "Kolon Agregasyon\n(groupBy GEOHASH)", "Tek Ay Filtresi\n(2024-11 Pruning)"]
+    csv_t = [bm["full_count"]["csv_sec"], bm["columnar_groupby"]["csv_sec"], bm["single_month_filter_2024_11"]["csv_sec"]]
+    pq_t = [bm["full_count"]["parquet_sec"], bm["columnar_groupby"]["parquet_sec"], bm["single_month_filter_2024_11"]["parquet_sec"]]
+    sp = [bm["full_count"]["speedup_x"], bm["columnar_groupby"]["speedup_x"], bm["single_month_filter_2024_11"]["speedup_x"]]
 
     x = np.arange(len(q_labels))
     w = 0.35
@@ -110,10 +109,10 @@ def plot_2_monthly_volume(m2: dict) -> str:
     df_m["missing_hours"] = df_m["expected_hours"] - df_m["unique_hours"]
     df_m["rows_m"] = df_m["rows"] / 1e6
 
-    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(12.5, 7.5), sharex=True)
-    bar_colors = ["#DC2626" if m == "2024-12" else "#2563EB" for m in df_m["year_month"]]
-    bars = ax1.bar(df_m["year_month"], df_m["rows_m"], color=bar_colors, width=0.62)
-    ax1.set_title("12 Aylık Kayıt Hacmi (Milyon Satır) ve Eksik Saat Analizi")
+    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(11.5, 7.5), sharex=True)
+    bar_colors = ["#F97316" if mh > 0 else "#2563EB" for mh in df_m["missing_hours"]]
+    bars = ax1.bar(df_m["year_month"], df_m["rows_m"], color=bar_colors, width=0.52)
+    ax1.set_title("6 Aylık Kayıt Hacmi (Milyon Satır) ve Eksik Saat Analizi (Haz–Kas 2024)")
     ax1.set_ylabel("Satır Sayısı (Milyon)")
     ax1.set_ylim(0, 2.05)
     ax1.grid(axis="y", linestyle="--", alpha=0.4)
@@ -150,7 +149,7 @@ def plot_3_hourly_curves(pdf_hourly: pd.DataFrame) -> str:
 
     ax1.plot(wk["hour"], wk["avg_speed"], marker="o", lw=2.5, color="#1D4ED8", label="Hafta İçi")
     ax1.plot(we["hour"], we["avg_speed"], marker="s", lw=2.5, color="#059669", linestyle="--", label="Hafta Sonu")
-    ax1.set_title("24 Saatlik İstanbul Trafik Profili — Hafta İçi vs. Hafta Sonu (19,89M Satır)")
+    ax1.set_title("24 Saatlik İstanbul Trafik Profili — Hafta İçi vs. Hafta Sonu (10,24M Satır)")
     ax1.set_ylabel("Ortalama Hız (km/s)")
     ax1.legend(loc="upper right", ncol=2)
 
@@ -186,17 +185,17 @@ def plot_4_dow_hour_heatmap(pdf_hm: pd.DataFrame) -> str:
 def plot_5_season_timeslot(m3: dict) -> str:
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.5, 5.2))
 
-    # Mevsimler
-    s_order = ["Kis", "Ilkbahar", "Yaz", "Sonbahar"]
-    s_labels = ["Kış", "İlkbahar", "Yaz", "Sonbahar"]
+    # Mevsimler (6 ay: Yaz & Sonbahar)
+    s_order = ["Yaz", "Sonbahar"]
+    s_labels = ["Yaz\n(Haz–Tem–Ağu)", "Sonbahar\n(Eyl–Eki–Kas)"]
     df_s = pd.DataFrame(m3["by_season"]).set_index("season").reindex(s_order)
     x1 = np.arange(len(s_order))
-    b1 = ax1.bar(x1, df_s["avg_speed"], color=["#3B82F6", "#10B981", "#F59E0B", "#EA580C"], width=0.55)
-    ax1.set_title("Mevsimlere Göre Ortalama Hız ve Araç Hacmi")
+    b1 = ax1.bar(x1, df_s["avg_speed"], color=["#F59E0B", "#EA580C"], width=0.45)
+    ax1.set_title("Mevsimlere Göre Ortalama Hız ve Araç Hacmi (6 Ay)")
     ax1.set_xticks(x1)
     ax1.set_xticklabels(s_labels)
     ax1.set_ylabel("Ortalama Hız (km/s)")
-    ax1.set_ylim(52, 59)
+    ax1.set_ylim(53, 59.5)
     ax1.grid(axis="y", linestyle="--", alpha=0.4)
     for b, sp, vh in zip(b1, df_s["avg_speed"], df_s["avg_vehicles"]):
         ax1.text(b.get_x() + b.get_width() / 2, sp + 0.15, f"{sp:.2f} km/s\n({vh:.0f} araç)", ha="center", fontsize=9, fontweight="bold")
@@ -242,9 +241,9 @@ def plot_6_istanbul_map(pdf_geo: pd.DataFrame) -> str:
         s=14, alpha=0.88, edgecolors="none", zorder=2
     )
     cbar = plt.colorbar(sc, ax=ax, shrink=0.78, pad=0.02)
-    cbar.set_label("12 Aylık Ortalama Hız (km/s)", fontsize=10.5)
+    cbar.set_label("6 Aylık Ortalama Hız (km/s)", fontsize=10.5)
 
-    ax.set_title("İstanbul Uzamsal Trafik Hızı Dağılımı (2.463 Geohash Ölçüm Noktası, 12 Ay)")
+    ax.set_title("İstanbul Uzamsal Trafik Hızı Dağılımı (2.462 Geohash Noktası, Haz–Kas 2024)")
     ax.set_xlabel("Boylam (Longitude)")
     ax.set_ylabel("Enlem (Latitude)")
     ax.set_xlim(27.93, 29.68)
@@ -267,7 +266,7 @@ def plot_7_top15_districts(m4: dict) -> str:
 
     c1 = [side_palette[s] for s in slow15["SIDE"]]
     b1 = ax1.barh(slow15["DISTRICT"], slow15["avg_speed"], color=c1, height=0.7)
-    ax1.set_title("En Yavaş 15 İlçe (12 Aylık Ort. Hız)")
+    ax1.set_title("En Yavaş 15 İlçe (6 Aylık Ort. Hız)")
     ax1.set_xlabel("Ortalama Hız (km/s)")
     ax1.set_xlim(0, 48)
     ax1.grid(axis="x", linestyle="--", alpha=0.4)
@@ -302,7 +301,7 @@ def plot_8_fundamental_diagram(pdf_fd: pd.DataFrame) -> str:
     ax1.set_xticklabels(pdf_fd["veh_bin"], rotation=20)
     ax1.set_xlabel("Hücre Başına Saatlik Araç Sayısı Aralığı")
     ax1.set_ylabel("Hız (km/s)", color="#991B1B")
-    ax1.set_title("Temel Trafik Diyagramı: Araç Yoğunluğu vs. Hız Dağılımı (19,89M Satır)")
+    ax1.set_title("Temel Trafik Diyagramı: Araç Yoğunluğu vs. Hız Dağılımı (10,24M Satır)")
     ax1.grid(True, linestyle="--", alpha=0.35)
 
     ax2 = ax1.twinx()
