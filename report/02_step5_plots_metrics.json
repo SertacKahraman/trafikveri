@@ -1,0 +1,10 @@
+{
+  "plotting_5_figs_sec": 2.86,
+  "generated_figures": [
+    "report\\figures\\02_dq_missing_timeline.png",
+    "report\\figures\\02_dq_missing_by_hour_district.png",
+    "report\\figures\\02_dq_speed_anomalies.png",
+    "report\\figures\\02_dq_low_sample_noise.png",
+    "report\\figures\\02_dq_before_after_cleaning.png"
+  ]
+}

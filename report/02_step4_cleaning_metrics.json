@@ -1,0 +1,105 @@
+{
+  "timings_sec": {
+    "clean_and_write_parquet": 38.95,
+    "post_clean_stats": 1.55,
+    "imputation_validation": 6.89
+  },
+  "output_parquet_size_mb": 119.03,
+  "output_columns": [
+    "GEOHASH",
+    "DATE_TIME",
+    "LATITUDE",
+    "LONGITUDE",
+    "MINIMUM_SPEED",
+    "MAXIMUM_SPEED",
+    "AVERAGE_SPEED",
+    "NUMBER_OF_VEHICLES",
+    "year",
+    "month",
+    "day",
+    "hour",
+    "day_of_week",
+    "day_name",
+    "is_weekend",
+    "season",
+    "time_slot",
+    "GEOHASH_5",
+    "DISTRICT",
+    "SIDE",
+    "MATCH_TYPE",
+    "CLEAN_MIN_SPEED",
+    "CLEAN_MAX_SPEED",
+    "CLEAN_AVG_SPEED",
+    "is_speed_clipped",
+    "is_low_sample",
+    "quality_tier",
+    "year_month"
+  ],
+  "cleaning_rules": {
+    "removed_outside_istanbul_rows": 171028,
+    "removed_outside_istanbul_pct": 1.67,
+    "max_speed_cap_kmh": 180,
+    "avg_speed_cap_kmh": 130,
+    "min_speed_floor_kmh": 1,
+    "low_sample_threshold_vehicles": 5
+  },
+  "before_cleaning": {
+    "rows": 10240540,
+    "avg_speed_mean": 56.7,
+    "avg_speed_std": 26.005,
+    "avg_speed_max": 207,
+    "max_speed_mean": 102.213,
+    "max_speed_std": 37.16,
+    "max_speed_max": 255,
+    "min_speed_min": 0,
+    "veh_mean": 106.889
+  },
+  "after_cleaning": {
+    "rows": 10069512,
+    "avg_speed_mean": 56.525,
+    "avg_speed_std": 26.056,
+    "avg_speed_max": 130,
+    "max_speed_mean": 101.907,
+    "max_speed_std": 36.923,
+    "max_speed_max": 180,
+    "min_speed_min": 1,
+    "veh_mean": 107.212,
+    "clipped_rows": 143357,
+    "low_sample_rows": 794801
+  },
+  "quality_tier_distribution": [
+    {
+      "quality_tier": "HIGH",
+      "rows": 9134004,
+      "pct": 90.71,
+      "avg_speed": 55.63
+    },
+    {
+      "quality_tier": "LOW_SAMPLE",
+      "rows": 792151,
+      "pct": 7.867,
+      "avg_speed": 59.72
+    },
+    {
+      "quality_tier": "CLIPPED",
+      "rows": 140707,
+      "pct": 1.397,
+      "avg_speed": 95.45
+    },
+    {
+      "quality_tier": "LOW_SAMPLE_AND_CLIPPED",
+      "rows": 2650,
+      "pct": 0.026,
+      "avg_speed": 128.78
+    }
+  ],
+  "imputation_benchmark": {
+    "masked_test_rows": 202144,
+    "method_a_geo_mae": 5.785,
+    "method_a_geo_rmse": 8.386,
+    "method_b_st_mae": 3.79,
+    "method_b_st_rmse": 6.036,
+    "mae_improvement_pct": 34.49,
+    "rmse_improvement_pct": 28.02
+  }
+}

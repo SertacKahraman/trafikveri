@@ -159,7 +159,82 @@ Script: `src/01_prep_eda/04_eda_plots.py` | Ham metrik JSON: `report/01_step5_ed
 
 ---
 
-## 9. Görselleştirme Stratejisi ve GitHub Çalışma Planı
+## 9. Öğrenci 2 — Veri Kalite Analizi ve Temizleme (6 Aylık Kapsam)
+
+### 9.1. Adım 1: Yapısal Tutarlılık ve Uzamsal Sınır Denetimi
+Script: `src/02_data_quality/01_structural_spatial_audit.py` | Ham metrik JSON: `report/02_step1_structural_metrics.json`  
+* **İşlem Süresi:** 10.240.540 satır tam denetimi **30,99 sn** (PySpark).
+* **Yapısal Bütünlük:** `NULL` = **0**, yinelenen `(DATE_TIME, GEOHASH)` = **0**, negatif hız = **0**, `MIN > MAX` veya `AVG` aralık dışı = **0**, `VEHICLES <= 0` = **0**, bozuk Geohash uzunluğu = **0**.
+* **İlk Sinyal — Uç Hız Tavanları:** `MINIMUM_SPEED == 0` (**8 kayıt**), `MAXIMUM_SPEED` tavanı **255 km/s** *(8-bit üst sınır / GPS sıçrama sinyali)*, `AVERAGE_SPEED` tavanı **207 km/s** (Haziran 2024).
+* **Uzamsal Sınır Denetimi:**
+  * Tam poligon içi (`exact`): **2.289** Geohash — `9.539.743` satır (**%93,16**)
+  * Kıyı yolu / Boğaz köprüsü (`<= 3 km`): **131** Geohash — `529.769` satır (**%5,17**)
+  * **İstanbul il sınırı dışı (`> 3 km`, en uzak `8,75 km`):** **42** Geohash — `171.028` satır (**%1,67**, ort. hız `66,84 km/s` — batıda Tekirdağ/Çorlu `lon ~27.97`, doğuda Kocaeli/Gebze `lon ~29.43` otoyol taşmaları).
+
+### 9.2. Adım 2: Örtük Eksik Kayıt ve Sistemik Kesinti Analizi
+Script: `src/02_data_quality/02_missing_panel_analysis.py` | Ham metrik JSON: `report/02_step2_missing_metrics.json` (183 günlük kapsam + 24 saat + 38 ilçe eksiklik verileri dahil)  
+* **İşlem Süresi:** **24,09 sn** (PySpark).
+* **Sistemik Saat Kesintileri (`95 / 4.392` saat = `%2,16` — 6 kesinti bloğu):**
+  * **Haziran 2024 (72 saat):** `14 Haziran` tam gün (24s) + `25–26 Haziran` iki tam gün (48s).
+  * **Ağustos 2024 (23 saat):** `7, 8, 9, 10 Ağustos` akşam saatleri (`17:00–23:00` aralığında sırasıyla 6, 4, 7, 6 saat).
+  * **Temmuz, Eylül, Ekim, Kasım 2024:** **0 sistemik kesinti**.
+* **Zaman-Mekân Izgara Tamlığı (`GEOHASH × Saat`):**
+  * Aktif 4.297 saat bazında: `338.674` örtük eksik hücre-saat (**%3,20**).
+  * Tam takvim (4.392 saat) bazında: `572.564` toplam eksik hücre-saat (**%5,30**).
+  * 2.462 hücrenin **2.028'i (%82,4) ≥%99 dolu** (medyan `4.295 / 4.297`); 58 hücre <%50 kapsamda.
+* **Eksiklerin Yapısal Nedeni (MNAR Kanıtı):**
+  * En yüksek eksik saatler **03:00 (`%7,55`)**, **04:00 (`%6,95`)**, **02:00 (`%6,46`)** iken gündüz **14:00 (`%2,11`)** ve **11:00 (`%2,11`)**'in 3,5 katıdır.
+  * En yüksek eksik ilçeler kırsal/ormanlık **Şile (`%11,71`)**, **Sarıyer (`%7,80`)**, **Arnavutköy (`%5,01`)** iken yoğun merkezler **Bahçelievler (`%0,020`)**, **Gaziosmanpaşa (`%0,026`)**, **Şişli (`%0,028`)** %99,97+ doludur. *(Örtük eksikler gece kırsal hücrelerden araç geçmemesinden kaynaklı MNAR yapıdadır.)*
+
+### 9.3. Adım 3: GPS Hız Sıçraması, Aykırı Değer ve Düşük Örneklem Gürültüsü
+Script: `src/02_data_quality/03_gps_anomaly_noise.py` | Ham metrik JSON: `report/02_step3_anomaly_metrics.json`  
+* **İşlem Süresi:** **32,48 sn** (10,24 M satır + `Window(GEOHASH, hour)` sapma hesabı).
+* **GPS Hız Sıçramaları ve Spread Anomalileri:**
+  * `MAXIMUM_SPEED > 150`: **1.136.240 (%11,10)** | `> 180`: **141.135 (%1,38)** | `> 200`: **17.450 (%0,17)** | `> 220`: **2.532 (%0,025)**
+  * `AVERAGE_SPEED > 130`: **2.609 (%0,025)** | `> 150`: **342 (%0,003)**
+  * Aşırı hız aralığı (`MAX - MIN > 120`): **1.239.863 (%12,11)** | `> 150`: **177.434 (%1,73)** (ortalama spread: `79,39 km/s`).
+  * `MAX > 200` anomalilerinin en yoğun olduğu ilçeler Kuzey Marmara / TEM otoyol geçişleri: **Çatalca (`%0,55`)**, **Çekmeköy (`%0,47`)**, **Arnavutköy (`%0,41`)**, **Beykoz (`%0,38`)**.
+* **Düşük Örneklem Gürültüsü (İstatistiksel Kanıt):**
+  * `1 araç` (`185.580` satır, `%1,81`): Hücrenin kendi saatlik ortalamasından sapma (MAE) = **`11,24 km/s`**, `AVG > 130` oranı **`%0,899`**, `AVG < 10` oranı **`%1,360`**.
+  * `2–5 araç` (`618.555` satır, `%6,04`): Sapma (MAE) = **`7,05 km/s`**, `AVG > 130` oranı `%0,131`.
+  * `51–100 araç` (`2.055.053` satır, `%20,07`): Sapma (MAE) = **`3,03 km/s`** (**3,7× daha kararlı**), `AVG > 130` oranı **`%0,000`**.
+  * Toplam düşük örneklemli kayıt (`<= 5` araç): **804.135 satır (%7,85)** — `AVG > 130` uç değerlerinin neredeyse tamamı bu gruptan kaynaklanmaktadır.
+
+### 9.4. Adım 4: Temizleme, Kalite Bayraklama ve Eksik Doldurma Pipeline'ı
+Script: `src/02_data_quality/04_clean_and_impute.py` | Ham metrik JSON: `report/02_step4_cleaning_metrics.json`  
+Çıktı: `data/processed/cleaned_traffic.parquet` (**10.069.512 satır**, 28 sütun, 6 partition `2024-06`..`2024-11`, **119,03 MB**, yazma süresi **38,95 sn**).
+
+* **Uygulanan Temizleme Kuralları:**
+  1. İstanbul il sınırı dışı (`SIDE == 'Il Disi'`) **171.028 satır (%1,67)** ana analiz setinden çıkarıldı.
+  2. GPS hız sıçraması kırpma (winsorization): `CLEAN_MAX_SPEED <= 180 km/s`, `CLEAN_AVG_SPEED <= 130 km/s`, `CLEAN_MIN_SPEED >= 1 km/s` (ham sütunlar korunarak `143.357` kayıt kırpıldı).
+  3. Kalite bayrakları eklendi: `is_speed_clipped`, `is_low_sample` (`veh <= 5`), `quality_tier`.
+
+#### Temizlik Öncesi vs. Sonrası Karşılaştırma
+| Metrik | Temizlik Öncesi (Ham) | Temizlik Sonrası (`cleaned_traffic`) |
+| :--- | :---: | :---: |
+| **Satır Sayısı** | 10.240.540 | **10.069.512** *(il dışı -%1,67)* |
+| **`AVERAGE_SPEED` (Ort / Max)** | 56,70 / **207 km/s** | 56,53 / **130 km/s** |
+| **`MAXIMUM_SPEED` (Ort / Max)** | 102,21 / **255 km/s** | 101,91 / **180 km/s** |
+| **`MINIMUM_SPEED` (Min)** | 0 km/s | **1 km/s** |
+| **`HIGH` Kalite Oranı** | — | **%90,71** (`9.134.004` satır) |
+
+#### Eksik Doldurma (Imputation) Doğrulama Testi (`202.144` Maskelenen Kayıt — 6,89 sn)
+| Doldurma Yöntemi | MAE (km/s) | RMSE (km/s) | İyileşme |
+| :--- | :---: | :---: | :---: |
+| **Yöntem A:** Basit `GEOHASH` Ortalaması | 5,785 | 8,386 | — |
+| **Yöntem B:** Uzamsal-Zamansal `(GEOHASH, is_weekend, hour)` | **3,790** | **6,036** | **MAE -%34,49 / RMSE -%28,02** |
+
+### 9.5. Adım 5: Veri Kalitesi Sunum Grafikleri (`report/figures/02_dq_*.png`)
+Script: `src/02_data_quality/05_dq_plots.py` (`2,86 sn`) | Metrik: `report/02_step5_plots_metrics.json`
+1. `02_dq_missing_timeline.png` — 6 aylık sistemik saat kesintileri zaman çizelgesi (14 Haz 24s, 25–26 Haz 48s, 7–10 Ağu 23s)
+2. `02_dq_missing_by_hour_district.png` — Saate (03:00 %7,55 vs 14:00 %2,11) ve ilçeye (Şile %11,71) göre örtük eksik oranları
+3. `02_dq_speed_anomalies.png` — GPS hız sıçrama/spread eşik oranları ve `MAX > 200` en yüksek 10 ilçe
+4. `02_dq_low_sample_noise.png` — Araç sayısına göre hücre-saat sapması (`1 araç: 11,24` vs `51–100: 3,03 km/s`) ve uç hız patlaması
+5. `02_dq_before_after_cleaning.png` — Temizlenmiş kalite katmanları (`%90,71 HIGH`) ve Imputation MAE/RMSE karşılaştırması
+
+---
+
+## 10. Görselleştirme Stratejisi ve GitHub Çalışma Planı
 
 ### Rapor/Slayt vs. Web Uygulaması (Öğrenci 5) Ayrımı
 * **Rapor ve Slaytlar (Word/PDF/PPTX):** Her öğrencinin ürettiği yüksek çözünürlüklü (300 DPI) statik PNG grafikleri (`report/figures/`) kullanılır.
@@ -175,9 +250,31 @@ Her öğrenci kendi modülünü tamamladıktan sonra GitHub'a **kendi ayrı comm
 
 > **GitHub Boyut Notu (`.gitignore`):** `data/raw/*.csv` (775 MB), `data/processed/*.parquet` (~138 MB), `.venv/` ve `tools/hadoop/` GitHub'ın 100 MB dosya limitini aşacağı için `.gitignore` ile hariç tutulmuştur. Repoya yalnızca kodlar, hafif referans/özet dosyaları, metrik JSON'ları ve dokümantasyon commit edilir.
 
+### Yeni Ekip Üyeleri (Öğrenci 3, 4, 5) ve AI Asistanları İçin İlk Kurulum Notu
+Bu repoyu yeni bir bilgisayarda `git clone` / `git pull` yaptıktan sonra `data/reference/` ve `report/*.json` dosyaları hazırdır; ancak **`data/processed/cleaned_traffic.parquet` (`119 MB`)** `.gitignore` nedeniyle repoda bulunmaz. Çalışmaya başlamadan önce aşağıdaki kurulum adımlarını sırayla çalıştırarak veriyi yerel bilgisayarınızda otomatik üretin (~2 dk):
+
+```powershell
+# 1. Sanal ortam ve paketler (Java 17 LTS gereklidir)
+py -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+
+# 2. Windows icin Spark winutils.exe + hadoop.dll (tools/hadoop/bin/)
+New-Item -ItemType Directory -Force -Path "tools\hadoop\bin" | Out-Null
+curl.exe -fL -sS -o "tools\hadoop\bin\winutils.exe" "https://raw.githubusercontent.com/cdarlint/winutils/master/hadoop-3.3.6/bin/winutils.exe"
+curl.exe -fL -sS -o "tools\hadoop\bin\hadoop.dll" "https://raw.githubusercontent.com/cdarlint/winutils/master/hadoop-3.3.6/bin/hadoop.dll"
+
+# 3. 6 aylik ham veriyi (Haz-Kas 2024, 775 MB) indir ve cleaned_traffic.parquet uret
+powershell -ExecutionPolicy Bypass -File scripts\download_ibb_traffic.ps1
+.\.venv\Scripts\python.exe src\01_prep_eda\01_csv_to_parquet.py
+.\.venv\Scripts\python.exe src\01_prep_eda\02_temporal_features.py
+.\.venv\Scripts\python.exe src\02_data_quality\04_clean_and_impute.py
+```
+
+Bu komutlar tamamlandığında **Öğrenci 3 ve 4** doğrudan `spark.read.parquet("data/processed/cleaned_traffic.parquet")` (`10.069.512` satır, 28 sütun, 6 partition `2024-06`–`2024-11`) ile çalışmaya başlayabilir.
+
 ---
 
-## 10. 5 Öğrenci İş Bölümü Özeti
+## 11. 5 Öğrenci İş Bölümü Özeti
 
 1. **Öğrenci 1 (Veri Hazırlama & EDA):** 6 aylık CSV → Partitioned Parquet dönüşümü, zamansal özellikler, Geohash → İlçe/Yaka lookup tablosu, uzamsal-zamansal EDA.
 2. **Öğrenci 2 (Veri Kalitesi):** 6 aylık örtük eksik ızgara analizi (Haziran/Ağustos kesintileri dahil), GPS hız anomalileri, düşük örneklem analizi, temizleme/imputation pipeline'ı (`cleaned_traffic.parquet`).
@@ -187,7 +284,7 @@ Her öğrenci kendi modülünü tamamladıktan sonra GitHub'a **kendi ayrı comm
 
 ---
 
-## 11. İşlem Geçmişi (Log)
+## 12. İşlem Geçmişi (Log)
 
 * **Adım 1 — Ham Veri Toplama & Standardizasyon:** İBB CKAN API üzerinden `scripts/download_ibb_traffic.ps1` ile **Haziran – Kasım 2024 (6 ay, 775,10 MB)** ham CSV verileri `data/raw/YYYY-MM_ibb_trafik.csv` formatında toplandı; şema tutarlılığı ve Temmuz 2024 tırnak formatı değişikliği doğrulandı.
 * **Adım 2 — Ortam & Klasör İskeleti:** Proje klasörleri, `.venv` (`pyspark 4.3.0`, `pyarrow`, `pandas`, `matplotlib`, `seaborn`, `shapely`), Windows `tools/hadoop/bin/` ve ortak `src/spark_session.py` kuruldu.
@@ -195,3 +292,8 @@ Her öğrenci kendi modülünü tamamladıktan sonra GitHub'a **kendi ayrı comm
 * **Adım 4 — Zamansal Özellik Türetme:** `src/01_prep_eda/02_temporal_features.py` ile 9 zamansal sütun 12,18 sn'de eklendi (`enriched_temporal.parquet`, 70,13 MB, 0 null, 6 partition). Yaz (`57,12 km/s`) → Sonbahar (`56,29 km/s`) geçişi ölçüldü.
 * **Adım 5 — Uzamsal Eşleştirme:** İstanbul 39 ilçe GeoJSON ile `src/01_prep_eda/03_spatial_enrichment.py` çalıştırıldı. 2.462 Geohash 0,27 sn'de eşleştirildi (2.289 tam, 131 kıyı/köprü, 42 il dışı sınır; Adalar hariç 38 ilçe). PySpark Broadcast Join (4,00 sn) ile 10,24 M satırın Yaka/İlçe özetleri çıkarıldı ve `geohash_lookup.parquet/.csv` güncellendi.
 * **Adım 6 — Uzamsal-Zamansal EDA ve 8 Sunum Grafiği (Öğrenci 1 TAMAMLANDI):** `src/01_prep_eda/04_eda_plots.py` ile 10,24 M satır üzerinden 26,82 sn Spark agregasyonu + 3,78 sn çizimle 8 adet 300 DPI PNG grafik `report/figures/` klasörüne üretildi. Hafta içi en yavaş saat 18:00 (`52,10 km/s`), en yoğun araç saati 07:00 (`178,41 araç`) olarak tespit edildi.
+* **Adım 7 — Yapısal Tutarlılık ve Uzamsal Sınır Denetimi (Öğrenci 2 / Adım 1):** `src/02_data_quality/01_structural_spatial_audit.py` ile 10,24 M satır 30,99 sn'de denetlendi (`02_step1_structural_metrics.json`). Doğrudan `NULL`, tekrar ve mantık hatası `0`; `MINIMUM_SPEED == 0` 8 kayıt, `MAXIMUM_SPEED` tavanı `255 km/s`, `AVERAGE_SPEED` tavanı `207 km/s` ve il sınırı dışı `42` Geohash (`171.028` satır, en uzak `8,75 km`) tespit edildi.
+* **Adım 8 — Örtük Eksik Kayıt ve Kesinti Analizi (Öğrenci 2 / Adım 2):** `src/02_data_quality/02_missing_panel_analysis.py` (24,09 sn) ile 95 eksik saatin 6 kesinti bloğu (14 Haz 24s, 25–26 Haz 48s, 7–10 Ağu akşamları 23s) ve aktif saatlerde `338.674` (%3,20) örtük ızgara boşluğu çıkarıldı (`02_step2_missing_metrics.json`). Eksiklerin gece 02–04 (%6,5–7,6) ve kırsal ilçelerde (Şile %11,71 vs. Bahçelievler %0,02) yoğunlaştığı (MNAR) kanıtlandı.
+* **Adım 9 — GPS Hız Sıçraması ve Düşük Örneklem Gürültüsü (Öğrenci 2 / Adım 3):** `src/02_data_quality/03_gps_anomaly_noise.py` (32,48 sn) ile `MAX > 200` (`17.450` kayıt), `AVG > 130` (`2.609` kayıt) ve `<= 5` araçlık `804.135` (%7,85) düşük örneklemli kayıt analiz edildi (`02_step3_anomaly_metrics.json`). `1 araç` grubunun hücre-saat sapmasının (`11,24 km/s`), `51–100 araç` grubunun (`3,03 km/s`) **3,7 katı** olduğu kanıtlandı.
+* **Adım 10 — Temizleme, Bayraklama ve Imputation Doğrulaması (Öğrenci 2 / Adım 4):** `src/02_data_quality/04_clean_and_impute.py` (38,95 sn) ile `data/processed/cleaned_traffic.parquet` (10.069.512 satır, 28 sütun, 119,03 MB, 6 partition) üretildi (`02_step4_cleaning_metrics.json`). %90,71 `HIGH` kalite oranı elde edildi; %2 maskeleme testinde (`202.144` satır) uzamsal-zamansal doldurma, basit ortalamaya göre MAE'yi **%34,49** (`5,79 → 3,79 km/s`), RMSE'yi **%28,02** (`8,39 → 6,04 km/s`) düşürdü.
+* **Adım 11 — Veri Kalitesi Sunum Grafikleri (Öğrenci 2 / Adım 5 — TAMAMLANDI):** `src/02_data_quality/05_dq_plots.py` (2,86 sn) ile 5 adet 300 DPI PNG grafik (`report/figures/02_dq_*.png`) üretildi. **Öğrenci 2'nin tüm görevleri tamamlandı.**

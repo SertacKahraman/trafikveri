@@ -62,7 +62,7 @@ def write_partitioned_parquet_pyarrow(raw_dir: Path, out_dir: Path) -> None:
         }
     )
     for csv_file in sorted(raw_dir.glob("*_ibb_trafik.csv")):
-        ym = csv_file.name[:7]  # e.g. 2024-02
+        ym = csv_file.name[:7]  # e.g. 2024-06
         table = pacsv.read_csv(csv_file, convert_options=convert_opts)
         part_dir = out_dir / f"year_month={ym}"
         part_dir.mkdir(parents=True, exist_ok=True)

@@ -33,7 +33,7 @@ def main():
     spark = get_spark("Step4_Spatial_Enrichment", memory="4g")
     t0 = time.perf_counter()
 
-    # 1. Tum 12 aydaki benzersiz GEOHASH noktalarini cikar
+    # 1. Tum 6 aydaki benzersiz GEOHASH noktalarini cikar
     df = spark.read.parquet(str(IN_PARQUET))
     geo_rows = (
         df.groupBy("GEOHASH")
@@ -118,7 +118,7 @@ def main():
     pdf_lookup.to_csv(LOOKUP_CSV, index=False, encoding="utf-8-sig")
     spatial_join_sec = round(time.perf_counter() - t1, 2)
 
-    # 3. PySpark Broadcast Join ile 19.89M satir uzerinde Yaka & Ilce ozetleri
+    # 3. PySpark Broadcast Join ile 10.24M satir uzerinde Yaka & Ilce ozetleri
     t2 = time.perf_counter()
     df_lookup = spark.read.parquet(str(LOOKUP_PARQUET)).select("GEOHASH", "GEOHASH_5", "DISTRICT", "SIDE")
     df_joined = df.join(F.broadcast(df_lookup), on="GEOHASH", how="left")

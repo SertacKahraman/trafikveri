@@ -1,0 +1,208 @@
+{
+  "total_rows": 10240540,
+  "elapsed_sec": 30.99,
+  "null_counts": {
+    "DATE_TIME": 0,
+    "LATITUDE": 0,
+    "LONGITUDE": 0,
+    "GEOHASH": 0,
+    "MINIMUM_SPEED": 0,
+    "MAXIMUM_SPEED": 0,
+    "AVERAGE_SPEED": 0,
+    "NUMBER_OF_VEHICLES": 0
+  },
+  "duplicates": {
+    "duplicate_key_groups": 0,
+    "duplicate_extra_rows": 0
+  },
+  "logic_and_domain_checks": {
+    "neg_min_speed": 0,
+    "neg_max_speed": 0,
+    "neg_avg_speed": 0,
+    "zero_min_speed": 8,
+    "zero_avg_speed": 0,
+    "min_gt_max": 0,
+    "avg_out_of_min_max": 0,
+    "zero_or_neg_vehicles": 0,
+    "geohash_len_not_6": 0,
+    "global_min_speed_min": 0,
+    "global_max_speed_max": 255,
+    "global_avg_speed_min": 1,
+    "global_avg_speed_max": 207,
+    "global_veh_min": 1,
+    "global_veh_max": 1684,
+    "lat_min": 40.767517,
+    "lat_max": 41.344299,
+    "lon_min": 27.965698,
+    "lon_max": 29.63562
+  },
+  "monthly_structural_summary": [
+    {
+      "year_month": "2024-06",
+      "rows": 1546301,
+      "zero_min_speed": 4,
+      "min_speed_floor": 0,
+      "max_speed_ceil": 250,
+      "avg_speed_ceil": 207,
+      "max_vehicles": 1632
+    },
+    {
+      "year_month": "2024-07",
+      "rows": 1777494,
+      "zero_min_speed": 2,
+      "min_speed_floor": 0,
+      "max_speed_ceil": 249,
+      "avg_speed_ceil": 200,
+      "max_vehicles": 1684
+    },
+    {
+      "year_month": "2024-08",
+      "rows": 1720457,
+      "zero_min_speed": 1,
+      "min_speed_floor": 0,
+      "max_speed_ceil": 255,
+      "avg_speed_ceil": 195,
+      "max_vehicles": 1549
+    },
+    {
+      "year_month": "2024-09",
+      "rows": 1716507,
+      "zero_min_speed": 0,
+      "min_speed_floor": 1,
+      "max_speed_ceil": 250,
+      "avg_speed_ceil": 189,
+      "max_vehicles": 1599
+    },
+    {
+      "year_month": "2024-10",
+      "rows": 1769643,
+      "zero_min_speed": 0,
+      "min_speed_floor": 1,
+      "max_speed_ceil": 250,
+      "avg_speed_ceil": 199,
+      "max_vehicles": 1679
+    },
+    {
+      "year_month": "2024-11",
+      "rows": 1710138,
+      "zero_min_speed": 1,
+      "min_speed_floor": 0,
+      "max_speed_ceil": 251,
+      "avg_speed_ceil": 188,
+      "max_vehicles": 1651
+    }
+  ],
+  "spatial_boundary_summary": [
+    {
+      "MATCH_TYPE": "exact",
+      "geohashes": 2289,
+      "rows": 9539743,
+      "row_pct": 93.157,
+      "avg_speed": 56.41,
+      "avg_vehicles": 108.58,
+      "max_dist_km": 0.0
+    },
+    {
+      "MATCH_TYPE": "nearest_coastal_or_bridge",
+      "geohashes": 131,
+      "rows": 529769,
+      "row_pct": 5.173,
+      "avg_speed": 58.73,
+      "avg_vehicles": 82.64,
+      "max_dist_km": 2.919
+    },
+    {
+      "MATCH_TYPE": "outside_istanbul",
+      "geohashes": 42,
+      "rows": 171028,
+      "row_pct": 1.67,
+      "avg_speed": 66.84,
+      "avg_vehicles": 87.86,
+      "max_dist_km": 8.746
+    }
+  ],
+  "outside_istanbul_detail": {
+    "summary": {
+      "geohash_count": 42,
+      "min_km_outside": 3.09,
+      "max_km_outside": 8.75,
+      "avg_km_outside": 5.18,
+      "lat_min": 40.7675,
+      "lat_max": 41.3443,
+      "lon_min": 27.9657,
+      "lon_max": 29.4379
+    },
+    "top10_farthest_geohashes": [
+      {
+        "GEOHASH": "sx7ghq",
+        "LATITUDE": 41.344299,
+        "LONGITUDE": 27.965698,
+        "NEAREST_KM": 8.746,
+        "OBS_COUNT_6M": 4226
+      },
+      {
+        "GEOHASH": "sx7ghm",
+        "LATITUDE": 41.338806,
+        "LONGITUDE": 27.965698,
+        "NEAREST_KM": 8.346,
+        "OBS_COUNT_6M": 4274
+      },
+      {
+        "GEOHASH": "sx7ghk",
+        "LATITUDE": 41.333313,
+        "LONGITUDE": 27.965698,
+        "NEAREST_KM": 7.952,
+        "OBS_COUNT_6M": 4274
+      },
+      {
+        "GEOHASH": "sx7ghs",
+        "LATITUDE": 41.333313,
+        "LONGITUDE": 27.976685,
+        "NEAREST_KM": 7.511,
+        "OBS_COUNT_6M": 2588
+      },
+      {
+        "GEOHASH": "sx7ghe",
+        "LATITUDE": 41.32782,
+        "LONGITUDE": 27.976685,
+        "NEAREST_KM": 7.101,
+        "OBS_COUNT_6M": 4279
+      },
+      {
+        "GEOHASH": "sxhzvt",
+        "LATITUDE": 40.767517,
+        "LONGITUDE": 29.42688,
+        "NEAREST_KM": 6.815,
+        "OBS_COUNT_6M": 4295
+      },
+      {
+        "GEOHASH": "sx7ghd",
+        "LATITUDE": 41.322327,
+        "LONGITUDE": 27.976685,
+        "NEAREST_KM": 6.696,
+        "OBS_COUNT_6M": 4295
+      },
+      {
+        "GEOHASH": "sxhzvw",
+        "LATITUDE": 40.77301,
+        "LONGITUDE": 29.42688,
+        "NEAREST_KM": 6.54,
+        "OBS_COUNT_6M": 4295
+      },
+      {
+        "GEOHASH": "sxkbjf",
+        "LATITUDE": 40.794983,
+        "LONGITUDE": 29.437866,
+        "NEAREST_KM": 6.528,
+        "OBS_COUNT_6M": 4296
+      },
+      {
+        "GEOHASH": "sx7ghf",
+        "LATITUDE": 41.322327,
+        "LONGITUDE": 27.987671,
+        "NEAREST_KM": 6.302,
+        "OBS_COUNT_6M": 4293
+      }
+    ]
+  }
+}

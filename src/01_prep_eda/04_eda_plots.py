@@ -343,7 +343,7 @@ def main():
         .toPandas()
     )
 
-    # 3. Geohash bazli 12 aylik ort hiz (harita icin)
+    # 3. Geohash bazli 6 aylik ort hiz (harita icin)
     pdf_geo = (
         df.groupBy("GEOHASH")
         .agg(

@@ -1,0 +1,827 @@
+{
+  "total_rows": 10240540,
+  "elapsed_sec": 32.48,
+  "speed_anomaly_thresholds": {
+    "max_gt_130": {
+      "count": 2532412,
+      "pct": 24.7293
+    },
+    "max_gt_150": {
+      "count": 1136240,
+      "pct": 11.0955
+    },
+    "max_gt_180": {
+      "count": 141135,
+      "pct": 1.3782
+    },
+    "max_gt_200": {
+      "count": 17450,
+      "pct": 0.1704
+    },
+    "max_gt_220": {
+      "count": 2532,
+      "pct": 0.0247
+    },
+    "avg_gt_120": {
+      "count": 9569,
+      "pct": 0.0934
+    },
+    "avg_gt_130": {
+      "count": 2609,
+      "pct": 0.0255
+    },
+    "avg_gt_150": {
+      "count": 342,
+      "pct": 0.0033
+    },
+    "min_gt_120": {
+      "count": 4302,
+      "pct": 0.042
+    },
+    "spread_gt_100": {
+      "count": 2799751,
+      "pct": 27.3399
+    },
+    "spread_gt_120": {
+      "count": 1239863,
+      "pct": 12.1074
+    },
+    "spread_gt_150": {
+      "count": 177434,
+      "pct": 1.7327
+    }
+  },
+  "mean_speed_spread": 79.39,
+  "max_speed_quantiles_p50_90_95_99_999": [
+    101,
+    153,
+    165,
+    184,
+    205
+  ],
+  "avg_speed_quantiles_p01_05_50_95_99_999": [
+    16,
+    20,
+    54,
+    97,
+    107,
+    120
+  ],
+  "monthly_anomaly_trend": [
+    {
+      "year_month": "2024-06",
+      "rows": 1546301,
+      "max_gt_150_pct": 11.681,
+      "max_gt_200_pct": 0.2301,
+      "max_gt_200_cnt": 3558,
+      "avg_gt_130_cnt": 488,
+      "spread_gt_120_pct": 12.787
+    },
+    {
+      "year_month": "2024-07",
+      "rows": 1777494,
+      "max_gt_150_pct": 11.251,
+      "max_gt_200_pct": 0.1603,
+      "max_gt_200_cnt": 2849,
+      "avg_gt_130_cnt": 470,
+      "spread_gt_120_pct": 12.341
+    },
+    {
+      "year_month": "2024-08",
+      "rows": 1720457,
+      "max_gt_150_pct": 11.29,
+      "max_gt_200_pct": 0.1633,
+      "max_gt_200_cnt": 2810,
+      "avg_gt_130_cnt": 453,
+      "spread_gt_120_pct": 12.393
+    },
+    {
+      "year_month": "2024-09",
+      "rows": 1716507,
+      "max_gt_150_pct": 11.327,
+      "max_gt_200_pct": 0.1987,
+      "max_gt_200_cnt": 3410,
+      "avg_gt_130_cnt": 371,
+      "spread_gt_120_pct": 12.281
+    },
+    {
+      "year_month": "2024-10",
+      "rows": 1769643,
+      "max_gt_150_pct": 11.528,
+      "max_gt_200_pct": 0.1731,
+      "max_gt_200_cnt": 3063,
+      "avg_gt_130_cnt": 422,
+      "spread_gt_120_pct": 12.46
+    },
+    {
+      "year_month": "2024-11",
+      "rows": 1710138,
+      "max_gt_150_pct": 9.529,
+      "max_gt_200_pct": 0.1029,
+      "max_gt_200_cnt": 1760,
+      "avg_gt_130_cnt": 405,
+      "spread_gt_120_pct": 10.424
+    }
+  ],
+  "hourly_anomaly_profile": [
+    {
+      "hour": 0,
+      "max_gt_150_pct": 10.65,
+      "max_gt_200_pct": 0.2586,
+      "avg_gt_130_pct": 0.039,
+      "mean_spread": 78.71
+    },
+    {
+      "hour": 1,
+      "max_gt_150_pct": 10.679,
+      "max_gt_200_pct": 0.1548,
+      "avg_gt_130_pct": 0.0431,
+      "mean_spread": 75.83
+    },
+    {
+      "hour": 2,
+      "max_gt_150_pct": 8.908,
+      "max_gt_200_pct": 0.1004,
+      "avg_gt_130_pct": 0.0451,
+      "mean_spread": 71.81
+    },
+    {
+      "hour": 3,
+      "max_gt_150_pct": 8.883,
+      "max_gt_200_pct": 0.1015,
+      "avg_gt_130_pct": 0.062,
+      "mean_spread": 70.71
+    },
+    {
+      "hour": 4,
+      "max_gt_150_pct": 10.171,
+      "max_gt_200_pct": 0.0829,
+      "avg_gt_130_pct": 0.0444,
+      "mean_spread": 72.1
+    },
+    {
+      "hour": 5,
+      "max_gt_150_pct": 11.518,
+      "max_gt_200_pct": 0.1127,
+      "avg_gt_130_pct": 0.0372,
+      "mean_spread": 77.32
+    },
+    {
+      "hour": 6,
+      "max_gt_150_pct": 11.898,
+      "max_gt_200_pct": 0.1877,
+      "avg_gt_130_pct": 0.0362,
+      "mean_spread": 82.28
+    },
+    {
+      "hour": 7,
+      "max_gt_150_pct": 12.65,
+      "max_gt_200_pct": 0.2301,
+      "avg_gt_130_pct": 0.0312,
+      "mean_spread": 83.1
+    },
+    {
+      "hour": 8,
+      "max_gt_150_pct": 12.992,
+      "max_gt_200_pct": 0.1883,
+      "avg_gt_130_pct": 0.0206,
+      "mean_spread": 82.93
+    },
+    {
+      "hour": 9,
+      "max_gt_150_pct": 12.174,
+      "max_gt_200_pct": 0.1684,
+      "avg_gt_130_pct": 0.0122,
+      "mean_spread": 82.71
+    },
+    {
+      "hour": 10,
+      "max_gt_150_pct": 11.444,
+      "max_gt_200_pct": 0.1674,
+      "avg_gt_130_pct": 0.0134,
+      "mean_spread": 82.05
+    },
+    {
+      "hour": 11,
+      "max_gt_150_pct": 11.07,
+      "max_gt_200_pct": 0.1826,
+      "avg_gt_130_pct": 0.012,
+      "mean_spread": 81.66
+    },
+    {
+      "hour": 12,
+      "max_gt_150_pct": 11.074,
+      "max_gt_200_pct": 0.1736,
+      "avg_gt_130_pct": 0.0129,
+      "mean_spread": 81.44
+    },
+    {
+      "hour": 13,
+      "max_gt_150_pct": 10.913,
+      "max_gt_200_pct": 0.1596,
+      "avg_gt_130_pct": 0.0136,
+      "mean_spread": 80.99
+    },
+    {
+      "hour": 14,
+      "max_gt_150_pct": 10.576,
+      "max_gt_200_pct": 0.1342,
+      "avg_gt_130_pct": 0.0127,
+      "mean_spread": 80.4
+    },
+    {
+      "hour": 15,
+      "max_gt_150_pct": 10.654,
+      "max_gt_200_pct": 0.1393,
+      "avg_gt_130_pct": 0.0122,
+      "mean_spread": 80.13
+    },
+    {
+      "hour": 16,
+      "max_gt_150_pct": 11.179,
+      "max_gt_200_pct": 0.1457,
+      "avg_gt_130_pct": 0.015,
+      "mean_spread": 80.13
+    },
+    {
+      "hour": 17,
+      "max_gt_150_pct": 11.444,
+      "max_gt_200_pct": 0.1313,
+      "avg_gt_130_pct": 0.0167,
+      "mean_spread": 80.09
+    },
+    {
+      "hour": 18,
+      "max_gt_150_pct": 11.277,
+      "max_gt_200_pct": 0.1141,
+      "avg_gt_130_pct": 0.0218,
+      "mean_spread": 79.59
+    },
+    {
+      "hour": 19,
+      "max_gt_150_pct": 12.079,
+      "max_gt_200_pct": 0.154,
+      "avg_gt_130_pct": 0.0167,
+      "mean_spread": 80.85
+    },
+    {
+      "hour": 20,
+      "max_gt_150_pct": 11.964,
+      "max_gt_200_pct": 0.2109,
+      "avg_gt_130_pct": 0.0166,
+      "mean_spread": 81.13
+    },
+    {
+      "hour": 21,
+      "max_gt_150_pct": 10.905,
+      "max_gt_200_pct": 0.2982,
+      "avg_gt_130_pct": 0.0245,
+      "mean_spread": 79.75
+    },
+    {
+      "hour": 22,
+      "max_gt_150_pct": 10.334,
+      "max_gt_200_pct": 0.2569,
+      "avg_gt_130_pct": 0.0252,
+      "mean_spread": 79.1
+    },
+    {
+      "hour": 23,
+      "max_gt_150_pct": 10.604,
+      "max_gt_200_pct": 0.2324,
+      "avg_gt_130_pct": 0.0316,
+      "mean_spread": 79.28
+    }
+  ],
+  "top10_anomaly_districts_max_gt_200": [
+    {
+      "DISTRICT": "Çatalca",
+      "SIDE": "Avrupa",
+      "rows": 475834,
+      "max_gt_200_cnt": 2620,
+      "max_gt_200_pct": 0.5506,
+      "max_gt_150_pct": 25.809,
+      "avg_gt_130_cnt": 564
+    },
+    {
+      "DISTRICT": "Çekmeköy",
+      "SIDE": "Anadolu",
+      "rows": 368595,
+      "max_gt_200_cnt": 1729,
+      "max_gt_200_pct": 0.4691,
+      "max_gt_150_pct": 27.465,
+      "avg_gt_130_cnt": 616
+    },
+    {
+      "DISTRICT": "Arnavutköy",
+      "SIDE": "Avrupa",
+      "rows": 604089,
+      "max_gt_200_cnt": 2503,
+      "max_gt_200_pct": 0.4143,
+      "max_gt_150_pct": 19.585,
+      "avg_gt_130_cnt": 32
+    },
+    {
+      "DISTRICT": "Beykoz",
+      "SIDE": "Anadolu",
+      "rows": 440070,
+      "max_gt_200_cnt": 1664,
+      "max_gt_200_pct": 0.3781,
+      "max_gt_150_pct": 22.327,
+      "avg_gt_130_cnt": 376
+    },
+    {
+      "DISTRICT": "Tuzla",
+      "SIDE": "Anadolu",
+      "rows": 462457,
+      "max_gt_200_cnt": 1384,
+      "max_gt_200_pct": 0.2993,
+      "max_gt_150_pct": 17.427,
+      "avg_gt_130_cnt": 13
+    },
+    {
+      "DISTRICT": "Sancaktepe",
+      "SIDE": "Anadolu",
+      "rows": 209816,
+      "max_gt_200_cnt": 592,
+      "max_gt_200_pct": 0.2822,
+      "max_gt_150_pct": 17.345,
+      "avg_gt_130_cnt": 0
+    },
+    {
+      "DISTRICT": "Sarıyer",
+      "SIDE": "Avrupa",
+      "rows": 610126,
+      "max_gt_200_cnt": 1577,
+      "max_gt_200_pct": 0.2585,
+      "max_gt_150_pct": 12.631,
+      "avg_gt_130_cnt": 25
+    },
+    {
+      "DISTRICT": "Eyüpsultan",
+      "SIDE": "Avrupa",
+      "rows": 547202,
+      "max_gt_200_cnt": 1373,
+      "max_gt_200_pct": 0.2509,
+      "max_gt_150_pct": 18.231,
+      "avg_gt_130_cnt": 13
+    },
+    {
+      "DISTRICT": "Silivri",
+      "SIDE": "Avrupa",
+      "rows": 1003841,
+      "max_gt_200_cnt": 2210,
+      "max_gt_200_pct": 0.2202,
+      "max_gt_150_pct": 15.196,
+      "avg_gt_130_cnt": 533
+    },
+    {
+      "DISTRICT": "Pendik",
+      "SIDE": "Anadolu",
+      "rows": 413913,
+      "max_gt_200_cnt": 666,
+      "max_gt_200_pct": 0.1609,
+      "max_gt_150_pct": 13.963,
+      "avg_gt_130_cnt": 19
+    }
+  ],
+  "all_districts_anomalies": [
+    {
+      "DISTRICT": "Çatalca",
+      "SIDE": "Avrupa",
+      "rows": 475834,
+      "max_gt_200_cnt": 2620,
+      "max_gt_200_pct": 0.5506,
+      "max_gt_150_pct": 25.809,
+      "avg_gt_130_cnt": 564
+    },
+    {
+      "DISTRICT": "Çekmeköy",
+      "SIDE": "Anadolu",
+      "rows": 368595,
+      "max_gt_200_cnt": 1729,
+      "max_gt_200_pct": 0.4691,
+      "max_gt_150_pct": 27.465,
+      "avg_gt_130_cnt": 616
+    },
+    {
+      "DISTRICT": "Arnavutköy",
+      "SIDE": "Avrupa",
+      "rows": 604089,
+      "max_gt_200_cnt": 2503,
+      "max_gt_200_pct": 0.4143,
+      "max_gt_150_pct": 19.585,
+      "avg_gt_130_cnt": 32
+    },
+    {
+      "DISTRICT": "Beykoz",
+      "SIDE": "Anadolu",
+      "rows": 440070,
+      "max_gt_200_cnt": 1664,
+      "max_gt_200_pct": 0.3781,
+      "max_gt_150_pct": 22.327,
+      "avg_gt_130_cnt": 376
+    },
+    {
+      "DISTRICT": "Tuzla",
+      "SIDE": "Anadolu",
+      "rows": 462457,
+      "max_gt_200_cnt": 1384,
+      "max_gt_200_pct": 0.2993,
+      "max_gt_150_pct": 17.427,
+      "avg_gt_130_cnt": 13
+    },
+    {
+      "DISTRICT": "Sancaktepe",
+      "SIDE": "Anadolu",
+      "rows": 209816,
+      "max_gt_200_cnt": 592,
+      "max_gt_200_pct": 0.2822,
+      "max_gt_150_pct": 17.345,
+      "avg_gt_130_cnt": 0
+    },
+    {
+      "DISTRICT": "Sarıyer",
+      "SIDE": "Avrupa",
+      "rows": 610126,
+      "max_gt_200_cnt": 1577,
+      "max_gt_200_pct": 0.2585,
+      "max_gt_150_pct": 12.631,
+      "avg_gt_130_cnt": 25
+    },
+    {
+      "DISTRICT": "Eyüpsultan",
+      "SIDE": "Avrupa",
+      "rows": 547202,
+      "max_gt_200_cnt": 1373,
+      "max_gt_200_pct": 0.2509,
+      "max_gt_150_pct": 18.231,
+      "avg_gt_130_cnt": 13
+    },
+    {
+      "DISTRICT": "Silivri",
+      "SIDE": "Avrupa",
+      "rows": 1003841,
+      "max_gt_200_cnt": 2210,
+      "max_gt_200_pct": 0.2202,
+      "max_gt_150_pct": 15.196,
+      "avg_gt_130_cnt": 533
+    },
+    {
+      "DISTRICT": "Pendik",
+      "SIDE": "Anadolu",
+      "rows": 413913,
+      "max_gt_200_cnt": 666,
+      "max_gt_200_pct": 0.1609,
+      "max_gt_150_pct": 13.963,
+      "avg_gt_130_cnt": 19
+    },
+    {
+      "DISTRICT": "Başakşehir",
+      "SIDE": "Avrupa",
+      "rows": 341462,
+      "max_gt_200_cnt": 428,
+      "max_gt_200_pct": 0.1253,
+      "max_gt_150_pct": 14.264,
+      "avg_gt_130_cnt": 6
+    },
+    {
+      "DISTRICT": "Sultangazi",
+      "SIDE": "Avrupa",
+      "rows": 133007,
+      "max_gt_200_cnt": 155,
+      "max_gt_200_pct": 0.1165,
+      "max_gt_150_pct": 11.944,
+      "avg_gt_130_cnt": 0
+    },
+    {
+      "DISTRICT": "Sultanbeyli",
+      "SIDE": "Anadolu",
+      "rows": 68806,
+      "max_gt_200_cnt": 75,
+      "max_gt_200_pct": 0.109,
+      "max_gt_150_pct": 18.984,
+      "avg_gt_130_cnt": 0
+    },
+    {
+      "DISTRICT": "Ümraniye",
+      "SIDE": "Anadolu",
+      "rows": 334346,
+      "max_gt_200_cnt": 143,
+      "max_gt_200_pct": 0.0428,
+      "max_gt_150_pct": 5.448,
+      "avg_gt_130_cnt": 0
+    },
+    {
+      "DISTRICT": "Esenyurt",
+      "SIDE": "Avrupa",
+      "rows": 184707,
+      "max_gt_200_cnt": 65,
+      "max_gt_200_pct": 0.0352,
+      "max_gt_150_pct": 7.129,
+      "avg_gt_130_cnt": 1
+    },
+    {
+      "DISTRICT": "Beşiktaş",
+      "SIDE": "Avrupa",
+      "rows": 158781,
+      "max_gt_200_cnt": 31,
+      "max_gt_200_pct": 0.0195,
+      "max_gt_150_pct": 2.607,
+      "avg_gt_130_cnt": 0
+    },
+    {
+      "DISTRICT": "Büyükçekmece",
+      "SIDE": "Avrupa",
+      "rows": 362592,
+      "max_gt_200_cnt": 69,
+      "max_gt_200_pct": 0.019,
+      "max_gt_150_pct": 6.0,
+      "avg_gt_130_cnt": 17
+    },
+    {
+      "DISTRICT": "Il Siniri Disi",
+      "SIDE": "Il Disi",
+      "rows": 171028,
+      "max_gt_200_cnt": 23,
+      "max_gt_200_pct": 0.0134,
+      "max_gt_150_pct": 6.633,
+      "avg_gt_130_cnt": 2
+    },
+    {
+      "DISTRICT": "Kağıthane",
+      "SIDE": "Avrupa",
+      "rows": 103099,
+      "max_gt_200_cnt": 11,
+      "max_gt_200_pct": 0.0107,
+      "max_gt_150_pct": 3.653,
+      "avg_gt_130_cnt": 0
+    },
+    {
+      "DISTRICT": "Ataşehir",
+      "SIDE": "Anadolu",
+      "rows": 201489,
+      "max_gt_200_cnt": 21,
+      "max_gt_200_pct": 0.0104,
+      "max_gt_150_pct": 2.744,
+      "avg_gt_130_cnt": 0
+    },
+    {
+      "DISTRICT": "Şile",
+      "SIDE": "Anadolu",
+      "rows": 201072,
+      "max_gt_200_cnt": 15,
+      "max_gt_200_pct": 0.0075,
+      "max_gt_150_pct": 1.456,
+      "avg_gt_130_cnt": 391
+    },
+    {
+      "DISTRICT": "Kartal",
+      "SIDE": "Anadolu",
+      "rows": 206135,
+      "max_gt_200_cnt": 15,
+      "max_gt_200_pct": 0.0073,
+      "max_gt_150_pct": 1.669,
+      "avg_gt_130_cnt": 0
+    },
+    {
+      "DISTRICT": "Gaziosmanpaşa",
+      "SIDE": "Avrupa",
+      "rows": 77326,
+      "max_gt_200_cnt": 5,
+      "max_gt_200_pct": 0.0065,
+      "max_gt_150_pct": 1.842,
+      "avg_gt_130_cnt": 0
+    },
+    {
+      "DISTRICT": "Avcılar",
+      "SIDE": "Avrupa",
+      "rows": 180842,
+      "max_gt_200_cnt": 10,
+      "max_gt_200_pct": 0.0055,
+      "max_gt_150_pct": 2.202,
+      "avg_gt_130_cnt": 0
+    },
+    {
+      "DISTRICT": "Esenler",
+      "SIDE": "Avrupa",
+      "rows": 124531,
+      "max_gt_200_cnt": 6,
+      "max_gt_200_pct": 0.0048,
+      "max_gt_150_pct": 1.951,
+      "avg_gt_130_cnt": 0
+    },
+    {
+      "DISTRICT": "Zeytinburnu",
+      "SIDE": "Avrupa",
+      "rows": 85878,
+      "max_gt_200_cnt": 4,
+      "max_gt_200_pct": 0.0047,
+      "max_gt_150_pct": 0.998,
+      "avg_gt_130_cnt": 0
+    },
+    {
+      "DISTRICT": "Bağcılar",
+      "SIDE": "Avrupa",
+      "rows": 184715,
+      "max_gt_200_cnt": 8,
+      "max_gt_200_pct": 0.0043,
+      "max_gt_150_pct": 2.762,
+      "avg_gt_130_cnt": 0
+    },
+    {
+      "DISTRICT": "Maltepe",
+      "SIDE": "Anadolu",
+      "rows": 331526,
+      "max_gt_200_cnt": 13,
+      "max_gt_200_pct": 0.0039,
+      "max_gt_150_pct": 1.751,
+      "avg_gt_130_cnt": 0
+    },
+    {
+      "DISTRICT": "Güngören",
+      "SIDE": "Avrupa",
+      "rows": 51540,
+      "max_gt_200_cnt": 2,
+      "max_gt_200_pct": 0.0039,
+      "max_gt_150_pct": 0.53,
+      "avg_gt_130_cnt": 0
+    },
+    {
+      "DISTRICT": "Kadıköy",
+      "SIDE": "Anadolu",
+      "rows": 218143,
+      "max_gt_200_cnt": 8,
+      "max_gt_200_pct": 0.0037,
+      "max_gt_150_pct": 1.096,
+      "avg_gt_130_cnt": 0
+    },
+    {
+      "DISTRICT": "Bahçelievler",
+      "SIDE": "Avrupa",
+      "rows": 133181,
+      "max_gt_200_cnt": 4,
+      "max_gt_200_pct": 0.003,
+      "max_gt_150_pct": 2.486,
+      "avg_gt_130_cnt": 0
+    },
+    {
+      "DISTRICT": "Beylikdüzü",
+      "SIDE": "Avrupa",
+      "rows": 68183,
+      "max_gt_200_cnt": 2,
+      "max_gt_200_pct": 0.0029,
+      "max_gt_150_pct": 0.418,
+      "avg_gt_130_cnt": 0
+    },
+    {
+      "DISTRICT": "Üsküdar",
+      "SIDE": "Anadolu",
+      "rows": 301296,
+      "max_gt_200_cnt": 7,
+      "max_gt_200_pct": 0.0023,
+      "max_gt_150_pct": 0.259,
+      "avg_gt_130_cnt": 1
+    },
+    {
+      "DISTRICT": "Küçükçekmece",
+      "SIDE": "Avrupa",
+      "rows": 276062,
+      "max_gt_200_cnt": 5,
+      "max_gt_200_pct": 0.0018,
+      "max_gt_150_pct": 0.212,
+      "avg_gt_130_cnt": 0
+    },
+    {
+      "DISTRICT": "Bayrampaşa",
+      "SIDE": "Avrupa",
+      "rows": 73029,
+      "max_gt_200_cnt": 1,
+      "max_gt_200_pct": 0.0014,
+      "max_gt_150_pct": 1.91,
+      "avg_gt_130_cnt": 0
+    },
+    {
+      "DISTRICT": "Fatih",
+      "SIDE": "Avrupa",
+      "rows": 154529,
+      "max_gt_200_cnt": 2,
+      "max_gt_200_pct": 0.0013,
+      "max_gt_150_pct": 0.046,
+      "avg_gt_130_cnt": 0
+    },
+    {
+      "DISTRICT": "Beyoğlu",
+      "SIDE": "Avrupa",
+      "rows": 85912,
+      "max_gt_200_cnt": 1,
+      "max_gt_200_pct": 0.0012,
+      "max_gt_150_pct": 0.178,
+      "avg_gt_130_cnt": 0
+    },
+    {
+      "DISTRICT": "Şişli",
+      "SIDE": "Avrupa",
+      "rows": 85916,
+      "max_gt_200_cnt": 1,
+      "max_gt_200_pct": 0.0012,
+      "max_gt_150_pct": 0.322,
+      "avg_gt_130_cnt": 0
+    },
+    {
+      "DISTRICT": "Bakırköy",
+      "SIDE": "Avrupa",
+      "rows": 205464,
+      "max_gt_200_cnt": 2,
+      "max_gt_200_pct": 0.001,
+      "max_gt_150_pct": 0.2,
+      "avg_gt_130_cnt": 0
+    }
+  ],
+  "low_sample_noise_by_vehicle_bucket": [
+    {
+      "veh_bucket_id": 1,
+      "veh_bucket": "1 arac",
+      "rows": 185580,
+      "row_pct": 1.812,
+      "mean_avg_speed": 60.4,
+      "global_std_speed": 28.34,
+      "mae_from_cell_hour_mean": 11.24,
+      "std_dev_from_cell_mean": 10.26,
+      "avg_gt_130_pct": 0.8988,
+      "avg_lt_10_pct": 1.3601
+    },
+    {
+      "veh_bucket_id": 2,
+      "veh_bucket": "2-5 arac",
+      "rows": 618555,
+      "row_pct": 6.04,
+      "mean_avg_speed": 59.72,
+      "global_std_speed": 25.5,
+      "mae_from_cell_hour_mean": 7.05,
+      "std_dev_from_cell_mean": 6.56,
+      "avg_gt_130_pct": 0.1306,
+      "avg_lt_10_pct": 0.1327
+    },
+    {
+      "veh_bucket_id": 3,
+      "veh_bucket": "6-10 arac",
+      "rows": 644578,
+      "row_pct": 6.294,
+      "mean_avg_speed": 57.86,
+      "global_std_speed": 24.85,
+      "mae_from_cell_hour_mean": 5.0,
+      "std_dev_from_cell_mean": 4.78,
+      "avg_gt_130_pct": 0.0158,
+      "avg_lt_10_pct": 0.0324
+    },
+    {
+      "veh_bucket_id": 4,
+      "veh_bucket": "11-20 arac",
+      "rows": 1082529,
+      "row_pct": 10.571,
+      "mean_avg_speed": 57.15,
+      "global_std_speed": 25.18,
+      "mae_from_cell_hour_mean": 4.03,
+      "std_dev_from_cell_mean": 3.97,
+      "avg_gt_130_pct": 0.0022,
+      "avg_lt_10_pct": 0.0388
+    },
+    {
+      "veh_bucket_id": 5,
+      "veh_bucket": "21-50 arac",
+      "rows": 2168709,
+      "row_pct": 21.178,
+      "mean_avg_speed": 56.41,
+      "global_std_speed": 26.28,
+      "mae_from_cell_hour_mean": 3.33,
+      "std_dev_from_cell_mean": 3.69,
+      "avg_gt_130_pct": 0.0003,
+      "avg_lt_10_pct": 0.026
+    },
+    {
+      "veh_bucket_id": 6,
+      "veh_bucket": "51-100 arac",
+      "rows": 2055053,
+      "row_pct": 20.068,
+      "mean_avg_speed": 54.91,
+      "global_std_speed": 27.35,
+      "mae_from_cell_hour_mean": 3.03,
+      "std_dev_from_cell_mean": 3.91,
+      "avg_gt_130_pct": 0.0,
+      "avg_lt_10_pct": 0.0002
+    },
+    {
+      "veh_bucket_id": 7,
+      "veh_bucket": "100+ arac",
+      "rows": 3485536,
+      "row_pct": 34.037,
+      "mean_avg_speed": 56.85,
+      "global_std_speed": 25.34,
+      "mae_from_cell_hour_mean": 4.17,
+      "std_dev_from_cell_mean": 5.28,
+      "avg_gt_130_pct": 0.0,
+      "avg_lt_10_pct": 0.0
+    }
+  ]
+}
