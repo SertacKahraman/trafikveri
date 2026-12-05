@@ -7,7 +7,7 @@ from pathlib import Path
 from pyspark.sql import DataFrame, functions as F
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from partial_hours import detect_partial_hours, hourly_profile
+from partial_hours import detect_partial_hours, hourly_profile, in_partial_hours
 from spark_session import get_spark
 
 IN_PARQUET = Path("data/processed/enriched_temporal.parquet")
@@ -106,7 +106,7 @@ def main():
     # Gizli kismi kesinti saatleri (src/partial_hours.py): satirlar tutulur ama bayraklanir
     partial_hours = detect_partial_hours(hourly_profile(df_raw))
     partial_ts = [p["date_time"] for p in partial_hours]
-    is_partial_hour = F.date_format("DATE_TIME", "yyyy-MM-dd HH:mm").isin(partial_ts) if partial_ts else F.lit(False)
+    is_partial_hour = in_partial_hours(partial_hours)
 
     is_clipped = (
         (F.col("MAXIMUM_SPEED") > 180)

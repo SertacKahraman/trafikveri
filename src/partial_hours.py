@@ -14,22 +14,27 @@ from collections import defaultdict
 from datetime import datetime, timedelta
 from statistics import median
 
-from pyspark.sql import DataFrame
+from pyspark.sql import Column, DataFrame
 from pyspark.sql import functions as F
 
 START = datetime(2024, 6, 1, 0, 0)
 END = datetime(2024, 11, 30, 23, 0)
 TS_FORMAT = "%Y-%m-%d %H:%M"
+WINDOW_HOURS = [START + timedelta(hours=i) for i in range((END - START) // timedelta(hours=1) + 1)]
 
 VOL_RATIO_COLLAPSE = 0.25
 CELL_RATIO_COLLAPSE = 0.50
 VOL_RATIO_EDGE = 0.50
 
 
+def _hour_key() -> Column:
+    return F.date_format("DATE_TIME", "yyyy-MM-dd HH:mm")
+
+
 def hourly_profile(df: DataFrame) -> dict:
     """{datetime: (hucre, toplam_arac, is_holiday)}. Saat Spark tarafinda metne cevrilir, driver TZ'sinden bagimsizdir."""
     rows = (
-        df.groupBy(F.date_format("DATE_TIME", "yyyy-MM-dd HH:mm").alias("ts"))
+        df.groupBy(_hour_key().alias("ts"))
         .agg(
             F.count("*").alias("cells"),
             F.sum("NUMBER_OF_VEHICLES").alias("vehicles"),
@@ -41,6 +46,17 @@ def hourly_profile(df: DataFrame) -> dict:
         datetime.strptime(r["ts"], TS_FORMAT): (int(r["cells"]), int(r["vehicles"]), bool(r["is_holiday"]))
         for r in rows
     }
+
+
+def missing_hours(profile: dict) -> list[datetime]:
+    """Calisma penceresinde hic satiri olmayan saatler (zaman sirali)."""
+    return [dt for dt in WINDOW_HOURS if dt not in profile]
+
+
+def in_partial_hours(partial_hours: list[dict]) -> Column:
+    """DATE_TIME kismi kesinti saatlerinden birindeyse True."""
+    ts = [p["date_time"] for p in partial_hours]
+    return _hour_key().isin(ts) if ts else F.lit(False)
 
 
 def detect_partial_hours(profile: dict) -> list[dict]:
@@ -60,13 +76,7 @@ def detect_partial_hours(profile: dict) -> list[dict]:
         dt for dt, (vr, cr, hol) in stats.items()
         if not hol and (vr < VOL_RATIO_COLLAPSE or cr < CELL_RATIO_COLLAPSE)
     }
-    missing = set()
-    cur = START
-    while cur <= END:
-        if cur not in profile:
-            missing.add(cur)
-        cur += timedelta(hours=1)
-    bad = collapse | missing
+    bad = collapse | set(missing_hours(profile))
     one = timedelta(hours=1)
     edge = {
         dt for dt, (vr, _, hol) in stats.items()
