@@ -91,10 +91,10 @@ Script: `src/01_prep_eda/01_csv_to_parquet.py` | Ham metrik JSON: `report/01_ste
 ## 6. Adım 3 Ölçümleri: Zamansal Özellik Türetme (Sunum Verileri)
 
 Script: `src/01_prep_eda/02_temporal_features.py` | Ham metrik JSON: `report/01_step3_temporal_metrics.json`  
-Çıktı: `data/processed/enriched_temporal.parquet` (18 sütun, 10.240.540 satır, 6 partition `2024-06`..`2024-11`, 0 null).
+Çıktı: `data/processed/enriched_temporal.parquet` (**21 sütun**, 10.240.540 satır, 6 partition `2024-06`..`2024-11`, 0 null).
 
-* **Türetilen 9 Sütun:** `year`, `month`, `day`, `hour`, `day_of_week` (ISO 1=Pazartesi..7=Pazar), `day_name`, `is_weekend`, `season`, `time_slot`.
-* **İşlem Süresi & Boyut:** 9 sütun ekleme + Parquet yazma **12,18 sn**; 4 özet sorgu toplam **3,66 sn**. Disk boyutu `67,87 MB → 70,13 MB` (**+2,26 MB**).
+* **Türetilen 12 Sütun:** `year`, `month`, `day`, `hour`, `day_of_week` (ISO 1=Pazartesi..7=Pazar), `day_name`, `is_weekend`, `season`, `time_slot`, **`is_holiday`**, **`holiday_name`** (Kurban Bayramı 15–23 Haz, 15 Temmuz, 30 Ağustos, 29 Ekim), **`is_school_open`** (9 Eylül açılış, 11–15 Kasım ara tatil hariç).
+* **İşlem Süresi & Boyut:** 12 sütun ekleme + Parquet yazma **29,73 sn**; disk boyutu `67,87 MB → 72,17 MB` (**+4,30 MB**).
 
 ### Zaman Dilimi Bazlı Özet (6 Ay, 10,24 M Satır)
 | Zaman Dilimi | Satır Sayısı | Ort. Hız (km/s) | Ort. Araç |
@@ -108,7 +108,9 @@ Script: `src/01_prep_eda/02_temporal_features.py` | Ham metrik JSON: `report/01_
 ### Hafta İçi vs. Hafta Sonu, Gün ve Mevsim Öne Çıkanları
 * **Hafta içi vs. Hafta sonu:** Hafta içi `56,18 km/s` / `116,58 araç` vs. Hafta sonu `57,94 km/s` / `83,68 araç` (**%28,2 daha az araç**).
 * **En sıkışık / en akıcı günler:** En yavaş gün **Cuma (`55,94 km/s`)** ve **Perşembe (`55,95 km/s`, `119,90 araç`)**; en akıcı gün **Pazar (`59,12 km/s`, `68,60 araç`)**.
-* **Yaz vs. Sonbahar (Okul Açılışı Etkisi):** **Yaz (`57,12 km/s`, `105,26 araç`)** → **Sonbahar (`56,29 km/s`, `108,47 araç`)**.
+* **Yaz vs. Sonbahar:** **Yaz (`57,12 km/s`, `105,26 araç`)** → **Sonbahar (`56,29 km/s`, `108,47 araç`)**.
+* **Hafta İçi Resmi Tatil Etkisi:** Normal hafta içi (`119,10 araç`, `55,98 km/s`) ile kıyaslandığında **Kurban Bayramı (`72,96 araç` / -%38,7, `60,11 km/s`)**, **29 Ekim (`86,53` / -%27,3)**, **15 Temmuz (`89,18` / -%25,1)** ve **30 Ağustos (`92,49` / -%22,3)** günlerinde trafik belirgin biçimde düşmektedir.
+* **Okul Açılışı (Tatilsiz Hafta İçi):** Okul kapalı (`56,14 km/s`) → Okul açık (`55,78 km/s`).
 
 ---
 
@@ -200,9 +202,11 @@ Script: `src/02_data_quality/03_gps_anomaly_noise.py` | Ham metrik JSON: `report
   * `51–100 araç` (`2.055.053` satır, `%20,07`): Sapma (MAE) = **`3,03 km/s`** (**3,7× daha kararlı**), `AVG > 130` oranı **`%0,000`**.
   * Toplam düşük örneklemli kayıt (`<= 5` araç): **804.135 satır (%7,85)** — `AVG > 130` uç değerlerinin neredeyse tamamı bu gruptan kaynaklanmaktadır.
 
-### 9.4. Adım 4: Temizleme, Kalite Bayraklama ve Eksik Doldurma Pipeline'ı
+### 9.4. Adım 4: Temizleme, Kalite Bayraklama ve 3 Senaryolu Imputation Doğrulaması
 Script: `src/02_data_quality/04_clean_and_impute.py` | Ham metrik JSON: `report/02_step4_cleaning_metrics.json`  
-Çıktı: `data/processed/cleaned_traffic.parquet` (**10.069.512 satır**, 28 sütun, 6 partition `2024-06`..`2024-11`, **119,03 MB**, yazma süresi **38,95 sn**).
+Çıktı: `data/processed/cleaned_traffic.parquet` (**10.069.512 satır**, **31 sütun**, 6 partition `2024-06`..`2024-11`, **121,98 MB**, yazma süresi **58,33 sn**, **0 sentetik satır**).
+
+> **Önemli Metodoloji & MNAR Kararı:** `cleaned_traffic.parquet` içine **sentetik doldurulmuş satır YAZILMAMIŞTIR** (`synthetic_rows_added = 0`). Aktif saatlerdeki 338.674 örtük boşluk gece/kırsal bölgelerde araç geçmemesinden kaynaklı (MNAR) olduğu için ortalamayla doldurmak gece ve kırsal trafiği olduğundan yoğun gösterir; ayrıca araç yokken trafik hızı tanımsızdır. Bu nedenle ana veri seti yalnızca gerçek gözlemlerle korunmuş, doldurma stratejisi ise 3 ayrı senaryoda karşılaştırmalı olarak doğrulanmıştır.
 
 * **Uygulanan Temizleme Kuralları:**
   1. İstanbul il sınırı dışı (`SIDE == 'Il Disi'`) **171.028 satır (%1,67)** ana analiz setinden çıkarıldı.
@@ -212,25 +216,29 @@ Script: `src/02_data_quality/04_clean_and_impute.py` | Ham metrik JSON: `report/
 #### Temizlik Öncesi vs. Sonrası Karşılaştırma
 | Metrik | Temizlik Öncesi (Ham) | Temizlik Sonrası (`cleaned_traffic`) |
 | :--- | :---: | :---: |
-| **Satır Sayısı** | 10.240.540 | **10.069.512** *(il dışı -%1,67)* |
+| **Satır Sayısı** | 10.240.540 | **10.069.512** *(il dışı -%1,67, sentetik satır: 0)* |
 | **`AVERAGE_SPEED` (Ort / Max)** | 56,70 / **207 km/s** | 56,53 / **130 km/s** |
 | **`MAXIMUM_SPEED` (Ort / Max)** | 102,21 / **255 km/s** | 101,91 / **180 km/s** |
 | **`MINIMUM_SPEED` (Min)** | 0 km/s | **1 km/s** |
 | **`HIGH` Kalite Oranı** | — | **%90,71** (`9.134.004` satır) |
 
-#### Eksik Doldurma (Imputation) Doğrulama Testi (`202.144` Maskelenen Kayıt — 6,89 sn)
-| Doldurma Yöntemi | MAE (km/s) | RMSE (km/s) | İyileşme |
-| :--- | :---: | :---: | :---: |
-| **Yöntem A:** Basit `GEOHASH` Ortalaması | 5,785 | 8,386 | — |
-| **Yöntem B:** Uzamsal-Zamansal `(GEOHASH, is_weekend, hour)` | **3,790** | **6,036** | **MAE -%34,49 / RMSE -%28,02** |
+#### 3 Senaryolu × 2 Hedefli Imputation Doğrulama Testi (25,08 sn)
+*(Yöntem A: Basit `GEOHASH` Ortalaması vs. Yöntem B: `(GEOHASH, is_weekend, is_holiday, hour)` Uzamsal-Zamansal Ortalama)*
+
+| Senaryo | Test Satırı | Hız MAE (A → B) | Hız İyileşme | Araç MAE (A → B) | Araç İyileşme |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **1. Rastgele %2 (MCAR — İyimser)** | 202.144 | `5,76 → 3,69 km/s` | **-%35,96** | `45,59 → 16,09` | **-%64,72** |
+| **2. 48s Blok Kesinti (15–16 Eki)** | 112.480 | `6,16 → 3,32 km/s` | **-%46,08** | `59,11 → 16,92` | **-%71,37** |
+| **3. Gece 00–05 & Kırsal (MNAR)** | 11.254 | `7,63 → 5,41 km/s` | **-%29,07** | `35,33 → 5,38` | **-%84,77** |
 
 ### 9.5. Adım 5: Veri Kalitesi Sunum Grafikleri (`report/figures/02_dq_*.png`)
-Script: `src/02_data_quality/05_dq_plots.py` (`2,86 sn`) | Metrik: `report/02_step5_plots_metrics.json`
+Script: `src/02_data_quality/05_dq_plots.py` (`2,74 sn`) | Metrik: `report/02_step5_plots_metrics.json`
 1. `02_dq_missing_timeline.png` — 6 aylık sistemik saat kesintileri zaman çizelgesi (14 Haz 24s, 25–26 Haz 48s, 7–10 Ağu 23s)
 2. `02_dq_missing_by_hour_district.png` — Saate (03:00 %7,55 vs 14:00 %2,11) ve ilçeye (Şile %11,71) göre örtük eksik oranları
 3. `02_dq_speed_anomalies.png` — GPS hız sıçrama/spread eşik oranları ve `MAX > 200` en yüksek 10 ilçe
 4. `02_dq_low_sample_noise.png` — Araç sayısına göre hücre-saat sapması (`1 araç: 11,24` vs `51–100: 3,03 km/s`) ve uç hız patlaması
-5. `02_dq_before_after_cleaning.png` — Temizlenmiş kalite katmanları (`%90,71 HIGH`) ve Imputation MAE/RMSE karşılaştırması
+5. `02_dq_before_after_cleaning.png` — 3 senaryolu (MCAR / 48s Blok / Gece-Kırsal MNAR) Hız & Araç MAE imputation karşılaştırması
+6. `02_dq_holiday_school_impact.png` — Kurban Bayramı (`-%38,7`), 29 Ekim, 15 Temmuz ve 30 Ağustos hafta içi trafik etkisi
 
 ---
 
@@ -270,7 +278,24 @@ powershell -ExecutionPolicy Bypass -File scripts\download_ibb_traffic.ps1
 .\.venv\Scripts\python.exe src\02_data_quality\04_clean_and_impute.py
 ```
 
-Bu komutlar tamamlandığında **Öğrenci 3 ve 4** doğrudan `spark.read.parquet("data/processed/cleaned_traffic.parquet")` (`10.069.512` satır, 28 sütun, 6 partition `2024-06`–`2024-11`) ile çalışmaya başlayabilir.
+Bu komutlar tamamlandığında **Öğrenci 3 ve 4** doğrudan `spark.read.parquet("data/processed/cleaned_traffic.parquet")` (`10.069.512` satır, **31 sütun**, 6 partition `2024-06`–`2024-11`) ile çalışmaya başlayabilir.
+
+### Öğrenci 4 (Modelleme) İçin Kritik Zaman Serisi & `lag` Sözleşmesi
+`cleaned_traffic.parquet` yalnızca gerçek gözlemleri içerir (95 sistemik kesinti saati ve 338.674 MNAR gece/kırsal boşluk için sentetik satır eklenmemiştir). Bu nedenle Öğrenci 4 gecikme (`lag`) özellikleri üretirken **doğrudan satır sırasına göre `lag(1)` almamalıdır** (aksi halde 14 Haziran 24s / 25–26 Haziran 48s kesintilerinde `lag(1)` 1–3 gün öncesini getirir!).
+
+**Zorunlu PySpark Kontrolü (Zaman Farkı Doğrulamalı `lag` veya Tam Saat Izgarası):**
+```python
+from pyspark.sql import Window, functions as F
+
+w = Window.partitionBy("GEOHASH").orderBy("DATE_TIME")
+ts = F.unix_timestamp("DATE_TIME")
+
+df_feat = (
+    df.withColumn("prev_ts", F.lag(ts, 1).over(w))
+      .withColumn("lag_1h_speed", F.when(ts - F.col("prev_ts") == 3600, F.lag("CLEAN_AVG_SPEED", 1).over(w)))
+)
+```
+*(Alternatif: `GEOHASH × 4.392 saat` tam iskelet ızgarası kurulup `left join` sonrası `lag(1)`, `lag(24)`, `lag(168)` hesaplanmalı ve eğitim yalnızca gözlenen satırlarla yapılmalıdır. Ayrıca yeni eklenen `is_holiday` ve `is_school_open` özellikleri modele doğrudan dahil edilmelidir.)*
 
 ---
 
@@ -296,4 +321,5 @@ Bu komutlar tamamlandığında **Öğrenci 3 ve 4** doğrudan `spark.read.parque
 * **Adım 8 — Örtük Eksik Kayıt ve Kesinti Analizi (Öğrenci 2 / Adım 2):** `src/02_data_quality/02_missing_panel_analysis.py` (24,09 sn) ile 95 eksik saatin 6 kesinti bloğu (14 Haz 24s, 25–26 Haz 48s, 7–10 Ağu akşamları 23s) ve aktif saatlerde `338.674` (%3,20) örtük ızgara boşluğu çıkarıldı (`02_step2_missing_metrics.json`). Eksiklerin gece 02–04 (%6,5–7,6) ve kırsal ilçelerde (Şile %11,71 vs. Bahçelievler %0,02) yoğunlaştığı (MNAR) kanıtlandı.
 * **Adım 9 — GPS Hız Sıçraması ve Düşük Örneklem Gürültüsü (Öğrenci 2 / Adım 3):** `src/02_data_quality/03_gps_anomaly_noise.py` (32,48 sn) ile `MAX > 200` (`17.450` kayıt), `AVG > 130` (`2.609` kayıt) ve `<= 5` araçlık `804.135` (%7,85) düşük örneklemli kayıt analiz edildi (`02_step3_anomaly_metrics.json`). `1 araç` grubunun hücre-saat sapmasının (`11,24 km/s`), `51–100 araç` grubunun (`3,03 km/s`) **3,7 katı** olduğu kanıtlandı.
 * **Adım 10 — Temizleme, Bayraklama ve Imputation Doğrulaması (Öğrenci 2 / Adım 4):** `src/02_data_quality/04_clean_and_impute.py` (38,95 sn) ile `data/processed/cleaned_traffic.parquet` (10.069.512 satır, 28 sütun, 119,03 MB, 6 partition) üretildi (`02_step4_cleaning_metrics.json`). %90,71 `HIGH` kalite oranı elde edildi; %2 maskeleme testinde (`202.144` satır) uzamsal-zamansal doldurma, basit ortalamaya göre MAE'yi **%34,49** (`5,79 → 3,79 km/s`), RMSE'yi **%28,02** (`8,39 → 6,04 km/s`) düşürdü.
-* **Adım 11 — Veri Kalitesi Sunum Grafikleri (Öğrenci 2 / Adım 5 — TAMAMLANDI):** `src/02_data_quality/05_dq_plots.py` (2,86 sn) ile 5 adet 300 DPI PNG grafik (`report/figures/02_dq_*.png`) üretildi. **Öğrenci 2'nin tüm görevleri tamamlandı.**
+* **Adım 11 — Veri Kalitesi Sunum Grafikleri (Öğrenci 2 / Adım 5 — TAMAMLANDI):** `src/02_data_quality/05_dq_plots.py` (2,74 sn) ile 6 adet 300 DPI PNG grafik (`report/figures/02_dq_*.png`) üretildi.
+* **Adım 12 — Model Öncesi Teknik İnceleme Düzeltmeleri (Öğrenci 1 & 2 Final):** `02_temporal_features.py`'ye `is_holiday`, `holiday_name`, `is_school_open` eklendi (Kurban Bayramı'nda hafta içi araç hacmi -%38,7); `04_clean_and_impute.py` 31 sütunlu `cleaned_traffic.parquet` (0 sentetik satır, MNAR politikası) ve 3 senaryolu (MCAR / 48s Blok / Gece-Kırsal) × 2 hedefli (Hız + Araç) imputation testiyle yenilendi; `02_dq_before_after_cleaning.png` güncellendi, `02_dq_holiday_school_impact.png` eklendi ve Öğrenci 4 için `lag` zaman farkı sözleşmesi belgelendi.

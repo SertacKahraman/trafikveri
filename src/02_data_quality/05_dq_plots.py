@@ -13,6 +13,7 @@ STEP1 = Path("report/02_step1_structural_metrics.json")
 STEP2 = Path("report/02_step2_missing_metrics.json")
 STEP3 = Path("report/02_step3_anomaly_metrics.json")
 STEP4 = Path("report/02_step4_cleaning_metrics.json")
+TEMPORAL_STEP3 = Path("report/01_step3_temporal_metrics.json")
 FIG_DIR = Path("report/figures")
 OUT_METRICS = Path("report/02_step5_plots_metrics.json")
 
@@ -176,53 +177,101 @@ def plot_4_low_sample_noise(m3: dict) -> str:
 
 
 def plot_5_before_after_imputation(m4: dict) -> str:
-    tiers = pd.DataFrame(m4["quality_tier_distribution"])
-    imp = m4["imputation_benchmark"]
+    bms = m4["imputation_benchmarks"]
+    sc_keys = ["mcar_random_2pct", "block_outage_48h", "mnar_night_rural"]
+    sc_labels = ["Rastgele %2\n(MCAR)", "48s Blok Kesinti\n(15–16 Eki)", "Gece 00–05 &\nKırsal (MNAR)"]
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14, 5.4))
+    spd_a = [bms[k]["speed_a_mae"] for k in sc_keys]
+    spd_b = [bms[k]["speed_b_mae"] for k in sc_keys]
+    spd_imp = [bms[k]["speed_mae_improvement_pct"] for k in sc_keys]
 
-    label_map = {
-        "HIGH": "Yüksek Kalite\n(HIGH)",
-        "LOW_SAMPLE": "Düşük Örneklem\n(veh ≤ 5)",
-        "CLIPPED": "Hız Kırpılan\n(CLIPPED)",
-        "LOW_SAMPLE_AND_CLIPPED": "Düşük Örneklem +\nKırpılan",
-    }
-    t_labels = [label_map.get(t, t) for t in tiers["quality_tier"]]
-    t_colors = ["#10B981", "#F59E0B", "#EA580C", "#DC2626"]
-    bars1 = ax1.bar(t_labels, tiers["pct"], color=t_colors, width=0.55)
-    ax1.set_title("Temizlenmiş Veri Seti Kalite Katmanları (10,07M Satır)")
-    ax1.set_ylabel("Kayıt Oranı (%)")
-    ax1.set_ylim(0, 105)
-    ax1.grid(axis="y", linestyle="--", alpha=0.4)
-    for b, p, r in zip(bars1, tiers["pct"], tiers["rows"]):
-        ax1.text(b.get_x() + b.get_width() / 2, p + 1.8, f"%{p:.2f}\n({r/1e6:.2f}M)", ha="center", fontsize=8.8, fontweight="bold")
+    veh_a = [bms[k]["veh_a_mae"] for k in sc_keys]
+    veh_b = [bms[k]["veh_b_mae"] for k in sc_keys]
+    veh_imp = [bms[k]["veh_mae_improvement_pct"] for k in sc_keys]
 
-    # Sag: Imputation karsilastirmasi
-    metrics_lbl = ["MAE (km/s)", "RMSE (km/s)"]
-    m_a = [imp["method_a_geo_mae"], imp["method_a_geo_rmse"]]
-    m_b = [imp["method_b_st_mae"], imp["method_b_st_rmse"]]
-    impr = [imp["mae_improvement_pct"], imp["rmse_improvement_pct"]]
-
-    x = np.arange(len(metrics_lbl))
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14.5, 5.6))
+    x = np.arange(len(sc_keys))
     w = 0.34
-    ax2.bar(x - w / 2, m_a, w, color="#94A3B8", label="Yöntem A: Basit Geohash Ort.")
-    ax2.bar(x + w / 2, m_b, w, color="#2563EB", label="Yöntem B: Uzamsal-Zamansal (Geohash+Saat+HaftaSonu)")
-    ax2.set_title(f"Eksik Doldurma (Imputation) Doğrulama Testi ({imp['masked_test_rows']:,} Satır)")
-    ax2.set_xticks(x)
-    ax2.set_xticklabels(metrics_lbl)
-    ax2.set_ylabel("Hata (km/s) — Düşük Daha İyi")
-    ax2.set_ylim(0, 10.5)
-    ax2.grid(axis="y", linestyle="--", alpha=0.4)
-    ax2.legend(loc="upper left", fontsize=8.8)
 
+    ax1.bar(x - w / 2, spd_a, w, color="#94A3B8", label="Yöntem A: Basit Geohash Ort.")
+    ax1.bar(x + w / 2, spd_b, w, color="#2563EB", label="Yöntem B: Geohash + HaftaSonu + Tatil + Saat")
+    ax1.set_title("3 Senaryolu Imputation Testi — Hız MAE (km/s)")
+    ax1.set_xticks(x)
+    ax1.set_xticklabels(sc_labels)
+    ax1.set_ylabel("Ortalama Mutlak Hata — MAE (km/s)")
+    ax1.set_ylim(0, 9.6)
+    ax1.grid(axis="y", linestyle="--", alpha=0.4)
+    ax1.legend(loc="upper left", fontsize=8.5)
     for i in range(len(x)):
-        ax2.text(x[i] - w / 2, m_a[i] + 0.18, f"{m_a[i]:.2f}", ha="center", fontsize=9.5, fontweight="bold")
-        ax2.text(x[i] + w / 2, m_b[i] + 0.18, f"{m_b[i]:.2f}", ha="center", fontsize=9.5, fontweight="bold", color="#1D4ED8")
-        ax2.text(x[i], max(m_a[i], m_b[i]) + 0.9, f"-%{impr[i]} hata", ha="center", fontsize=9.5, fontweight="bold",
-                 color="#065F46", bbox=dict(boxstyle="round,pad=0.25", facecolor="#D1FAE5", edgecolor="#10B981"))
+        ax1.text(x[i] - w / 2, spd_a[i] + 0.15, f"{spd_a[i]:.2f}", ha="center", fontsize=9, fontweight="bold")
+        ax1.text(x[i] + w / 2, spd_b[i] + 0.15, f"{spd_b[i]:.2f}", ha="center", fontsize=9, fontweight="bold", color="#1D4ED8")
+        ax1.text(x[i], max(spd_a[i], spd_b[i]) + 0.78, f"-{spd_imp[i]:.1f}%", ha="center", fontsize=9, fontweight="bold",
+                 color="#065F46", bbox=dict(boxstyle="round,pad=0.2", facecolor="#D1FAE5", edgecolor="#10B981"))
 
+    ax2.bar(x - w / 2, veh_a, w, color="#94A3B8", label="Yöntem A: Basit Geohash Ort.")
+    ax2.bar(x + w / 2, veh_b, w, color="#10B981", label="Yöntem B: Geohash + HaftaSonu + Tatil + Saat")
+    ax2.set_title("3 Senaryolu Imputation Testi — Araç Sayısı MAE")
+    ax2.set_xticks(x)
+    ax2.set_xticklabels(sc_labels)
+    ax2.set_ylabel("Ortalama Mutlak Hata — MAE (Araç)")
+    ax2.set_ylim(0, 74)
+    ax2.grid(axis="y", linestyle="--", alpha=0.4)
+    ax2.legend(loc="upper right", fontsize=8.5)
+    for i in range(len(x)):
+        ax2.text(x[i] - w / 2, veh_a[i] + 1.1, f"{veh_a[i]:.1f}", ha="center", fontsize=9, fontweight="bold")
+        ax2.text(x[i] + w / 2, veh_b[i] + 1.1, f"{veh_b[i]:.1f}", ha="center", fontsize=9, fontweight="bold", color="#065F46")
+        ax2.text(x[i], max(veh_a[i], veh_b[i]) + 5.5, f"-{veh_imp[i]:.1f}%", ha="center", fontsize=9, fontweight="bold",
+                 color="#065F46", bbox=dict(boxstyle="round,pad=0.2", facecolor="#D1FAE5", edgecolor="#10B981"))
+
+    fig.suptitle("Eksik Doldurma (Imputation) 3 Senaryolu Doğrulama (Sentetik Satır Eklenmedi)", fontsize=13.5, fontweight="bold", y=1.02)
     plt.tight_layout()
     return save_fig(fig, "02_dq_before_after_cleaning.png")
+
+
+def plot_6_holiday_school_impact(mt3: dict) -> str:
+    df_h = pd.DataFrame(mt3["by_holiday_weekday"])
+    lbl_map = {
+        "Kurban Bayrami": "Kurban Bayramı\n(5 iş günü)",
+        "29 Ekim": "29 Ekim\n(1 gün)",
+        "15 Temmuz": "15 Temmuz\n(1 gün)",
+        "30 Agustos": "30 Ağustos\n(1 gün)",
+        "Normal": "Normal Hafta İçi\n(119 gün)",
+    }
+    order = ["Kurban Bayrami", "29 Ekim", "15 Temmuz", "30 Agustos", "Normal"]
+    df_h = df_h.set_index("holiday_name").reindex(order).reset_index()
+    normal_veh = float(df_h.loc[df_h["holiday_name"] == "Normal", "avg_vehicles"].iloc[0])
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14.5, 5.5))
+    x = np.arange(len(df_h))
+    colors = ["#DC2626", "#F97316", "#F59E0B", "#EAB308", "#2563EB"]
+
+    b1 = ax1.bar(x, df_h["avg_vehicles"], color=colors, width=0.56)
+    ax1.set_title("Hafta İçi Resmi Tatillerde Araç Hacmi Düşüşü")
+    ax1.set_xticks(x)
+    ax1.set_xticklabels([lbl_map[k] for k in df_h["holiday_name"]], fontsize=8.8)
+    ax1.set_ylabel("Hücre Başına Ort. Araç Sayısı")
+    ax1.set_ylim(0, 140)
+    ax1.grid(axis="y", linestyle="--", alpha=0.4)
+    for b, v, nm in zip(b1, df_h["avg_vehicles"], df_h["holiday_name"]):
+        if nm == "Normal":
+            txt = f"{v:.1f}"
+        else:
+            diff_pct = (v - normal_veh) / normal_veh * 100
+            txt = f"{v:.1f}\n({diff_pct:.1f}%)"
+        ax1.text(b.get_x() + b.get_width() / 2, v + 2.5, txt, ha="center", fontsize=8.8, fontweight="bold")
+
+    b2 = ax2.bar(x, df_h["avg_speed"], color=colors, width=0.56)
+    ax2.set_title("Hafta İçi Resmi Tatillerde Ortalama Hız Artışı")
+    ax2.set_xticks(x)
+    ax2.set_xticklabels([lbl_map[k] for k in df_h["holiday_name"]], fontsize=8.8)
+    ax2.set_ylabel("Ortalama Hız (km/s)")
+    ax2.set_ylim(53, 62)
+    ax2.grid(axis="y", linestyle="--", alpha=0.4)
+    for b, v in zip(b2, df_h["avg_speed"]):
+        ax2.text(b.get_x() + b.get_width() / 2, v + 0.18, f"{v:.2f} km/s", ha="center", fontsize=9, fontweight="bold")
+
+    plt.tight_layout()
+    return save_fig(fig, "02_dq_holiday_school_impact.png")
 
 
 def main():
@@ -230,6 +279,7 @@ def main():
     m2 = json.loads(STEP2.read_text(encoding="utf-8"))
     m3 = json.loads(STEP3.read_text(encoding="utf-8"))
     m4 = json.loads(STEP4.read_text(encoding="utf-8"))
+    mt3 = json.loads(TEMPORAL_STEP3.read_text(encoding="utf-8"))
 
     figs = [
         plot_1_missing_timeline(m2),
@@ -237,9 +287,10 @@ def main():
         plot_3_speed_anomalies(m3),
         plot_4_low_sample_noise(m3),
         plot_5_before_after_imputation(m4),
+        plot_6_holiday_school_impact(mt3),
     ]
     elapsed = round(time.perf_counter() - t0, 2)
-    out = {"plotting_5_figs_sec": elapsed, "generated_figures": figs}
+    out = {"plotting_6_figs_sec": elapsed, "generated_figures": figs}
     OUT_METRICS.write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
     print(json.dumps(out, indent=2, ensure_ascii=False))
 

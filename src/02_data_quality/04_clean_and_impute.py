@@ -4,7 +4,7 @@ import sys
 import time
 from pathlib import Path
 
-from pyspark.sql import functions as F
+from pyspark.sql import DataFrame, functions as F
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from spark_session import get_spark
@@ -14,9 +14,60 @@ LOOKUP_PARQUET = Path("data/reference/geohash_lookup.parquet")
 OUT_PARQUET = Path("data/processed/cleaned_traffic.parquet")
 OUT_METRICS = Path("report/02_step4_cleaning_metrics.json")
 
+RURAL_HIGH_MISSING_DISTRICTS = ["Şile", "Sarıyer", "Arnavutköy", "Çatalca", "Beykoz"]
+
 
 def dir_size_mb(path: Path) -> float:
     return round(sum(p.stat().st_size for p in path.rglob("*") if p.is_file()) / (1024 * 1024), 2)
+
+
+def evaluate_imputation(train_df: DataFrame, test_df: DataFrame, label: str) -> dict:
+    """Yontem A (GEOHASH) vs Yontem B (GEOHASH + is_weekend + is_holiday + hour) — Hiz ve Arac Sayisi."""
+    imp_geo = train_df.groupBy("GEOHASH").agg(
+        F.avg("CLEAN_AVG_SPEED").alias("p_geo_spd"),
+        F.avg("NUMBER_OF_VEHICLES").alias("p_geo_veh"),
+    )
+    imp_st_base = train_df.groupBy("GEOHASH", "is_weekend", "hour").agg(
+        F.avg("CLEAN_AVG_SPEED").alias("p_st0_spd"),
+        F.avg("NUMBER_OF_VEHICLES").alias("p_st0_veh"),
+    )
+    imp_st_hol = train_df.groupBy("GEOHASH", "is_weekend", "is_holiday", "hour").agg(
+        F.avg("CLEAN_AVG_SPEED").alias("p_st1_spd"),
+        F.avg("NUMBER_OF_VEHICLES").alias("p_st1_veh"),
+    )
+
+    ev = (
+        test_df
+        .join(imp_geo, on="GEOHASH", how="left")
+        .join(imp_st_base, on=["GEOHASH", "is_weekend", "hour"], how="left")
+        .join(imp_st_hol, on=["GEOHASH", "is_weekend", "is_holiday", "hour"], how="left")
+        .withColumn("p_b_spd", F.coalesce("p_st1_spd", "p_st0_spd", "p_geo_spd"))
+        .withColumn("p_b_veh", F.coalesce("p_st1_veh", "p_st0_veh", "p_geo_veh"))
+        .filter(F.col("p_geo_spd").isNotNull())
+    )
+
+    res = (
+        ev.agg(
+            F.count("*").alias("test_rows"),
+            F.round(F.avg(F.abs(F.col("CLEAN_AVG_SPEED") - F.col("p_geo_spd"))), 3).alias("speed_a_mae"),
+            F.round(F.sqrt(F.avg(F.pow(F.col("CLEAN_AVG_SPEED") - F.col("p_geo_spd"), 2))), 3).alias("speed_a_rmse"),
+            F.round(F.avg(F.abs(F.col("CLEAN_AVG_SPEED") - F.col("p_b_spd"))), 3).alias("speed_b_mae"),
+            F.round(F.sqrt(F.avg(F.pow(F.col("CLEAN_AVG_SPEED") - F.col("p_b_spd"), 2))), 3).alias("speed_b_rmse"),
+            F.round(F.avg(F.abs(F.col("NUMBER_OF_VEHICLES") - F.col("p_geo_veh"))), 3).alias("veh_a_mae"),
+            F.round(F.sqrt(F.avg(F.pow(F.col("NUMBER_OF_VEHICLES") - F.col("p_geo_veh"), 2))), 3).alias("veh_a_rmse"),
+            F.round(F.avg(F.abs(F.col("NUMBER_OF_VEHICLES") - F.col("p_b_veh"))), 3).alias("veh_b_mae"),
+            F.round(F.sqrt(F.avg(F.pow(F.col("NUMBER_OF_VEHICLES") - F.col("p_b_veh"), 2))), 3).alias("veh_b_rmse"),
+        )
+        .collect()[0]
+        .asDict()
+    )
+
+    res["scenario"] = label
+    res["speed_mae_improvement_pct"] = round((1 - res["speed_b_mae"] / res["speed_a_mae"]) * 100, 2)
+    res["speed_rmse_improvement_pct"] = round((1 - res["speed_b_rmse"] / res["speed_a_rmse"]) * 100, 2)
+    res["veh_mae_improvement_pct"] = round((1 - res["veh_b_mae"] / res["veh_a_mae"]) * 100, 2)
+    res["veh_rmse_improvement_pct"] = round((1 - res["veh_b_rmse"] / res["veh_a_rmse"]) * 100, 2)
+    return res
 
 
 def main():
@@ -46,6 +97,7 @@ def main():
     )
 
     # 2. Uzamsal join + il disi filtreleme + GPS hiz kirpma + kalite bayraklari
+    # NOT: Eksik saat/hucreler icin sentetik satir EKLENMEZ (MNAR politikasi).
     df_joined = df_raw.join(F.broadcast(df_lookup), on="GEOHASH", how="left")
     df_istanbul = df_joined.filter(F.col("SIDE") != "Il Disi")
 
@@ -87,7 +139,7 @@ def main():
     )
     clean_write_sec = round(time.perf_counter() - t0, 2)
 
-    # 3. Temizlik sonrasi istatistikler ve kalite katmani dagilimi
+    # 3. Temizlik sonrasi istatistikler
     t1 = time.perf_counter()
     df_out = spark.read.parquet(str(OUT_PARQUET))
     after_stats = (
@@ -119,54 +171,46 @@ def main():
         .orderBy(F.desc("rows"))
         .collect()
     ]
+    post_stats_sec = round(time.perf_counter() - t1, 2)
 
-    # 4. Imputation (Eksik Doldurma) Dogrulama Testi (%2 rastgele maskeleme)
+    # 4. 3 Senaryolu Gercekci Imputation Dogrulama Testi (Hiz + Arac Sayisi)
     t2 = time.perf_counter()
-    train_df, test_df = df_out.select("GEOHASH", "is_weekend", "hour", "CLEAN_AVG_SPEED").randomSplit([0.98, 0.02], seed=42)
-
-    # Yontem A: Sadece GEOHASH ortalamasi
-    imp_geo = train_df.groupBy("GEOHASH").agg(F.avg("CLEAN_AVG_SPEED").alias("pred_geo"))
-    # Yontem B: (GEOHASH, is_weekend, hour) uzamsal-zamansal ortalama
-    imp_st = train_df.groupBy("GEOHASH", "is_weekend", "hour").agg(F.avg("CLEAN_AVG_SPEED").alias("pred_st"))
-
-    eval_df = (
-        test_df
-        .join(imp_geo, on="GEOHASH", how="left")
-        .join(imp_st, on=["GEOHASH", "is_weekend", "hour"], how="left")
-        .withColumn("pred_st_filled", F.coalesce("pred_st", "pred_geo"))
-        .filter(F.col("pred_geo").isNotNull())
+    base_cols = df_out.select(
+        "DATE_TIME", "GEOHASH", "DISTRICT", "is_weekend", "is_holiday", "hour",
+        "CLEAN_AVG_SPEED", "NUMBER_OF_VEHICLES",
     )
 
-    imp_res = (
-        eval_df.agg(
-            F.count("*").alias("masked_test_rows"),
-            F.round(F.avg(F.abs(F.col("CLEAN_AVG_SPEED") - F.col("pred_geo"))), 3).alias("method_a_geo_mae"),
-            F.round(F.sqrt(F.avg(F.pow(F.col("CLEAN_AVG_SPEED") - F.col("pred_geo"), 2))), 3).alias("method_a_geo_rmse"),
-            F.round(F.avg(F.abs(F.col("CLEAN_AVG_SPEED") - F.col("pred_st_filled"))), 3).alias("method_b_st_mae"),
-            F.round(F.sqrt(F.avg(F.pow(F.col("CLEAN_AVG_SPEED") - F.col("pred_st_filled"), 2))), 3).alias("method_b_st_rmse"),
-        )
-        .collect()[0]
-        .asDict()
-    )
-    imp_res["mae_improvement_pct"] = round(
-        (1 - imp_res["method_b_st_mae"] / imp_res["method_a_geo_mae"]) * 100, 2
-    )
-    imp_res["rmse_improvement_pct"] = round(
-        (1 - imp_res["method_b_st_rmse"] / imp_res["method_a_geo_rmse"]) * 100, 2
-    )
+    # Senaryo 1: Rastgele %2 maskeleme (MCAR - iyimser ust sinir)
+    tr_mcar, te_mcar = base_cols.randomSplit([0.98, 0.02], seed=42)
+    res_mcar = evaluate_imputation(tr_mcar, te_mcar, "mcar_random_2pct")
+
+    # Senaryo 2: 48 saatlik tam gun blok kesinti simulasyonu (2024-10-15..16)
+    is_block = (F.col("DATE_TIME") >= "2024-10-15 00:00:00") & (F.col("DATE_TIME") <= "2024-10-16 23:00:00")
+    tr_blk = base_cols.filter(~is_block)
+    te_blk = base_cols.filter(is_block)
+    res_block = evaluate_imputation(tr_blk, te_blk, "block_outage_48h_oct15_16")
+
+    # Senaryo 3: Gece (00-05) & kirsal yuksek eksikli ilceler (MNAR alt kumesi)
+    te_mnar = te_mcar.filter((F.col("hour") <= 5) & (F.col("DISTRICT").isin(RURAL_HIGH_MISSING_DISTRICTS)))
+    res_mnar = evaluate_imputation(tr_mcar, te_mnar, "mnar_night_00_05_rural")
+
     imp_sec = round(time.perf_counter() - t2, 2)
-    stats_sec = round(time.perf_counter() - t1 - imp_sec, 2)
-
     removed_outside_rows = before_stats["rows"] - after_stats["rows"]
 
     metrics = {
         "timings_sec": {
             "clean_and_write_parquet": clean_write_sec,
-            "post_clean_stats": round(max(stats_sec, 0.0), 2),
-            "imputation_validation": imp_sec,
+            "post_clean_stats": post_stats_sec,
+            "imputation_3_scenarios": imp_sec,
         },
         "output_parquet_size_mb": dir_size_mb(OUT_PARQUET),
         "output_columns": df_out.columns,
+        "synthetic_rows_added": 0,
+        "imputation_policy": (
+            "cleaned_traffic.parquet icine sentetik doldurulmus satir YAZILMAMISTIR. "
+            "Aktif saatlerdeki 338.674 bosluk MNAR (gece/kirsal arac gecmemesi) oldugu icin "
+            "ortalamayla doldurma trafigi sisebilir; doldurma yalnizca 3 senaryoda kiyaslamali test edilmistir."
+        ),
         "cleaning_rules": {
             "removed_outside_istanbul_rows": removed_outside_rows,
             "removed_outside_istanbul_pct": round(removed_outside_rows * 100.0 / before_stats["rows"], 3),
@@ -178,12 +222,22 @@ def main():
         "before_cleaning": before_stats,
         "after_cleaning": after_stats,
         "quality_tier_distribution": tier_dist,
-        "imputation_benchmark": imp_res,
+        "imputation_benchmarks": {
+            "mcar_random_2pct": res_mcar,
+            "block_outage_48h": res_block,
+            "mnar_night_rural": res_mnar,
+        },
     }
 
     OUT_METRICS.write_text(json.dumps(metrics, indent=2, ensure_ascii=False), encoding="utf-8")
-    print("\n=== OGRENCI 2 - STEP 4 CLEANING & IMPUTATION METRICS ===")
-    print(json.dumps(metrics, indent=2, ensure_ascii=False))
+    print("\n=== OGRENCI 2 - STEP 4 UPDATED (3 SCENARIOS x 2 TARGETS) ===")
+    print(json.dumps({
+        "output_parquet_size_mb": metrics["output_parquet_size_mb"],
+        "num_columns": len(metrics["output_columns"]),
+        "synthetic_rows_added": 0,
+        "timings_sec": metrics["timings_sec"],
+        "imputation_benchmarks": metrics["imputation_benchmarks"],
+    }, indent=2, ensure_ascii=False))
     spark.stop()
 
 

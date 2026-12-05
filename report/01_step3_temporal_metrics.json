@@ -1,6 +1,6 @@
 {
   "input_size_mb": 67.87,
-  "output_size_mb": 70.13,
+  "output_size_mb": 72.17,
   "added_columns": [
     "year",
     "month",
@@ -10,12 +10,15 @@
     "day_name",
     "is_weekend",
     "season",
-    "time_slot"
+    "time_slot",
+    "is_holiday",
+    "holiday_name",
+    "is_school_open"
   ],
-  "total_columns": 18,
+  "total_columns": 21,
   "total_rows": 10240540,
-  "enrichment_write_sec": 12.18,
-  "summary_queries_sec": 3.66,
+  "enrichment_write_sec": 29.73,
+  "summary_queries_sec": 8.45,
   "null_checks": {
     "year": 0,
     "month": 0,
@@ -25,7 +28,10 @@
     "day_name": 0,
     "is_weekend": 0,
     "season": 0,
-    "time_slot": 0
+    "time_slot": 0,
+    "is_holiday": 0,
+    "holiday_name": 0,
+    "is_school_open": 0
   },
   "by_time_slot": [
     {
@@ -136,6 +142,59 @@
       "rows": 1483149,
       "avg_speed": 59.12,
       "avg_vehicles": 68.6
+    }
+  ],
+  "by_holiday_weekday": [
+    {
+      "holiday_name": "Kurban Bayrami",
+      "rows": 285042,
+      "days": 5,
+      "avg_speed": 60.11,
+      "avg_vehicles": 72.96
+    },
+    {
+      "holiday_name": "29 Ekim",
+      "rows": 57005,
+      "days": 1,
+      "avg_speed": 57.9,
+      "avg_vehicles": 86.53
+    },
+    {
+      "holiday_name": "15 Temmuz",
+      "rows": 57287,
+      "days": 1,
+      "avg_speed": 58.06,
+      "avg_vehicles": 89.18
+    },
+    {
+      "holiday_name": "30 Agustos",
+      "rows": 57340,
+      "days": 1,
+      "avg_speed": 57.43,
+      "avg_vehicles": 92.49
+    },
+    {
+      "holiday_name": "Normal",
+      "rows": 6768106,
+      "days": 119,
+      "avg_speed": 55.98,
+      "avg_vehicles": 119.1
+    }
+  ],
+  "by_school_open_weekday_non_holiday": [
+    {
+      "is_school_open": false,
+      "rows": 3682872,
+      "days": 65,
+      "avg_speed": 56.14,
+      "avg_vehicles": 119.3
+    },
+    {
+      "is_school_open": true,
+      "rows": 3085234,
+      "days": 54,
+      "avg_speed": 55.78,
+      "avg_vehicles": 118.87
     }
   ]
 }
