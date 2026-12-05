@@ -1,28 +1,28 @@
 ﻿GEOHASH,GEOHASH_5,GEOHASH_4,LATITUDE,LONGITUDE,DISTRICT,SIDE,MATCH_TYPE,NEAREST_KM,OBS_COUNT_6M
-sx7chk,sx7ch,sx7c,40.98175,27.965698,Il Siniri Disi,Il Disi,outside_istanbul,5.086,4294
-sx7chm,sx7ch,sx7c,40.987244,27.965698,Il Siniri Disi,Il Disi,outside_istanbul,4.641,4295
-sx7cht,sx7ch,sx7c,40.987244,27.976685,Il Siniri Disi,Il Disi,outside_istanbul,4.463,4294
-sx7chw,sx7ch,sx7c,40.992737,27.976685,Il Siniri Disi,Il Disi,outside_istanbul,4.004,4294
-sx7chx,sx7ch,sx7c,40.99823,27.976685,Il Siniri Disi,Il Disi,outside_istanbul,3.545,4295
-sx7ck8,sx7ck,sx7c,41.003723,27.976685,Il Siniri Disi,Il Disi,outside_istanbul,3.087,4295
-sx7ck9,sx7ck,sx7c,41.009216,27.976685,Silivri,Avrupa,nearest_coastal_or_bridge,2.63,4295
-sx7ckc,sx7ck,sx7c,41.009216,27.987671,Silivri,Avrupa,nearest_coastal_or_bridge,2.511,4291
-sx7ckf,sx7ck,sx7c,41.014709,27.987671,Silivri,Avrupa,nearest_coastal_or_bridge,2.067,4294
-sx7ckg,sx7ck,sx7c,41.020203,27.987671,Silivri,Avrupa,nearest_coastal_or_bridge,1.632,4293
-sx7cm5,sx7cm,sx7c,41.020203,27.998657,Silivri,Avrupa,nearest_coastal_or_bridge,1.246,4293
-sx7cmh,sx7cm,sx7c,41.025696,27.998657,Silivri,Avrupa,nearest_coastal_or_bridge,0.884,4294
-sx7cmj,sx7cm,sx7c,41.031189,27.998657,Silivri,Avrupa,nearest_coastal_or_bridge,0.624,4291
-sx7cmm,sx7cm,sx7c,41.031189,28.009644,Silivri,Avrupa,nearest_coastal_or_bridge,0.133,4294
+sx7chk,sx7ch,sx7c,40.98175,27.965698,Il Siniri Disi,Il Disi,outside_istanbul,6.606,4294
+sx7chm,sx7ch,sx7c,40.987244,27.965698,Il Siniri Disi,Il Disi,outside_istanbul,6.024,4295
+sx7cht,sx7ch,sx7c,40.987244,27.976685,Il Siniri Disi,Il Disi,outside_istanbul,5.615,4294
+sx7chw,sx7ch,sx7c,40.992737,27.976685,Il Siniri Disi,Il Disi,outside_istanbul,5.082,4294
+sx7chx,sx7ch,sx7c,40.99823,27.976685,Il Siniri Disi,Il Disi,outside_istanbul,4.569,4295
+sx7ck8,sx7ck,sx7c,41.003723,27.976685,Il Siniri Disi,Il Disi,outside_istanbul,4.064,4295
+sx7ck9,sx7ck,sx7c,41.009216,27.976685,Il Siniri Disi,Il Disi,outside_istanbul,3.458,4295
+sx7ckc,sx7ck,sx7c,41.009216,27.987671,Il Siniri Disi,Il Disi,outside_istanbul,3.04,4291
+sx7ckf,sx7ck,sx7c,41.014709,27.987671,Silivri,Avrupa,nearest_coastal_or_bridge,2.553,4294
+sx7ckg,sx7ck,sx7c,41.020203,27.987671,Silivri,Avrupa,nearest_coastal_or_bridge,2.09,4293
+sx7cm5,sx7cm,sx7c,41.020203,27.998657,Silivri,Avrupa,nearest_coastal_or_bridge,1.516,4293
+sx7cmh,sx7cm,sx7c,41.025696,27.998657,Silivri,Avrupa,nearest_coastal_or_bridge,1.031,4294
+sx7cmj,sx7cm,sx7c,41.031189,27.998657,Silivri,Avrupa,nearest_coastal_or_bridge,0.647,4291
+sx7cmm,sx7cm,sx7c,41.031189,28.009644,Silivri,Avrupa,nearest_coastal_or_bridge,0.17,4294
 sx7cmq,sx7cm,sx7c,41.036682,28.009644,Silivri,Avrupa,exact,0.0,4294
-sx7cmw,sx7cm,sx7c,41.036682,28.02063,Silivri,Avrupa,nearest_coastal_or_bridge,0.032,4295
+sx7cmw,sx7cm,sx7c,41.036682,28.02063,Silivri,Avrupa,nearest_coastal_or_bridge,0.041,4295
 sx7cmx,sx7cm,sx7c,41.042175,28.02063,Silivri,Avrupa,exact,0.0,4292
 sx7cmz,sx7cm,sx7c,41.042175,28.031616,Silivri,Avrupa,exact,0.0,4295
 sx7cqp,sx7cq,sx7c,41.042175,28.042603,Silivri,Avrupa,exact,0.0,4291
 sx7ctr,sx7ct,sx7c,41.086121,28.009644,Silivri,Avrupa,exact,0.0,4279
 sx7ctx,sx7ct,sx7c,41.086121,28.02063,Silivri,Avrupa,exact,0.0,4292
 sx7ctz,sx7ct,sx7c,41.086121,28.031616,Silivri,Avrupa,exact,0.0,4293
-sx7cu3,sx7cu,sx7c,41.097107,27.965698,Silivri,Avrupa,nearest_coastal_or_bridge,0.553,4293
-sx7cu9,sx7cu,sx7c,41.097107,27.976685,Silivri,Avrupa,nearest_coastal_or_bridge,0.106,4291
+sx7cu3,sx7cu,sx7c,41.097107,27.965698,Silivri,Avrupa,nearest_coastal_or_bridge,0.604,4293
+sx7cu9,sx7cu,sx7c,41.097107,27.976685,Silivri,Avrupa,nearest_coastal_or_bridge,0.108,4291
 sx7cuc,sx7cu,sx7c,41.097107,27.987671,Silivri,Avrupa,exact,0.0,4293
 sx7cv0,sx7cv,sx7c,41.091614,27.998657,Silivri,Avrupa,exact,0.0,4292
 sx7cv1,sx7cv,sx7c,41.097107,27.998657,Silivri,Avrupa,exact,0.0,4292
@@ -61,15 +61,15 @@ sx7czs,sx7cz,sx7c,41.113586,28.108521,Silivri,Avrupa,exact,0.0,3896
 sx7czt,sx7cz,sx7c,41.11908,28.108521,Silivri,Avrupa,exact,0.0,3865
 sx7czw,sx7cz,sx7c,41.124573,28.108521,Silivri,Avrupa,exact,0.0,3858
 sx7czx,sx7cz,sx7c,41.130066,28.108521,Silivri,Avrupa,exact,0.0,3870
-sx7fkq,sx7fk,sx7f,41.212463,27.965698,Silivri,Avrupa,nearest_coastal_or_bridge,2.867,4294
-sx7fkw,sx7fk,sx7f,41.212463,27.976685,Silivri,Avrupa,nearest_coastal_or_bridge,2.002,4296
-sx7fky,sx7fk,sx7f,41.212463,27.987671,Silivri,Avrupa,nearest_coastal_or_bridge,1.219,4295
+sx7fkq,sx7fk,sx7f,41.212463,27.965698,Silivri,Avrupa,nearest_coastal_or_bridge,2.958,4294
+sx7fkw,sx7fk,sx7f,41.212463,27.976685,Silivri,Avrupa,nearest_coastal_or_bridge,2.128,4296
+sx7fky,sx7fk,sx7f,41.212463,27.987671,Silivri,Avrupa,nearest_coastal_or_bridge,1.336,4295
 sx7fme,sx7fm,sx7f,41.195984,28.02063,Silivri,Avrupa,exact,0.0,4294
 sx7fmg,sx7fm,sx7f,41.195984,28.031616,Silivri,Avrupa,exact,0.0,4295
-sx7fmj,sx7fm,sx7f,41.20697,27.998657,Silivri,Avrupa,nearest_coastal_or_bridge,0.856,4294
-sx7fmk,sx7fm,sx7f,41.201477,28.009644,Silivri,Avrupa,nearest_coastal_or_bridge,0.315,4295
-sx7fmm,sx7fm,sx7f,41.20697,28.009644,Silivri,Avrupa,nearest_coastal_or_bridge,0.069,4295
-sx7fmn,sx7fm,sx7f,41.212463,27.998657,Silivri,Avrupa,nearest_coastal_or_bridge,0.526,4295
+sx7fmj,sx7fm,sx7f,41.20697,27.998657,Silivri,Avrupa,nearest_coastal_or_bridge,0.916,4294
+sx7fmk,sx7fm,sx7f,41.201477,28.009644,Silivri,Avrupa,nearest_coastal_or_bridge,0.346,4295
+sx7fmm,sx7fm,sx7f,41.20697,28.009644,Silivri,Avrupa,nearest_coastal_or_bridge,0.074,4295
+sx7fmn,sx7fm,sx7f,41.212463,27.998657,Silivri,Avrupa,nearest_coastal_or_bridge,0.597,4295
 sx7fms,sx7fm,sx7f,41.201477,28.02063,Silivri,Avrupa,exact,0.0,4295
 sx7fp8,sx7fp,sx7f,41.135559,28.108521,Silivri,Avrupa,exact,0.0,3806
 sx7fp9,sx7fp,sx7f,41.141052,28.108521,Silivri,Avrupa,exact,0.0,3789
@@ -105,19 +105,19 @@ sx7frb,sx7fr,sx7f,41.179504,28.119507,Silivri,Avrupa,exact,0.0,4295
 sx7frd,sx7fr,sx7f,41.190491,28.108521,Silivri,Avrupa,exact,0.0,3895
 sx7ftv,sx7ft,sx7f,41.250916,28.031616,Silivri,Avrupa,exact,0.0,3
 sx7fty,sx7ft,sx7f,41.256409,28.031616,Silivri,Avrupa,exact,0.0,4292
-sx7ftz,sx7ft,sx7f,41.261902,28.031616,Silivri,Avrupa,nearest_coastal_or_bridge,0.378,4293
-sx7fv7,sx7fv,sx7f,41.283875,28.009644,Silivri,Avrupa,nearest_coastal_or_bridge,2.679,4293
-sx7fv9,sx7fv,sx7f,41.272888,28.02063,Silivri,Avrupa,nearest_coastal_or_bridge,1.598,8
-sx7fvb,sx7fv,sx7f,41.267395,28.031616,Silivri,Avrupa,nearest_coastal_or_bridge,0.778,4295
-sx7fvc,sx7fv,sx7f,41.272888,28.031616,Silivri,Avrupa,nearest_coastal_or_bridge,1.16,4294
-sx7fvd,sx7fv,sx7f,41.278381,28.02063,Silivri,Avrupa,nearest_coastal_or_bridge,2.017,4292
-sx7fve,sx7fv,sx7f,41.283875,28.02063,Silivri,Avrupa,nearest_coastal_or_bridge,2.432,4289
-sx7fvf,sx7fv,sx7f,41.278381,28.031616,Silivri,Avrupa,nearest_coastal_or_bridge,1.547,4005
-sx7fvk,sx7fv,sx7f,41.289368,28.009644,Il Siniri Disi,Il Disi,outside_istanbul,3.13,4286
-sx7fvm,sx7fv,sx7f,41.294861,28.009644,Il Siniri Disi,Il Disi,outside_istanbul,3.582,4287
-sx7fvp,sx7fv,sx7f,41.305847,27.998657,Il Siniri Disi,Il Disi,outside_istanbul,4.696,4295
-sx7fvq,sx7fv,sx7f,41.300354,28.009644,Il Siniri Disi,Il Disi,outside_istanbul,4.036,4277
-sx7fvr,sx7fv,sx7f,41.305847,28.009644,Il Siniri Disi,Il Disi,outside_istanbul,4.471,4294
+sx7ftz,sx7ft,sx7f,41.261902,28.031616,Silivri,Avrupa,nearest_coastal_or_bridge,0.464,4293
+sx7fv7,sx7fv,sx7f,41.283875,28.009644,Il Siniri Disi,Il Disi,outside_istanbul,3.516,4293
+sx7fv9,sx7fv,sx7f,41.272888,28.02063,Silivri,Avrupa,nearest_coastal_or_bridge,1.992,8
+sx7fvb,sx7fv,sx7f,41.267395,28.031616,Silivri,Avrupa,nearest_coastal_or_bridge,0.931,4295
+sx7fvc,sx7fv,sx7f,41.272888,28.031616,Silivri,Avrupa,nearest_coastal_or_bridge,1.393,4294
+sx7fvd,sx7fv,sx7f,41.278381,28.02063,Silivri,Avrupa,nearest_coastal_or_bridge,2.451,4292
+sx7fve,sx7fv,sx7f,41.283875,28.02063,Silivri,Avrupa,nearest_coastal_or_bridge,2.92,4289
+sx7fvf,sx7fv,sx7f,41.278381,28.031616,Silivri,Avrupa,nearest_coastal_or_bridge,1.878,4005
+sx7fvk,sx7fv,sx7f,41.289368,28.009644,Il Siniri Disi,Il Disi,outside_istanbul,3.977,4286
+sx7fvm,sx7fv,sx7f,41.294861,28.009644,Il Siniri Disi,Il Disi,outside_istanbul,4.448,4287
+sx7fvp,sx7fv,sx7f,41.305847,27.998657,Il Siniri Disi,Il Disi,outside_istanbul,5.975,4295
+sx7fvq,sx7fv,sx7f,41.300354,28.009644,Il Siniri Disi,Il Disi,outside_istanbul,4.933,4277
+sx7fvr,sx7fv,sx7f,41.305847,28.009644,Il Siniri Disi,Il Disi,outside_istanbul,5.427,4294
 sx7fw3,sx7fw,sx7f,41.228943,28.053589,Silivri,Avrupa,exact,0.0,4291
 sx7fw4,sx7fw,sx7f,41.234436,28.042603,Silivri,Avrupa,exact,0.0,3737
 sx7fw5,sx7fw,sx7f,41.239929,28.042603,Silivri,Avrupa,exact,0.0,4293
@@ -127,20 +127,20 @@ sx7fw9,sx7fw,sx7f,41.228943,28.064575,Silivri,Avrupa,exact,0.0,4287
 sx7fwh,sx7fw,sx7f,41.245422,28.042603,Silivri,Avrupa,exact,0.0,4294
 sx7fwj,sx7fw,sx7f,41.250916,28.042603,Silivri,Avrupa,exact,0.0,4293
 sx7fwn,sx7fw,sx7f,41.256409,28.042603,Silivri,Avrupa,exact,0.0,4274
-sx7ghb,sx7gh,sx7g,41.31134,27.987671,Il Siniri Disi,Il Disi,outside_istanbul,5.46,4296
-sx7ghc,sx7gh,sx7g,41.316833,27.987671,Il Siniri Disi,Il Disi,outside_istanbul,5.878,4296
-sx7ghd,sx7gh,sx7g,41.322327,27.976685,Il Siniri Disi,Il Disi,outside_istanbul,6.696,4295
-sx7ghe,sx7gh,sx7g,41.32782,27.976685,Il Siniri Disi,Il Disi,outside_istanbul,7.101,4279
-sx7ghf,sx7gh,sx7g,41.322327,27.987671,Il Siniri Disi,Il Disi,outside_istanbul,6.302,4293
-sx7ghk,sx7gh,sx7g,41.333313,27.965698,Il Siniri Disi,Il Disi,outside_istanbul,7.952,4274
-sx7ghm,sx7gh,sx7g,41.338806,27.965698,Il Siniri Disi,Il Disi,outside_istanbul,8.346,4274
-sx7ghq,sx7gh,sx7g,41.344299,27.965698,Il Siniri Disi,Il Disi,outside_istanbul,8.746,4226
-sx7ghs,sx7gh,sx7g,41.333313,27.976685,Il Siniri Disi,Il Disi,outside_istanbul,7.511,2588
-sx7gj0,sx7gj,sx7g,41.31134,27.998657,Il Siniri Disi,Il Disi,outside_istanbul,5.134,4281
-sxhzvq,sxhzv,sxhz,40.77301,29.415894,Il Siniri Disi,Il Disi,outside_istanbul,5.802,4288
-sxhzvr,sxhzv,sxhz,40.778503,29.415894,Il Siniri Disi,Il Disi,outside_istanbul,5.516,4294
-sxhzvt,sxhzv,sxhz,40.767517,29.42688,Il Siniri Disi,Il Disi,outside_istanbul,6.815,4295
-sxhzvw,sxhzv,sxhz,40.77301,29.42688,Il Siniri Disi,Il Disi,outside_istanbul,6.54,4295
+sx7ghb,sx7gh,sx7g,41.31134,27.987671,Il Siniri Disi,Il Disi,outside_istanbul,6.957,4296
+sx7ghc,sx7gh,sx7g,41.316833,27.987671,Il Siniri Disi,Il Disi,outside_istanbul,7.502,4296
+sx7ghd,sx7gh,sx7g,41.322327,27.976685,Il Siniri Disi,Il Disi,outside_istanbul,8.431,4295
+sx7ghe,sx7gh,sx7g,41.32782,27.976685,Il Siniri Disi,Il Disi,outside_istanbul,8.504,4279
+sx7ghf,sx7gh,sx7g,41.322327,27.987671,Il Siniri Disi,Il Disi,outside_istanbul,7.551,4293
+sx7ghk,sx7gh,sx7g,41.333313,27.965698,Il Siniri Disi,Il Disi,outside_istanbul,9.487,4274
+sx7ghm,sx7gh,sx7g,41.338806,27.965698,Il Siniri Disi,Il Disi,outside_istanbul,9.592,4274
+sx7ghq,sx7gh,sx7g,41.344299,27.965698,Il Siniri Disi,Il Disi,outside_istanbul,9.735,4226
+sx7ghs,sx7gh,sx7g,41.333313,27.976685,Il Siniri Disi,Il Disi,outside_istanbul,8.578,2588
+sx7gj0,sx7gj,sx7g,41.31134,27.998657,Il Siniri Disi,Il Disi,outside_istanbul,6.46,4281
+sxhzvq,sxhzv,sxhz,40.77301,29.415894,Il Siniri Disi,Il Disi,outside_istanbul,6.613,4288
+sxhzvr,sxhzv,sxhz,40.778503,29.415894,Il Siniri Disi,Il Disi,outside_istanbul,6.182,4294
+sxhzvt,sxhzv,sxhz,40.767517,29.42688,Il Siniri Disi,Il Disi,outside_istanbul,7.697,4295
+sxhzvw,sxhzv,sxhz,40.77301,29.42688,Il Siniri Disi,Il Disi,outside_istanbul,7.279,4295
 sxk18j,sxk18,sxk1,41.075134,28.130493,Silivri,Avrupa,exact,0.0,4294
 sxk18m,sxk18,sxk1,41.075134,28.141479,Silivri,Avrupa,exact,0.0,4294
 sxk18n,sxk18,sxk1,41.080627,28.130493,Silivri,Avrupa,exact,0.0,4293
@@ -175,7 +175,7 @@ sxk1cy,sxk1c,sxk1,41.124573,28.207397,Silivri,Avrupa,exact,0.0,4295
 sxk1cz,sxk1c,sxk1,41.130066,28.207397,Silivri,Avrupa,exact,0.0,3842
 sxk1dn,sxk1d,sxk1,41.080627,28.218384,Silivri,Avrupa,exact,0.0,4296
 sxk1dq,sxk1d,sxk1,41.080627,28.22937,Silivri,Avrupa,exact,0.0,4296
-sxk1dt,sxk1d,sxk1,41.075134,28.240356,Silivri,Avrupa,nearest_coastal_or_bridge,0.054,4295
+sxk1dt,sxk1d,sxk1,41.075134,28.240356,Silivri,Avrupa,nearest_coastal_or_bridge,0.067,4295
 sxk1dv,sxk1d,sxk1,41.075134,28.251343,Silivri,Avrupa,exact,0.0,4295
 sxk1dw,sxk1d,sxk1,41.080627,28.240356,Silivri,Avrupa,exact,0.0,4296
 sxk1dx,sxk1d,sxk1,41.086121,28.240356,Silivri,Avrupa,exact,0.0,4286
@@ -204,14 +204,14 @@ sxk1ge,sxk1g,sxk1,41.108093,28.284302,Silivri,Avrupa,exact,0.0,4295
 sxk1gg,sxk1g,sxk1,41.108093,28.295288,Silivri,Avrupa,exact,0.0,4295
 sxk1gh,sxk1g,sxk1,41.113586,28.262329,Silivri,Avrupa,exact,0.0,4295
 sxk1gx,sxk1g,sxk1,41.130066,28.284302,Silivri,Avrupa,exact,0.0,4247
-sxk1qx,sxk1q,sxk1,41.042175,28.416138,Büyükçekmece,Avrupa,nearest_coastal_or_bridge,0.033,4294
-sxk1qy,sxk1q,sxk1,41.036682,28.427124,Büyükçekmece,Avrupa,nearest_coastal_or_bridge,0.201,4294
+sxk1qx,sxk1q,sxk1,41.042175,28.416138,Büyükçekmece,Avrupa,nearest_coastal_or_bridge,0.043,4294
+sxk1qy,sxk1q,sxk1,41.036682,28.427124,Büyükçekmece,Avrupa,nearest_coastal_or_bridge,0.259,4294
 sxk1qz,sxk1q,sxk1,41.042175,28.427124,Büyükçekmece,Avrupa,exact,0.0,4295
-sxk1rg,sxk1r,sxk1,41.020203,28.471069,Büyükçekmece,Avrupa,nearest_coastal_or_bridge,0.147,4294
-sxk1rm,sxk1r,sxk1,41.031189,28.449097,Büyükçekmece,Avrupa,nearest_coastal_or_bridge,0.014,4295
+sxk1rg,sxk1r,sxk1,41.020203,28.471069,Büyükçekmece,Avrupa,nearest_coastal_or_bridge,0.178,4294
+sxk1rm,sxk1r,sxk1,41.031189,28.449097,Büyükçekmece,Avrupa,nearest_coastal_or_bridge,0.016,4295
 sxk1rn,sxk1r,sxk1,41.036682,28.43811,Büyükçekmece,Avrupa,exact,0.0,4295
 sxk1rq,sxk1r,sxk1,41.036682,28.449097,Büyükçekmece,Avrupa,exact,0.0,4295
-sxk1rs,sxk1r,sxk1,41.025696,28.460083,Büyükçekmece,Avrupa,nearest_coastal_or_bridge,0.09,4294
+sxk1rs,sxk1r,sxk1,41.025696,28.460083,Büyükçekmece,Avrupa,nearest_coastal_or_bridge,0.114,4294
 sxk1rt,sxk1r,sxk1,41.031189,28.460083,Büyükçekmece,Avrupa,exact,0.0,4294
 sxk1ru,sxk1r,sxk1,41.025696,28.471069,Büyükçekmece,Avrupa,exact,0.0,4295
 sxk1rw,sxk1r,sxk1,41.036682,28.460083,Büyükçekmece,Avrupa,exact,0.0,4233
@@ -246,7 +246,7 @@ sxk1uf,sxk1u,sxk1,41.1026,28.339233,Silivri,Avrupa,exact,0.0,4160
 sxk1v1,sxk1v,sxk1,41.097107,28.35022,Silivri,Avrupa,exact,0.0,4296
 sxk1v2,sxk1v,sxk1,41.091614,28.361206,Silivri,Avrupa,exact,0.0,4296
 sxk1v3,sxk1v,sxk1,41.097107,28.361206,Silivri,Avrupa,exact,0.0,4295
-sxk1w0,sxk1w,sxk1,41.047668,28.394165,Büyükçekmece,Avrupa,nearest_coastal_or_bridge,0.072,4295
+sxk1w0,sxk1w,sxk1,41.047668,28.394165,Büyükçekmece,Avrupa,nearest_coastal_or_bridge,0.093,4295
 sxk1w1,sxk1w,sxk1,41.053162,28.394165,Büyükçekmece,Avrupa,exact,0.0,4291
 sxk1w2,sxk1w,sxk1,41.047668,28.405151,Büyükçekmece,Avrupa,exact,0.0,4294
 sxk1w5,sxk1w,sxk1,41.064148,28.394165,Büyükçekmece,Avrupa,exact,0.0,4296
@@ -379,7 +379,7 @@ sxk3gr,sxk3g,sxk3,41.130066,28.624878,Arnavutköy,Avrupa,exact,0.0,4296
 sxk3gs,sxk3g,sxk3,41.113586,28.635864,Arnavutköy,Avrupa,exact,0.0,4296
 sxk3hd,sxk3h,sxk3,40.970764,28.67981,Beylikdüzü,Avrupa,exact,0.0,4091
 sxk3he,sxk3h,sxk3,40.976257,28.67981,Beylikdüzü,Avrupa,exact,0.0,4233
-sxk3hf,sxk3h,sxk3,40.970764,28.690796,Beylikdüzü,Avrupa,nearest_coastal_or_bridge,0.087,1445
+sxk3hf,sxk3h,sxk3,40.970764,28.690796,Beylikdüzü,Avrupa,nearest_coastal_or_bridge,0.092,1445
 sxk3hg,sxk3h,sxk3,40.976257,28.690796,Beylikdüzü,Avrupa,exact,0.0,2581
 sxk3hs,sxk3h,sxk3,40.98175,28.67981,Beylikdüzü,Avrupa,exact,0.0,4294
 sxk3ht,sxk3h,sxk3,40.987244,28.67981,Beylikdüzü,Avrupa,exact,0.0,4295
@@ -389,11 +389,11 @@ sxk3hx,sxk3h,sxk3,40.99823,28.67981,Beylikdüzü,Avrupa,exact,0.0,4295
 sxk3hy,sxk3h,sxk3,40.992737,28.690796,Avcılar,Avrupa,exact,0.0,4295
 sxk3hz,sxk3h,sxk3,40.99823,28.690796,Avcılar,Avrupa,exact,0.0,4296
 sxk3j5,sxk3j,sxk3,40.976257,28.701782,Avcılar,Avrupa,exact,0.0,3969
-sxk3j6,sxk3j,sxk3,40.970764,28.712769,Avcılar,Avrupa,nearest_coastal_or_bridge,0.106,4279
+sxk3j6,sxk3j,sxk3,40.970764,28.712769,Avcılar,Avrupa,nearest_coastal_or_bridge,0.109,4279
 sxk3j7,sxk3j,sxk3,40.976257,28.712769,Avcılar,Avrupa,exact,0.0,4295
 sxk3jd,sxk3j,sxk3,40.970764,28.723755,Avcılar,Avrupa,exact,0.0,4284
 sxk3je,sxk3j,sxk3,40.976257,28.723755,Avcılar,Avrupa,exact,0.0,4296
-sxk3jf,sxk3j,sxk3,40.970764,28.734741,Avcılar,Avrupa,nearest_coastal_or_bridge,0.061,4282
+sxk3jf,sxk3j,sxk3,40.970764,28.734741,Avcılar,Avrupa,nearest_coastal_or_bridge,0.08,4282
 sxk3jg,sxk3j,sxk3,40.976257,28.734741,Avcılar,Avrupa,exact,0.0,4296
 sxk3jh,sxk3j,sxk3,40.98175,28.701782,Avcılar,Avrupa,exact,0.0,4295
 sxk3jj,sxk3j,sxk3,40.987244,28.701782,Avcılar,Avrupa,exact,0.0,4295
@@ -430,9 +430,9 @@ sxk3m0,sxk3m,sxk3,41.003723,28.701782,Avcılar,Avrupa,exact,0.0,4296
 sxk3m1,sxk3m,sxk3,41.009216,28.701782,Esenyurt,Avrupa,exact,0.0,4296
 sxk3m2,sxk3m,sxk3,41.003723,28.712769,Avcılar,Avrupa,exact,0.0,4295
 sxk3m4,sxk3m,sxk3,41.014709,28.701782,Avcılar,Avrupa,exact,0.0,4294
-sxk3n4,sxk3n,sxk3,40.970764,28.745728,Avcılar,Avrupa,nearest_coastal_or_bridge,0.245,3685
+sxk3n4,sxk3n,sxk3,40.970764,28.745728,Avcılar,Avrupa,nearest_coastal_or_bridge,0.257,3685
 sxk3n5,sxk3n,sxk3,40.976257,28.745728,Avcılar,Avrupa,exact,0.0,4296
-sxk3ne,sxk3n,sxk3,40.976257,28.7677,Küçükçekmece,Avrupa,nearest_coastal_or_bridge,0.307,2800
+sxk3ne,sxk3n,sxk3,40.976257,28.7677,Küçükçekmece,Avrupa,nearest_coastal_or_bridge,0.395,2800
 sxk3ng,sxk3n,sxk3,40.976257,28.778687,Bakırköy,Avrupa,exact,0.0,4172
 sxk3nh,sxk3n,sxk3,40.98175,28.745728,Avcılar,Avrupa,exact,0.0,4296
 sxk3nk,sxk3n,sxk3,40.98175,28.756714,Küçükçekmece,Avrupa,exact,0.0,4296
@@ -924,17 +924,17 @@ sxk6xh,sxk6x,sxk6,41.245422,28.789673,Eyüpsultan,Avrupa,exact,0.0,4295
 sxk6xj,sxk6x,sxk6,41.250916,28.789673,Eyüpsultan,Avrupa,exact,0.0,1381
 sxk6xk,sxk6x,sxk6,41.245422,28.800659,Eyüpsultan,Avrupa,exact,0.0,1713
 sxk6xs,sxk6x,sxk6,41.245422,28.811646,Eyüpsultan,Avrupa,exact,0.0,3397
-sxk8vx,sxk8v,sxk8,40.954285,29.075317,Kadıköy,Anadolu,nearest_coastal_or_bridge,0.178,4283
-sxk8vz,sxk8v,sxk8,40.954285,29.086304,Kadıköy,Anadolu,nearest_coastal_or_bridge,0.036,4295
-sxk8wz,sxk8w,sxk8,40.910339,29.130249,Maltepe,Anadolu,nearest_coastal_or_bridge,0.208,4295
-sxk8xg,sxk8x,sxk8,40.888367,29.174194,Kartal,Anadolu,nearest_coastal_or_bridge,0.12,4296
-sxk8xj,sxk8x,sxk8,40.899353,29.141235,Kartal,Anadolu,nearest_coastal_or_bridge,0.289,4289
-sxk8xm,sxk8x,sxk8,40.899353,29.152222,Kartal,Anadolu,nearest_coastal_or_bridge,0.127,4293
+sxk8vx,sxk8v,sxk8,40.954285,29.075317,Kadıköy,Anadolu,nearest_coastal_or_bridge,0.235,4283
+sxk8vz,sxk8v,sxk8,40.954285,29.086304,Kadıköy,Anadolu,nearest_coastal_or_bridge,0.048,4295
+sxk8wz,sxk8w,sxk8,40.910339,29.130249,Maltepe,Anadolu,nearest_coastal_or_bridge,0.244,4295
+sxk8xg,sxk8x,sxk8,40.888367,29.174194,Kartal,Anadolu,nearest_coastal_or_bridge,0.13,4296
+sxk8xj,sxk8x,sxk8,40.899353,29.141235,Kartal,Anadolu,nearest_coastal_or_bridge,0.351,4289
+sxk8xm,sxk8x,sxk8,40.899353,29.152222,Kartal,Anadolu,nearest_coastal_or_bridge,0.167,4293
 sxk8xn,sxk8x,sxk8,40.904846,29.141235,Kartal,Anadolu,exact,0.0,4294
 sxk8xp,sxk8x,sxk8,40.910339,29.141235,Kartal,Anadolu,exact,0.0,4294
 sxk8xq,sxk8x,sxk8,40.904846,29.152222,Kartal,Anadolu,exact,0.0,4293
 sxk8xr,sxk8x,sxk8,40.910339,29.152222,Maltepe,Anadolu,exact,0.0,4295
-sxk8xs,sxk8x,sxk8,40.89386,29.163208,Kartal,Anadolu,nearest_coastal_or_bridge,0.206,4294
+sxk8xs,sxk8x,sxk8,40.89386,29.163208,Kartal,Anadolu,nearest_coastal_or_bridge,0.254,4294
 sxk8xt,sxk8x,sxk8,40.899353,29.163208,Kartal,Anadolu,exact,0.0,4296
 sxk8xu,sxk8x,sxk8,40.89386,29.174194,Kartal,Anadolu,exact,0.0,4296
 sxk8xv,sxk8x,sxk8,40.899353,29.174194,Kartal,Anadolu,exact,0.0,4295
@@ -942,17 +942,17 @@ sxk8xw,sxk8x,sxk8,40.904846,29.163208,Kartal,Anadolu,exact,0.0,4295
 sxk8xx,sxk8x,sxk8,40.910339,29.163208,Kartal,Anadolu,exact,0.0,4296
 sxk8xy,sxk8x,sxk8,40.904846,29.174194,Kartal,Anadolu,exact,0.0,4296
 sxk8xz,sxk8x,sxk8,40.910339,29.174194,Kartal,Anadolu,exact,0.0,4296
-sxk8y9,sxk8y,sxk8,40.921326,29.119263,Maltepe,Anadolu,nearest_coastal_or_bridge,0.062,183
+sxk8y9,sxk8y,sxk8,40.921326,29.119263,Maltepe,Anadolu,nearest_coastal_or_bridge,0.069,183
 sxk8yb,sxk8y,sxk8,40.915833,29.130249,Maltepe,Anadolu,exact,0.0,4295
 sxk8yc,sxk8y,sxk8,40.921326,29.130249,Maltepe,Anadolu,exact,0.0,4295
 sxk8yd,sxk8y,sxk8,40.926819,29.119263,Maltepe,Anadolu,exact,0.0,4295
 sxk8ye,sxk8y,sxk8,40.932312,29.119263,Maltepe,Anadolu,exact,0.0,4295
 sxk8yf,sxk8y,sxk8,40.926819,29.130249,Maltepe,Anadolu,exact,0.0,4294
 sxk8yg,sxk8y,sxk8,40.932312,29.130249,Maltepe,Anadolu,exact,0.0,4296
-sxk8yj,sxk8y,sxk8,40.943298,29.09729,Maltepe,Anadolu,nearest_coastal_or_bridge,0.409,4225
+sxk8yj,sxk8y,sxk8,40.943298,29.09729,Maltepe,Anadolu,nearest_coastal_or_bridge,0.43,4225
 sxk8yk,sxk8y,sxk8,40.937805,29.108276,Maltepe,Anadolu,exact,0.0,4291
 sxk8ym,sxk8y,sxk8,40.943298,29.108276,Maltepe,Anadolu,exact,0.0,4295
-sxk8yn,sxk8y,sxk8,40.948792,29.09729,Maltepe,Anadolu,nearest_coastal_or_bridge,0.085,4295
+sxk8yn,sxk8y,sxk8,40.948792,29.09729,Maltepe,Anadolu,nearest_coastal_or_bridge,0.102,4295
 sxk8yp,sxk8y,sxk8,40.954285,29.09729,Kadıköy,Anadolu,exact,0.0,4295
 sxk8yq,sxk8y,sxk8,40.948792,29.108276,Maltepe,Anadolu,exact,0.0,4294
 sxk8yr,sxk8y,sxk8,40.954285,29.108276,Maltepe,Anadolu,exact,0.0,4295
@@ -996,8 +996,8 @@ sxk8zy,sxk8z,sxk8,40.948792,29.174194,Maltepe,Anadolu,exact,0.0,4207
 sxk8zz,sxk8z,sxk8,40.954285,29.174194,Maltepe,Anadolu,exact,0.0,4216
 sxk900,sxk90,sxk9,40.959778,28.833618,Bakırköy,Avrupa,exact,0.0,4287
 sxk901,sxk90,sxk9,40.965271,28.833618,Bakırköy,Avrupa,exact,0.0,4295
-sxk902,sxk90,sxk9,40.959778,28.844604,Bakırköy,Avrupa,nearest_coastal_or_bridge,0.244,3958
-sxk903,sxk90,sxk9,40.965271,28.844604,Bakırköy,Avrupa,nearest_coastal_or_bridge,0.02,4265
+sxk902,sxk90,sxk9,40.959778,28.844604,Bakırköy,Avrupa,nearest_coastal_or_bridge,0.264,3958
+sxk903,sxk90,sxk9,40.965271,28.844604,Bakırköy,Avrupa,nearest_coastal_or_bridge,0.021,4265
 sxk904,sxk90,sxk9,40.970764,28.833618,Bakırköy,Avrupa,exact,0.0,4295
 sxk905,sxk90,sxk9,40.976257,28.833618,Bakırköy,Avrupa,exact,0.0,4294
 sxk906,sxk90,sxk9,40.970764,28.844604,Bakırköy,Avrupa,exact,0.0,4291
@@ -1021,7 +1021,7 @@ sxk90x,sxk90,sxk9,40.99823,28.855591,Bahçelievler,Avrupa,exact,0.0,4296
 sxk90y,sxk90,sxk9,40.992737,28.866577,Bakırköy,Avrupa,exact,0.0,4296
 sxk90z,sxk90,sxk9,40.99823,28.866577,Bahçelievler,Avrupa,exact,0.0,4296
 sxk915,sxk91,sxk9,40.976257,28.877563,Bakırköy,Avrupa,exact,0.0,4296
-sxk917,sxk91,sxk9,40.976257,28.88855,Bakırköy,Avrupa,nearest_coastal_or_bridge,0.223,4292
+sxk917,sxk91,sxk9,40.976257,28.88855,Bakırköy,Avrupa,nearest_coastal_or_bridge,0.253,4292
 sxk91h,sxk91,sxk9,40.98175,28.877563,Bakırköy,Avrupa,exact,0.0,4293
 sxk91j,sxk91,sxk9,40.987244,28.877563,Bakırköy,Avrupa,exact,0.0,4280
 sxk91k,sxk91,sxk9,40.98175,28.88855,Bakırköy,Avrupa,exact,0.0,4296
@@ -1032,7 +1032,7 @@ sxk91q,sxk91,sxk9,40.992737,28.88855,Bakırköy,Avrupa,exact,0.0,4296
 sxk91r,sxk91,sxk9,40.99823,28.88855,Bakırköy,Avrupa,exact,0.0,4296
 sxk91s,sxk91,sxk9,40.98175,28.899536,Zeytinburnu,Avrupa,exact,0.0,4296
 sxk91t,sxk91,sxk9,40.987244,28.899536,Zeytinburnu,Avrupa,exact,0.0,4293
-sxk91u,sxk91,sxk9,40.98175,28.910522,Zeytinburnu,Avrupa,nearest_coastal_or_bridge,0.118,4292
+sxk91u,sxk91,sxk9,40.98175,28.910522,Zeytinburnu,Avrupa,nearest_coastal_or_bridge,0.137,4292
 sxk91v,sxk91,sxk9,40.987244,28.910522,Zeytinburnu,Avrupa,exact,0.0,4296
 sxk91w,sxk91,sxk9,40.992737,28.899536,Zeytinburnu,Avrupa,exact,0.0,4296
 sxk91x,sxk91,sxk9,40.99823,28.899536,Zeytinburnu,Avrupa,exact,0.0,4296
@@ -1102,10 +1102,10 @@ sxk93w,sxk93,sxk9,41.036682,28.899536,Bayrampaşa,Avrupa,exact,0.0,4295
 sxk93x,sxk93,sxk9,41.042175,28.899536,Bayrampaşa,Avrupa,exact,0.0,4296
 sxk93y,sxk93,sxk9,41.036682,28.910522,Bayrampaşa,Avrupa,exact,0.0,4296
 sxk93z,sxk93,sxk9,41.042175,28.910522,Bayrampaşa,Avrupa,exact,0.0,4296
-sxk94j,sxk94,sxk9,40.987244,28.921509,Fatih,Avrupa,nearest_coastal_or_bridge,0.047,4293
+sxk94j,sxk94,sxk9,40.987244,28.921509,Fatih,Avrupa,nearest_coastal_or_bridge,0.062,4293
 sxk94n,sxk94,sxk9,40.992737,28.921509,Fatih,Avrupa,exact,0.0,4295
 sxk94p,sxk94,sxk9,40.99823,28.921509,Fatih,Avrupa,exact,0.0,4296
-sxk94q,sxk94,sxk9,40.992737,28.932495,Fatih,Avrupa,nearest_coastal_or_bridge,0.177,4293
+sxk94q,sxk94,sxk9,40.992737,28.932495,Fatih,Avrupa,nearest_coastal_or_bridge,0.187,4293
 sxk94r,sxk94,sxk9,40.99823,28.932495,Fatih,Avrupa,exact,0.0,4296
 sxk94x,sxk94,sxk9,40.99823,28.943481,Fatih,Avrupa,exact,0.0,4261
 sxk960,sxk96,sxk9,41.003723,28.921509,Fatih,Avrupa,exact,0.0,4296
@@ -1135,9 +1135,9 @@ sxk96r,sxk96,sxk9,41.042175,28.932495,Eyüpsultan,Avrupa,exact,0.0,4296
 sxk96s,sxk96,sxk9,41.025696,28.943481,Fatih,Avrupa,exact,0.0,4295
 sxk96t,sxk96,sxk9,41.031189,28.943481,Fatih,Avrupa,exact,0.0,4293
 sxk96u,sxk96,sxk9,41.025696,28.954468,Fatih,Avrupa,exact,0.0,4295
-sxk96v,sxk96,sxk9,41.031189,28.954468,Fatih,Avrupa,nearest_coastal_or_bridge,0.146,4294
+sxk96v,sxk96,sxk9,41.031189,28.954468,Fatih,Avrupa,nearest_coastal_or_bridge,0.155,4294
 sxk96w,sxk96,sxk9,41.036682,28.943481,Fatih,Avrupa,exact,0.0,4296
-sxk96x,sxk96,sxk9,41.042175,28.943481,Eyüpsultan,Avrupa,nearest_coastal_or_bridge,0.086,4296
+sxk96x,sxk96,sxk9,41.042175,28.943481,Eyüpsultan,Avrupa,nearest_coastal_or_bridge,0.11,4296
 sxk96y,sxk96,sxk9,41.036682,28.954468,Beyoğlu,Avrupa,exact,0.0,4294
 sxk96z,sxk96,sxk9,41.042175,28.954468,Beyoğlu,Avrupa,exact,0.0,4296
 sxk970,sxk97,sxk9,41.003723,28.965454,Fatih,Avrupa,exact,0.0,4296
@@ -1147,12 +1147,12 @@ sxk973,sxk97,sxk9,41.009216,28.97644,Fatih,Avrupa,exact,0.0,4293
 sxk974,sxk97,sxk9,41.014709,28.965454,Fatih,Avrupa,exact,0.0,4261
 sxk975,sxk97,sxk9,41.020203,28.965454,Fatih,Avrupa,exact,0.0,4296
 sxk976,sxk97,sxk9,41.014709,28.97644,Fatih,Avrupa,exact,0.0,4296
-sxk977,sxk97,sxk9,41.020203,28.97644,Beyoğlu,Avrupa,nearest_coastal_or_bridge,0.129,4296
-sxk978,sxk97,sxk9,41.003723,28.987427,Fatih,Avrupa,nearest_coastal_or_bridge,0.237,4286
-sxk979,sxk97,sxk9,41.009216,28.987427,Fatih,Avrupa,nearest_coastal_or_bridge,0.007,4285
-sxk97b,sxk97,sxk9,41.003723,28.998413,Üsküdar,Anadolu,nearest_coastal_or_bridge,0.755,39
+sxk977,sxk97,sxk9,41.020203,28.97644,Beyoğlu,Avrupa,nearest_coastal_or_bridge,0.168,4296
+sxk978,sxk97,sxk9,41.003723,28.987427,Fatih,Avrupa,nearest_coastal_or_bridge,0.281,4286
+sxk979,sxk97,sxk9,41.009216,28.987427,Fatih,Avrupa,nearest_coastal_or_bridge,0.008,4285
+sxk97b,sxk97,sxk9,41.003723,28.998413,Üsküdar,Anadolu,nearest_coastal_or_bridge,0.799,39
 sxk97d,sxk97,sxk9,41.014709,28.987427,Fatih,Avrupa,exact,0.0,4285
-sxk97h,sxk97,sxk9,41.025696,28.965454,Beyoğlu,Avrupa,nearest_coastal_or_bridge,0.113,4296
+sxk97h,sxk97,sxk9,41.025696,28.965454,Beyoğlu,Avrupa,nearest_coastal_or_bridge,0.115,4296
 sxk97j,sxk97,sxk9,41.031189,28.965454,Beyoğlu,Avrupa,exact,0.0,4296
 sxk97k,sxk97,sxk9,41.025696,28.97644,Beyoğlu,Avrupa,exact,0.0,4296
 sxk97m,sxk97,sxk9,41.031189,28.97644,Beyoğlu,Avrupa,exact,0.0,4296
@@ -1160,11 +1160,11 @@ sxk97n,sxk97,sxk9,41.036682,28.965454,Beyoğlu,Avrupa,exact,0.0,4296
 sxk97p,sxk97,sxk9,41.042175,28.965454,Beyoğlu,Avrupa,exact,0.0,4296
 sxk97q,sxk97,sxk9,41.036682,28.97644,Beyoğlu,Avrupa,exact,0.0,4296
 sxk97r,sxk97,sxk9,41.042175,28.97644,Beyoğlu,Avrupa,exact,0.0,4296
-sxk97s,sxk97,sxk9,41.025696,28.987427,Beyoğlu,Avrupa,nearest_coastal_or_bridge,0.151,4294
+sxk97s,sxk97,sxk9,41.025696,28.987427,Beyoğlu,Avrupa,nearest_coastal_or_bridge,0.188,4294
 sxk97t,sxk97,sxk9,41.031189,28.987427,Beyoğlu,Avrupa,exact,0.0,4296
 sxk97w,sxk97,sxk9,41.036682,28.987427,Beyoğlu,Avrupa,exact,0.0,4296
 sxk97x,sxk97,sxk9,41.042175,28.987427,Şişli,Avrupa,exact,0.0,4296
-sxk97y,sxk97,sxk9,41.036682,28.998413,Beşiktaş,Avrupa,nearest_coastal_or_bridge,0.102,4295
+sxk97y,sxk97,sxk9,41.036682,28.998413,Beşiktaş,Avrupa,nearest_coastal_or_bridge,0.132,4295
 sxk97z,sxk97,sxk9,41.042175,28.998413,Beşiktaş,Avrupa,exact,0.0,4296
 sxk980,sxk98,sxk9,41.047668,28.833618,Bağcılar,Avrupa,exact,0.0,4296
 sxk981,sxk98,sxk9,41.053162,28.833618,Bağcılar,Avrupa,exact,0.0,4295
@@ -1369,7 +1369,7 @@ sxk9hf,sxk9h,sxk9,40.970764,29.042358,Kadıköy,Anadolu,exact,0.0,4219
 sxk9hg,sxk9h,sxk9,40.976257,29.042358,Kadıköy,Anadolu,exact,0.0,4295
 sxk9hk,sxk9h,sxk9,40.98175,29.020386,Kadıköy,Anadolu,exact,0.0,4169
 sxk9hm,sxk9h,sxk9,40.987244,29.020386,Kadıköy,Anadolu,exact,0.0,4294
-sxk9hq,sxk9h,sxk9,40.992737,29.020386,Kadıköy,Anadolu,nearest_coastal_or_bridge,0.112,4296
+sxk9hq,sxk9h,sxk9,40.992737,29.020386,Kadıköy,Anadolu,nearest_coastal_or_bridge,0.133,4296
 sxk9hr,sxk9h,sxk9,40.99823,29.020386,Kadıköy,Anadolu,exact,0.0,4294
 sxk9hs,sxk9h,sxk9,40.98175,29.031372,Kadıköy,Anadolu,exact,0.0,4290
 sxk9ht,sxk9h,sxk9,40.987244,29.031372,Kadıköy,Anadolu,exact,0.0,4296
@@ -1379,8 +1379,8 @@ sxk9hw,sxk9h,sxk9,40.992737,29.031372,Kadıköy,Anadolu,exact,0.0,4296
 sxk9hx,sxk9h,sxk9,40.99823,29.031372,Kadıköy,Anadolu,exact,0.0,4294
 sxk9hy,sxk9h,sxk9,40.992737,29.042358,Kadıköy,Anadolu,exact,0.0,4296
 sxk9hz,sxk9h,sxk9,40.99823,29.042358,Kadıköy,Anadolu,exact,0.0,4294
-sxk9j1,sxk9j,sxk9,40.965271,29.053345,Kadıköy,Anadolu,nearest_coastal_or_bridge,0.084,4283
-sxk9j2,sxk9j,sxk9,40.959778,29.064331,Kadıköy,Anadolu,nearest_coastal_or_bridge,0.229,3721
+sxk9j1,sxk9j,sxk9,40.965271,29.053345,Kadıköy,Anadolu,nearest_coastal_or_bridge,0.109,4283
+sxk9j2,sxk9j,sxk9,40.959778,29.064331,Kadıköy,Anadolu,nearest_coastal_or_bridge,0.292,3721
 sxk9j3,sxk9j,sxk9,40.965271,29.064331,Kadıköy,Anadolu,exact,0.0,4295
 sxk9j4,sxk9j,sxk9,40.970764,29.053345,Kadıköy,Anadolu,exact,0.0,4296
 sxk9j5,sxk9j,sxk9,40.976257,29.053345,Kadıköy,Anadolu,exact,0.0,4296
@@ -1410,11 +1410,11 @@ sxk9jw,sxk9j,sxk9,40.992737,29.075317,Ataşehir,Anadolu,exact,0.0,4296
 sxk9jx,sxk9j,sxk9,40.99823,29.075317,Ataşehir,Anadolu,exact,0.0,4296
 sxk9jy,sxk9j,sxk9,40.992737,29.086304,Ataşehir,Anadolu,exact,0.0,4296
 sxk9jz,sxk9j,sxk9,40.99823,29.086304,Ataşehir,Anadolu,exact,0.0,4296
-sxk9k0,sxk9k,sxk9,41.003723,29.009399,Üsküdar,Anadolu,nearest_coastal_or_bridge,0.086,4281
+sxk9k0,sxk9k,sxk9,41.003723,29.009399,Üsküdar,Anadolu,nearest_coastal_or_bridge,0.114,4281
 sxk9k1,sxk9k,sxk9,41.009216,29.009399,Üsküdar,Anadolu,exact,0.0,4289
 sxk9k2,sxk9k,sxk9,41.003723,29.020386,Üsküdar,Anadolu,exact,0.0,4295
 sxk9k3,sxk9k,sxk9,41.009216,29.020386,Üsküdar,Anadolu,exact,0.0,4295
-sxk9k4,sxk9k,sxk9,41.014709,29.009399,Üsküdar,Anadolu,nearest_coastal_or_bridge,0.067,4294
+sxk9k4,sxk9k,sxk9,41.014709,29.009399,Üsküdar,Anadolu,nearest_coastal_or_bridge,0.089,4294
 sxk9k5,sxk9k,sxk9,41.020203,29.009399,Üsküdar,Anadolu,exact,0.0,4294
 sxk9k6,sxk9k,sxk9,41.014709,29.020386,Üsküdar,Anadolu,exact,0.0,4296
 sxk9k7,sxk9k,sxk9,41.020203,29.020386,Üsküdar,Anadolu,exact,0.0,4295
@@ -1430,14 +1430,14 @@ sxk9kh,sxk9k,sxk9,41.025696,29.009399,Üsküdar,Anadolu,exact,0.0,4280
 sxk9kk,sxk9k,sxk9,41.025696,29.020386,Üsküdar,Anadolu,exact,0.0,4295
 sxk9km,sxk9k,sxk9,41.031189,29.020386,Üsküdar,Anadolu,exact,0.0,4279
 sxk9kp,sxk9k,sxk9,41.042175,29.009399,Beşiktaş,Avrupa,exact,0.0,4296
-sxk9kq,sxk9k,sxk9,41.036682,29.020386,Üsküdar,Anadolu,nearest_coastal_or_bridge,0.402,1695
-sxk9kr,sxk9k,sxk9,41.042175,29.020386,Beşiktaş,Avrupa,nearest_coastal_or_bridge,0.245,4294
+sxk9kq,sxk9k,sxk9,41.036682,29.020386,Üsküdar,Anadolu,nearest_coastal_or_bridge,0.482,1695
+sxk9kr,sxk9k,sxk9,41.042175,29.020386,Beşiktaş,Avrupa,nearest_coastal_or_bridge,0.28,4294
 sxk9ks,sxk9k,sxk9,41.025696,29.031372,Üsküdar,Anadolu,exact,0.0,4296
 sxk9kt,sxk9k,sxk9,41.031189,29.031372,Üsküdar,Anadolu,exact,0.0,4122
 sxk9ku,sxk9k,sxk9,41.025696,29.042358,Üsküdar,Anadolu,exact,0.0,4296
 sxk9kv,sxk9k,sxk9,41.031189,29.042358,Üsküdar,Anadolu,exact,0.0,4296
 sxk9kw,sxk9k,sxk9,41.036682,29.031372,Üsküdar,Anadolu,exact,0.0,4285
-sxk9kx,sxk9k,sxk9,41.042175,29.031372,Üsküdar,Anadolu,nearest_coastal_or_bridge,0.297,4296
+sxk9kx,sxk9k,sxk9,41.042175,29.031372,Üsküdar,Anadolu,nearest_coastal_or_bridge,0.364,4296
 sxk9ky,sxk9k,sxk9,41.036682,29.042358,Üsküdar,Anadolu,exact,0.0,4296
 sxk9kz,sxk9k,sxk9,41.042175,29.042358,Üsküdar,Anadolu,exact,0.0,4296
 sxk9m0,sxk9m,sxk9,41.003723,29.053345,Üsküdar,Anadolu,exact,0.0,4296
@@ -1597,13 +1597,13 @@ sxk9s4,sxk9s,sxk9,41.058655,29.009399,Beşiktaş,Avrupa,exact,0.0,4296
 sxk9s5,sxk9s,sxk9,41.064148,29.009399,Beşiktaş,Avrupa,exact,0.0,4296
 sxk9s6,sxk9s,sxk9,41.058655,29.020386,Beşiktaş,Avrupa,exact,0.0,4296
 sxk9s7,sxk9s,sxk9,41.064148,29.020386,Beşiktaş,Avrupa,exact,0.0,4296
-sxk9s8,sxk9s,sxk9,41.047668,29.031372,Beşiktaş,Avrupa,nearest_coastal_or_bridge,0.146,4296
+sxk9s8,sxk9s,sxk9,41.047668,29.031372,Beşiktaş,Avrupa,nearest_coastal_or_bridge,0.185,4296
 sxk9s9,sxk9s,sxk9,41.053162,29.031372,Beşiktaş,Avrupa,exact,0.0,4296
-sxk9sb,sxk9s,sxk9,41.047668,29.042358,Üsküdar,Anadolu,nearest_coastal_or_bridge,0.282,4259
+sxk9sb,sxk9s,sxk9,41.047668,29.042358,Üsküdar,Anadolu,nearest_coastal_or_bridge,0.355,4259
 sxk9sd,sxk9s,sxk9,41.058655,29.031372,Beşiktaş,Avrupa,exact,0.0,4295
 sxk9se,sxk9s,sxk9,41.064148,29.031372,Beşiktaş,Avrupa,exact,0.0,4290
-sxk9sf,sxk9s,sxk9,41.058655,29.042358,Beşiktaş,Avrupa,nearest_coastal_or_bridge,0.361,4198
-sxk9sg,sxk9s,sxk9,41.064148,29.042358,Beşiktaş,Avrupa,nearest_coastal_or_bridge,0.108,4291
+sxk9sf,sxk9s,sxk9,41.058655,29.042358,Beşiktaş,Avrupa,nearest_coastal_or_bridge,0.434,4198
+sxk9sg,sxk9s,sxk9,41.064148,29.042358,Beşiktaş,Avrupa,nearest_coastal_or_bridge,0.11,4291
 sxk9sh,sxk9s,sxk9,41.069641,29.009399,Şişli,Avrupa,exact,0.0,4296
 sxk9sj,sxk9s,sxk9,41.075134,29.009399,Şişli,Avrupa,exact,0.0,4296
 sxk9sk,sxk9s,sxk9,41.069641,29.020386,Beşiktaş,Avrupa,exact,0.0,4296
@@ -1625,7 +1625,7 @@ sxk9t1,sxk9t,sxk9,41.053162,29.053345,Üsküdar,Anadolu,exact,0.0,4282
 sxk9t2,sxk9t,sxk9,41.047668,29.064331,Üsküdar,Anadolu,exact,0.0,4281
 sxk9t3,sxk9t,sxk9,41.053162,29.064331,Üsküdar,Anadolu,exact,0.0,4262
 sxk9t4,sxk9t,sxk9,41.058655,29.053345,Üsküdar,Anadolu,exact,0.0,4269
-sxk9t5,sxk9t,sxk9,41.064148,29.053345,Üsküdar,Anadolu,nearest_coastal_or_bridge,0.111,4253
+sxk9t5,sxk9t,sxk9,41.064148,29.053345,Üsküdar,Anadolu,nearest_coastal_or_bridge,0.12,4253
 sxk9t6,sxk9t,sxk9,41.058655,29.064331,Üsküdar,Anadolu,exact,0.0,4261
 sxk9t7,sxk9t,sxk9,41.064148,29.064331,Üsküdar,Anadolu,exact,0.0,4269
 sxk9t8,sxk9t,sxk9,41.047668,29.075317,Üsküdar,Anadolu,exact,0.0,4294
@@ -1636,14 +1636,14 @@ sxk9td,sxk9t,sxk9,41.058655,29.075317,Üsküdar,Anadolu,exact,0.0,4279
 sxk9te,sxk9t,sxk9,41.064148,29.075317,Üsküdar,Anadolu,exact,0.0,4266
 sxk9tf,sxk9t,sxk9,41.058655,29.086304,Ümraniye,Anadolu,exact,0.0,4277
 sxk9tg,sxk9t,sxk9,41.064148,29.086304,Ümraniye,Anadolu,exact,0.0,4287
-sxk9th,sxk9t,sxk9,41.069641,29.053345,Üsküdar,Anadolu,nearest_coastal_or_bridge,0.248,4253
-sxk9tj,sxk9t,sxk9,41.075134,29.053345,Üsküdar,Anadolu,nearest_coastal_or_bridge,0.22,4241
+sxk9th,sxk9t,sxk9,41.069641,29.053345,Üsküdar,Anadolu,nearest_coastal_or_bridge,0.256,4253
+sxk9tj,sxk9t,sxk9,41.075134,29.053345,Üsküdar,Anadolu,nearest_coastal_or_bridge,0.232,4241
 sxk9tk,sxk9t,sxk9,41.069641,29.064331,Üsküdar,Anadolu,exact,0.0,4255
 sxk9tm,sxk9t,sxk9,41.075134,29.064331,Üsküdar,Anadolu,exact,0.0,4295
 sxk9tn,sxk9t,sxk9,41.080627,29.053345,Beşiktaş,Avrupa,exact,0.0,4275
 sxk9tp,sxk9t,sxk9,41.086121,29.053345,Sarıyer,Avrupa,exact,0.0,4285
-sxk9tq,sxk9t,sxk9,41.080627,29.064331,Beykoz,Anadolu,nearest_coastal_or_bridge,0.073,4294
-sxk9tr,sxk9t,sxk9,41.086121,29.064331,Beykoz,Anadolu,nearest_coastal_or_bridge,0.167,4216
+sxk9tq,sxk9t,sxk9,41.080627,29.064331,Beykoz,Anadolu,nearest_coastal_or_bridge,0.074,4294
+sxk9tr,sxk9t,sxk9,41.086121,29.064331,Beykoz,Anadolu,nearest_coastal_or_bridge,0.174,4216
 sxk9ts,sxk9t,sxk9,41.069641,29.075317,Beykoz,Anadolu,exact,0.0,4288
 sxk9tt,sxk9t,sxk9,41.075134,29.075317,Beykoz,Anadolu,exact,0.0,4293
 sxk9tu,sxk9t,sxk9,41.069641,29.086304,Beykoz,Anadolu,exact,0.0,4238
@@ -1680,28 +1680,28 @@ sxk9uy,sxk9u,sxk9,41.124573,29.042358,Sarıyer,Avrupa,exact,0.0,4214
 sxk9uz,sxk9u,sxk9,41.130066,29.042358,Sarıyer,Avrupa,exact,0.0,3322
 sxk9v0,sxk9v,sxk9,41.091614,29.053345,Sarıyer,Avrupa,exact,0.0,4296
 sxk9v1,sxk9v,sxk9,41.097107,29.053345,Sarıyer,Avrupa,exact,0.0,4295
-sxk9v2,sxk9v,sxk9,41.091614,29.064331,Beykoz,Anadolu,nearest_coastal_or_bridge,0.128,4296
-sxk9v3,sxk9v,sxk9,41.097107,29.064331,Beykoz,Anadolu,nearest_coastal_or_bridge,0.02,4189
+sxk9v2,sxk9v,sxk9,41.091614,29.064331,Beykoz,Anadolu,nearest_coastal_or_bridge,0.135,4296
+sxk9v3,sxk9v,sxk9,41.097107,29.064331,Beykoz,Anadolu,nearest_coastal_or_bridge,0.021,4189
 sxk9v4,sxk9v,sxk9,41.1026,29.053345,Sarıyer,Avrupa,exact,0.0,4274
 sxk9v5,sxk9v,sxk9,41.108093,29.053345,Sarıyer,Avrupa,exact,0.0,4290
-sxk9v6,sxk9v,sxk9,41.1026,29.064331,Beykoz,Anadolu,nearest_coastal_or_bridge,0.144,4219
-sxk9v7,sxk9v,sxk9,41.108093,29.064331,Sarıyer,Avrupa,nearest_coastal_or_bridge,0.429,4194
+sxk9v6,sxk9v,sxk9,41.1026,29.064331,Beykoz,Anadolu,nearest_coastal_or_bridge,0.146,4219
+sxk9v7,sxk9v,sxk9,41.108093,29.064331,Sarıyer,Avrupa,nearest_coastal_or_bridge,0.434,4194
 sxk9v8,sxk9v,sxk9,41.091614,29.075317,Beykoz,Anadolu,exact,0.0,4296
 sxk9vb,sxk9v,sxk9,41.091614,29.086304,Beykoz,Anadolu,exact,0.0,4296
 sxk9vc,sxk9v,sxk9,41.097107,29.086304,Beykoz,Anadolu,exact,0.0,4272
 sxk9vd,sxk9v,sxk9,41.1026,29.075317,Beykoz,Anadolu,exact,0.0,3816
-sxk9ve,sxk9v,sxk9,41.108093,29.075317,Beykoz,Anadolu,nearest_coastal_or_bridge,0.099,4219
+sxk9ve,sxk9v,sxk9,41.108093,29.075317,Beykoz,Anadolu,nearest_coastal_or_bridge,0.125,4219
 sxk9vg,sxk9v,sxk9,41.108093,29.086304,Beykoz,Anadolu,exact,0.0,4286
 sxk9vh,sxk9v,sxk9,41.113586,29.053345,Sarıyer,Avrupa,exact,0.0,4293
 sxk9vj,sxk9v,sxk9,41.11908,29.053345,Sarıyer,Avrupa,exact,0.0,4163
-sxk9vk,sxk9v,sxk9,41.113586,29.064331,Sarıyer,Avrupa,nearest_coastal_or_bridge,0.133,4258
+sxk9vk,sxk9v,sxk9,41.113586,29.064331,Sarıyer,Avrupa,nearest_coastal_or_bridge,0.15,4258
 sxk9vm,sxk9v,sxk9,41.11908,29.064331,Sarıyer,Avrupa,exact,0.0,4251
 sxk9vq,sxk9v,sxk9,41.124573,29.064331,Sarıyer,Avrupa,exact,0.0,3244
 sxk9vr,sxk9v,sxk9,41.130066,29.064331,Sarıyer,Avrupa,exact,0.0,4233
-sxk9vt,sxk9v,sxk9,41.11908,29.075317,Sarıyer,Avrupa,nearest_coastal_or_bridge,0.41,3846
+sxk9vt,sxk9v,sxk9,41.11908,29.075317,Sarıyer,Avrupa,nearest_coastal_or_bridge,0.434,3846
 sxk9vu,sxk9v,sxk9,41.113586,29.086304,Beykoz,Anadolu,exact,0.0,4256
-sxk9vw,sxk9v,sxk9,41.124573,29.075317,Sarıyer,Avrupa,nearest_coastal_or_bridge,0.3,4208
-sxk9vx,sxk9v,sxk9,41.130066,29.075317,Sarıyer,Avrupa,nearest_coastal_or_bridge,0.472,9
+sxk9vw,sxk9v,sxk9,41.124573,29.075317,Sarıyer,Avrupa,nearest_coastal_or_bridge,0.302,4208
+sxk9vx,sxk9v,sxk9,41.130066,29.075317,Sarıyer,Avrupa,nearest_coastal_or_bridge,0.518,9
 sxk9w0,sxk9w,sxk9,41.047668,29.09729,Ümraniye,Anadolu,exact,0.0,4288
 sxk9w1,sxk9w,sxk9,41.053162,29.09729,Ümraniye,Anadolu,exact,0.0,4271
 sxk9w2,sxk9w,sxk9,41.047668,29.108276,Ümraniye,Anadolu,exact,0.0,4220
@@ -1745,16 +1745,16 @@ sxk9zj,sxk9z,sxk9,41.11908,29.141235,Beykoz,Anadolu,exact,0.0,4264
 sxk9zn,sxk9z,sxk9,41.124573,29.141235,Beykoz,Anadolu,exact,0.0,4273
 sxk9zq,sxk9z,sxk9,41.124573,29.152222,Beykoz,Anadolu,exact,0.0,4224
 sxk9zr,sxk9z,sxk9,41.130066,29.152222,Beykoz,Anadolu,exact,0.0,4217
-sxkb3x,sxkb3,sxkb,40.866394,29.251099,Pendik,Anadolu,nearest_coastal_or_bridge,0.275,4295
+sxkb3x,sxkb3,sxkb,40.866394,29.251099,Pendik,Anadolu,nearest_coastal_or_bridge,0.339,4295
 sxkb3z,sxkb3,sxkb,40.866394,29.262085,Pendik,Anadolu,exact,0.0,4295
 sxkb5n,sxkb5,sxkb,40.816956,29.317017,Tuzla,Anadolu,exact,0.0,4080
 sxkb5p,sxkb5,sxkb,40.822449,29.317017,Tuzla,Anadolu,exact,0.0,4292
 sxkb5r,sxkb5,sxkb,40.822449,29.328003,Tuzla,Anadolu,exact,0.0,4296
-sxkb5z,sxkb5,sxkb,40.822449,29.349976,Tuzla,Anadolu,nearest_coastal_or_bridge,0.119,4296
+sxkb5z,sxkb5,sxkb,40.822449,29.349976,Tuzla,Anadolu,nearest_coastal_or_bridge,0.123,4296
 sxkb6e,sxkb6,sxkb,40.844421,29.295044,Tuzla,Anadolu,exact,0.0,4296
 sxkb6f,sxkb6,sxkb,40.838928,29.30603,Tuzla,Anadolu,exact,0.0,3864
 sxkb6g,sxkb6,sxkb,40.844421,29.30603,Tuzla,Anadolu,exact,0.0,4296
-sxkb6j,sxkb6,sxkb,40.855408,29.273071,Pendik,Anadolu,nearest_coastal_or_bridge,0.093,4294
+sxkb6j,sxkb6,sxkb,40.855408,29.273071,Pendik,Anadolu,nearest_coastal_or_bridge,0.105,4294
 sxkb6m,sxkb6,sxkb,40.855408,29.284058,Pendik,Anadolu,exact,0.0,4296
 sxkb6n,sxkb6,sxkb,40.860901,29.273071,Pendik,Anadolu,exact,0.0,4296
 sxkb6p,sxkb6,sxkb,40.866394,29.273071,Pendik,Anadolu,exact,0.0,4296
@@ -1780,9 +1780,9 @@ sxkb7q,sxkb7,sxkb,40.860901,29.328003,Tuzla,Anadolu,exact,0.0,4295
 sxkb7r,sxkb7,sxkb,40.866394,29.328003,Tuzla,Anadolu,exact,0.0,4296
 sxkb7x,sxkb7,sxkb,40.866394,29.338989,Tuzla,Anadolu,exact,0.0,4296
 sxkb7z,sxkb7,sxkb,40.866394,29.349976,Tuzla,Anadolu,exact,0.0,4294
-sxkb84,sxkb8,sxkb,40.882874,29.185181,Kartal,Anadolu,nearest_coastal_or_bridge,0.215,4266
+sxkb84,sxkb8,sxkb,40.882874,29.185181,Kartal,Anadolu,nearest_coastal_or_bridge,0.279,4266
 sxkb85,sxkb8,sxkb,40.888367,29.185181,Kartal,Anadolu,exact,0.0,4296
-sxkb86,sxkb8,sxkb,40.882874,29.196167,Kartal,Anadolu,nearest_coastal_or_bridge,0.09,4295
+sxkb86,sxkb8,sxkb,40.882874,29.196167,Kartal,Anadolu,nearest_coastal_or_bridge,0.114,4295
 sxkb87,sxkb8,sxkb,40.888367,29.196167,Kartal,Anadolu,exact,0.0,4295
 sxkb8c,sxkb8,sxkb,40.87738,29.21814,Pendik,Anadolu,exact,0.0,4295
 sxkb8d,sxkb8,sxkb,40.882874,29.207153,Kartal,Anadolu,exact,0.0,4295
@@ -1805,7 +1805,7 @@ sxkb8y,sxkb8,sxkb,40.904846,29.21814,Kartal,Anadolu,exact,0.0,4296
 sxkb8z,sxkb8,sxkb,40.910339,29.21814,Kartal,Anadolu,exact,0.0,4296
 sxkb90,sxkb9,sxkb,40.871887,29.229126,Pendik,Anadolu,exact,0.0,4296
 sxkb91,sxkb9,sxkb,40.87738,29.229126,Pendik,Anadolu,exact,0.0,4296
-sxkb92,sxkb9,sxkb,40.871887,29.240112,Pendik,Anadolu,nearest_coastal_or_bridge,0.197,4295
+sxkb92,sxkb9,sxkb,40.871887,29.240112,Pendik,Anadolu,nearest_coastal_or_bridge,0.249,4295
 sxkb93,sxkb9,sxkb,40.87738,29.240112,Pendik,Anadolu,exact,0.0,4295
 sxkb95,sxkb9,sxkb,40.888367,29.229126,Pendik,Anadolu,exact,0.0,4293
 sxkb96,sxkb9,sxkb,40.882874,29.240112,Pendik,Anadolu,exact,0.0,4295
@@ -1915,54 +1915,54 @@ sxkbgu,sxkbg,sxkb,40.937805,29.349976,Pendik,Anadolu,exact,0.0,3972
 sxkbgv,sxkbg,sxkb,40.943298,29.349976,Pendik,Anadolu,exact,0.0,4296
 sxkbgw,sxkbg,sxkb,40.948792,29.338989,Pendik,Anadolu,exact,0.0,4296
 sxkbgx,sxkbg,sxkb,40.954285,29.338989,Pendik,Anadolu,exact,0.0,4296
-sxkbhc,sxkbh,sxkb,40.78949,29.393921,Il Siniri Disi,Il Disi,outside_istanbul,3.491,1053
-sxkbhd,sxkbh,sxkb,40.794983,29.382935,Tuzla,Anadolu,nearest_coastal_or_bridge,2.507,4296
-sxkbhe,sxkbh,sxkb,40.800476,29.382935,Tuzla,Anadolu,nearest_coastal_or_bridge,2.184,4296
-sxkbhf,sxkbh,sxkb,40.794983,29.393921,Il Siniri Disi,Il Disi,outside_istanbul,3.201,4296
-sxkbhj,sxkbh,sxkb,40.811462,29.360962,Tuzla,Anadolu,nearest_coastal_or_bridge,0.433,4296
-sxkbhk,sxkbh,sxkb,40.805969,29.371948,Tuzla,Anadolu,nearest_coastal_or_bridge,1.199,4296
-sxkbhm,sxkbh,sxkb,40.811462,29.371948,Tuzla,Anadolu,nearest_coastal_or_bridge,0.888,4296
-sxkbhn,sxkbh,sxkb,40.816956,29.360962,Tuzla,Anadolu,nearest_coastal_or_bridge,0.036,4296
+sxkbhc,sxkbh,sxkb,40.78949,29.393921,Il Siniri Disi,Il Disi,outside_istanbul,4.01,1053
+sxkbhd,sxkbh,sxkb,40.794983,29.382935,Tuzla,Anadolu,nearest_coastal_or_bridge,2.951,4296
+sxkbhe,sxkbh,sxkb,40.800476,29.382935,Tuzla,Anadolu,nearest_coastal_or_bridge,2.485,4296
+sxkbhf,sxkbh,sxkb,40.794983,29.393921,Il Siniri Disi,Il Disi,outside_istanbul,3.577,4296
+sxkbhj,sxkbh,sxkb,40.811462,29.360962,Tuzla,Anadolu,nearest_coastal_or_bridge,0.563,4296
+sxkbhk,sxkbh,sxkb,40.805969,29.371948,Tuzla,Anadolu,nearest_coastal_or_bridge,1.419,4296
+sxkbhm,sxkbh,sxkb,40.811462,29.371948,Tuzla,Anadolu,nearest_coastal_or_bridge,0.978,4296
+sxkbhn,sxkbh,sxkb,40.816956,29.360962,Tuzla,Anadolu,nearest_coastal_or_bridge,0.042,4296
 sxkbhp,sxkbh,sxkb,40.822449,29.360962,Tuzla,Anadolu,exact,0.0,4296
-sxkbhq,sxkbh,sxkb,40.816956,29.371948,Tuzla,Anadolu,nearest_coastal_or_bridge,0.673,17
-sxkbhs,sxkbh,sxkb,40.805969,29.382935,Tuzla,Anadolu,nearest_coastal_or_bridge,1.919,4296
-sxkbj1,sxkbj,sxkb,40.78949,29.404907,Il Siniri Disi,Il Disi,outside_istanbul,4.227,4296
-sxkbj2,sxkbj,sxkb,40.783997,29.415894,Il Siniri Disi,Il Disi,outside_istanbul,5.256,4296
-sxkbj3,sxkbj,sxkb,40.78949,29.415894,Il Siniri Disi,Il Disi,outside_istanbul,5.015,4296
-sxkbj4,sxkbj,sxkb,40.794983,29.404907,Il Siniri Disi,Il Disi,outside_istanbul,3.981,4295
-sxkbj8,sxkbj,sxkb,40.783997,29.42688,Il Siniri Disi,Il Disi,outside_istanbul,6.049,4294
-sxkbj9,sxkbj,sxkb,40.78949,29.42688,Il Siniri Disi,Il Disi,outside_istanbul,5.837,4296
-sxkbjd,sxkbj,sxkb,40.794983,29.42688,Il Siniri Disi,Il Disi,outside_istanbul,5.655,4296
-sxkbjf,sxkbj,sxkb,40.794983,29.437866,Il Siniri Disi,Il Disi,outside_istanbul,6.528,4296
-sxkbjz,sxkbj,sxkb,40.822449,29.437866,Il Siniri Disi,Il Disi,outside_istanbul,5.182,4295
+sxkbhq,sxkbh,sxkb,40.816956,29.371948,Tuzla,Anadolu,nearest_coastal_or_bridge,0.69,17
+sxkbhs,sxkbh,sxkb,40.805969,29.382935,Tuzla,Anadolu,nearest_coastal_or_bridge,2.084,4296
+sxkbj1,sxkbj,sxkb,40.78949,29.404907,Il Siniri Disi,Il Disi,outside_istanbul,4.678,4296
+sxkbj2,sxkbj,sxkb,40.783997,29.415894,Il Siniri Disi,Il Disi,outside_istanbul,5.78,4296
+sxkbj3,sxkbj,sxkb,40.78949,29.415894,Il Siniri Disi,Il Disi,outside_istanbul,5.413,4296
+sxkbj4,sxkbj,sxkb,40.794983,29.404907,Il Siniri Disi,Il Disi,outside_istanbul,4.303,4295
+sxkbj8,sxkbj,sxkb,40.783997,29.42688,Il Siniri Disi,Il Disi,outside_istanbul,6.523,4294
+sxkbj9,sxkbj,sxkb,40.78949,29.42688,Il Siniri Disi,Il Disi,outside_istanbul,6.199,4296
+sxkbjd,sxkbj,sxkb,40.794983,29.42688,Il Siniri Disi,Il Disi,outside_istanbul,5.92,4296
+sxkbjf,sxkbj,sxkb,40.794983,29.437866,Il Siniri Disi,Il Disi,outside_istanbul,6.763,4296
+sxkbjz,sxkbj,sxkb,40.822449,29.437866,Il Siniri Disi,Il Disi,outside_istanbul,5.877,4295
 sxkbk0,sxkbk,sxkb,40.827942,29.360962,Tuzla,Anadolu,exact,0.0,4296
-sxkbk2,sxkbk,sxkb,40.827942,29.371948,Tuzla,Anadolu,nearest_coastal_or_bridge,0.48,4296
-sxkbk3,sxkbk,sxkb,40.833435,29.371948,Tuzla,Anadolu,nearest_coastal_or_bridge,0.188,4296
-sxkbk6,sxkbk,sxkb,40.838928,29.371948,Tuzla,Anadolu,nearest_coastal_or_bridge,0.105,4296
-sxkbk7,sxkbk,sxkb,40.844421,29.371948,Tuzla,Anadolu,nearest_coastal_or_bridge,0.452,4296
-sxkbkk,sxkbk,sxkb,40.849915,29.371948,Tuzla,Anadolu,nearest_coastal_or_bridge,0.595,4296
-sxkbkm,sxkbk,sxkb,40.855408,29.371948,Tuzla,Anadolu,nearest_coastal_or_bridge,0.327,4296
-sxkbkq,sxkbk,sxkb,40.860901,29.371948,Tuzla,Anadolu,nearest_coastal_or_bridge,0.269,3221
-sxkbkt,sxkbk,sxkb,40.855408,29.382935,Tuzla,Anadolu,nearest_coastal_or_bridge,1.214,4235
-sxkbkw,sxkbk,sxkb,40.860901,29.382935,Tuzla,Anadolu,nearest_coastal_or_bridge,0.89,4296
-sxkbkx,sxkbk,sxkb,40.866394,29.382935,Tuzla,Anadolu,nearest_coastal_or_bridge,0.52,4296
-sxkbkz,sxkbk,sxkb,40.866394,29.393921,Tuzla,Anadolu,nearest_coastal_or_bridge,0.754,4296
-sxkbm3,sxkbm,sxkb,40.833435,29.415894,Il Siniri Disi,Il Disi,outside_istanbul,3.78,4295
-sxkbm6,sxkbm,sxkb,40.838928,29.415894,Il Siniri Disi,Il Disi,outside_istanbul,3.382,4296
-sxkbm7,sxkbm,sxkb,40.844421,29.415894,Tuzla,Anadolu,nearest_coastal_or_bridge,2.919,4296
-sxkbm8,sxkbm,sxkb,40.827942,29.42688,Il Siniri Disi,Il Disi,outside_istanbul,4.443,4294
-sxkbm9,sxkbm,sxkb,40.833435,29.42688,Il Siniri Disi,Il Disi,outside_istanbul,3.996,4296
-sxkbmb,sxkbm,sxkb,40.827942,29.437866,Il Siniri Disi,Il Disi,outside_istanbul,4.759,4296
-sxkbmc,sxkbm,sxkb,40.833435,29.437866,Il Siniri Disi,Il Disi,outside_istanbul,4.345,62
-sxkbmh,sxkbm,sxkb,40.849915,29.404907,Tuzla,Anadolu,nearest_coastal_or_bridge,2.326,4296
-sxkbmj,sxkbm,sxkb,40.855408,29.404907,Tuzla,Anadolu,nearest_coastal_or_bridge,1.89,4296
-sxkbmk,sxkbm,sxkb,40.849915,29.415894,Tuzla,Anadolu,nearest_coastal_or_bridge,2.458,4296
-sxkbmn,sxkbm,sxkb,40.860901,29.404907,Tuzla,Anadolu,nearest_coastal_or_bridge,1.471,4296
-sxkbmp,sxkbm,sxkb,40.866394,29.404907,Tuzla,Anadolu,nearest_coastal_or_bridge,1.054,4296
+sxkbk2,sxkbk,sxkb,40.827942,29.371948,Tuzla,Anadolu,nearest_coastal_or_bridge,0.508,4296
+sxkbk3,sxkbk,sxkb,40.833435,29.371948,Tuzla,Anadolu,nearest_coastal_or_bridge,0.194,4296
+sxkbk6,sxkbk,sxkb,40.838928,29.371948,Tuzla,Anadolu,nearest_coastal_or_bridge,0.129,4296
+sxkbk7,sxkbk,sxkb,40.844421,29.371948,Tuzla,Anadolu,nearest_coastal_or_bridge,0.477,4296
+sxkbkk,sxkbk,sxkb,40.849915,29.371948,Tuzla,Anadolu,nearest_coastal_or_bridge,0.698,4296
+sxkbkm,sxkbk,sxkb,40.855408,29.371948,Tuzla,Anadolu,nearest_coastal_or_bridge,0.329,4296
+sxkbkq,sxkbk,sxkb,40.860901,29.371948,Tuzla,Anadolu,nearest_coastal_or_bridge,0.35,3221
+sxkbkt,sxkbk,sxkb,40.855408,29.382935,Tuzla,Anadolu,nearest_coastal_or_bridge,1.253,4235
+sxkbkw,sxkbk,sxkb,40.860901,29.382935,Tuzla,Anadolu,nearest_coastal_or_bridge,1.02,4296
+sxkbkx,sxkbk,sxkb,40.866394,29.382935,Tuzla,Anadolu,nearest_coastal_or_bridge,0.602,4296
+sxkbkz,sxkbk,sxkb,40.866394,29.393921,Tuzla,Anadolu,nearest_coastal_or_bridge,0.974,4296
+sxkbm3,sxkbm,sxkb,40.833435,29.415894,Il Siniri Disi,Il Disi,outside_istanbul,3.799,4295
+sxkbm6,sxkbm,sxkb,40.838928,29.415894,Il Siniri Disi,Il Disi,outside_istanbul,3.768,4296
+sxkbm7,sxkbm,sxkb,40.844421,29.415894,Il Siniri Disi,Il Disi,outside_istanbul,3.835,4296
+sxkbm8,sxkbm,sxkb,40.827942,29.42688,Il Siniri Disi,Il Disi,outside_istanbul,4.823,4294
+sxkbm9,sxkbm,sxkb,40.833435,29.42688,Il Siniri Disi,Il Disi,outside_istanbul,4.72,4296
+sxkbmb,sxkbm,sxkb,40.827942,29.437866,Il Siniri Disi,Il Disi,outside_istanbul,5.728,4296
+sxkbmc,sxkbm,sxkb,40.833435,29.437866,Il Siniri Disi,Il Disi,outside_istanbul,5.457,62
+sxkbmh,sxkbm,sxkb,40.849915,29.404907,Tuzla,Anadolu,nearest_coastal_or_bridge,3.0,4296
+sxkbmj,sxkbm,sxkb,40.855408,29.404907,Tuzla,Anadolu,nearest_coastal_or_bridge,2.419,4296
+sxkbmk,sxkbm,sxkb,40.849915,29.415894,Il Siniri Disi,Il Disi,outside_istanbul,3.237,4296
+sxkbmn,sxkbm,sxkb,40.860901,29.404907,Tuzla,Anadolu,nearest_coastal_or_bridge,1.844,4296
+sxkbmp,sxkbm,sxkb,40.866394,29.404907,Tuzla,Anadolu,nearest_coastal_or_bridge,1.301,4296
 sxkbs6,sxkbs,sxkb,40.882874,29.371948,Tuzla,Anadolu,exact,0.0,4296
 sxkbs7,sxkbs,sxkb,40.888367,29.371948,Tuzla,Anadolu,exact,0.0,4296
 sxkbs9,sxkbs,sxkb,40.87738,29.382935,Tuzla,Anadolu,exact,0.0,4296
-sxkbsb,sxkbs,sxkb,40.871887,29.393921,Tuzla,Anadolu,nearest_coastal_or_bridge,0.305,4296
+sxkbsb,sxkbs,sxkb,40.871887,29.393921,Tuzla,Anadolu,nearest_coastal_or_bridge,0.394,4296
 sxkbsc,sxkbs,sxkb,40.87738,29.393921,Tuzla,Anadolu,exact,0.0,4296
 sxkbsd,sxkbs,sxkb,40.882874,29.382935,Tuzla,Anadolu,exact,0.0,4296
 sxkbsh,sxkbs,sxkb,40.89386,29.360962,Tuzla,Anadolu,exact,0.0,4296
@@ -2297,7 +2297,7 @@ sxkdhb,sxkdh,sxkd,41.135559,29.042358,Sarıyer,Avrupa,exact,0.0,4277
 sxkdhd,sxkdh,sxkd,41.146545,29.031372,Sarıyer,Avrupa,exact,0.0,4295
 sxkdhe,sxkdh,sxkd,41.152039,29.031372,Sarıyer,Avrupa,exact,0.0,4295
 sxkdhf,sxkdh,sxkd,41.146545,29.042358,Sarıyer,Avrupa,exact,0.0,4179
-sxkdhg,sxkdh,sxkd,41.152039,29.042358,Sarıyer,Avrupa,nearest_coastal_or_bridge,0.013,4284
+sxkdhg,sxkdh,sxkd,41.152039,29.042358,Sarıyer,Avrupa,nearest_coastal_or_bridge,0.014,4284
 sxkdhh,sxkdh,sxkd,41.157532,29.009399,Sarıyer,Avrupa,exact,0.0,3246
 sxkdhj,sxkdh,sxkd,41.163025,29.009399,Sarıyer,Avrupa,exact,0.0,3931
 sxkdhk,sxkdh,sxkd,41.157532,29.020386,Sarıyer,Avrupa,exact,0.0,4287
@@ -2305,16 +2305,16 @@ sxkdhm,sxkdh,sxkd,41.163025,29.020386,Sarıyer,Avrupa,exact,0.0,3918
 sxkdhn,sxkdh,sxkd,41.168518,29.009399,Sarıyer,Avrupa,exact,0.0,3886
 sxkdhs,sxkdh,sxkd,41.157532,29.031372,Sarıyer,Avrupa,exact,0.0,4295
 sxkdht,sxkdh,sxkd,41.163025,29.031372,Sarıyer,Avrupa,exact,0.0,1486
-sxkdhu,sxkdh,sxkd,41.157532,29.042358,Sarıyer,Avrupa,nearest_coastal_or_bridge,0.168,4293
+sxkdhu,sxkdh,sxkd,41.157532,29.042358,Sarıyer,Avrupa,nearest_coastal_or_bridge,0.222,4293
 sxkdhv,sxkdh,sxkd,41.163025,29.042358,Sarıyer,Avrupa,exact,0.0,4289
 sxkdhw,sxkdh,sxkd,41.168518,29.031372,Sarıyer,Avrupa,exact,0.0,244
 sxkdhx,sxkdh,sxkd,41.174011,29.031372,Sarıyer,Avrupa,exact,0.0,4131
 sxkdhz,sxkdh,sxkd,41.174011,29.042358,Sarıyer,Avrupa,exact,0.0,4287
 sxkdj0,sxkdj,sxkd,41.135559,29.053345,Sarıyer,Avrupa,exact,0.0,4278
 sxkdj1,sxkdj,sxkd,41.141052,29.053345,Sarıyer,Avrupa,exact,0.0,4262
-sxkdj2,sxkdj,sxkd,41.135559,29.064331,Sarıyer,Avrupa,nearest_coastal_or_bridge,0.194,4214
-sxkdj4,sxkdj,sxkd,41.146545,29.053345,Sarıyer,Avrupa,nearest_coastal_or_bridge,0.028,4160
-sxkdjj,sxkdj,sxkd,41.163025,29.053345,Sarıyer,Avrupa,nearest_coastal_or_bridge,0.169,4290
+sxkdj2,sxkdj,sxkd,41.135559,29.064331,Sarıyer,Avrupa,nearest_coastal_or_bridge,0.213,4214
+sxkdj4,sxkdj,sxkd,41.146545,29.053345,Sarıyer,Avrupa,nearest_coastal_or_bridge,0.032,4160
+sxkdjj,sxkdj,sxkd,41.163025,29.053345,Sarıyer,Avrupa,nearest_coastal_or_bridge,0.221,4290
 sxkdjn,sxkdj,sxkd,41.168518,29.053345,Sarıyer,Avrupa,exact,0.0,4290
 sxkdjp,sxkdj,sxkd,41.174011,29.053345,Sarıyer,Avrupa,exact,0.0,4286
 sxkdk1,sxkdk,sxkd,41.184998,29.009399,Sarıyer,Avrupa,exact,0.0,1537
@@ -2357,13 +2357,13 @@ sxkdpu,sxkdp,sxkd,41.157532,29.174194,Beykoz,Anadolu,exact,0.0,4115
 sxkdpv,sxkdp,sxkd,41.163025,29.174194,Beykoz,Anadolu,exact,0.0,4182
 sxkdpy,sxkdp,sxkd,41.168518,29.174194,Beykoz,Anadolu,exact,0.0,4153
 sxkdpz,sxkdp,sxkd,41.174011,29.174194,Beykoz,Anadolu,exact,0.0,4106
-sxkdqe,sxkdq,sxkd,41.195984,29.119263,Beykoz,Anadolu,nearest_coastal_or_bridge,0.049,4295
+sxkdqe,sxkdq,sxkd,41.195984,29.119263,Beykoz,Anadolu,nearest_coastal_or_bridge,0.053,4295
 sxkdqg,sxkdq,sxkd,41.195984,29.130249,Beykoz,Anadolu,exact,0.0,4295
 sxkdqj,sxkdq,sxkd,41.20697,29.09729,Sarıyer,Avrupa,exact,0.0,4296
-sxkdqk,sxkdq,sxkd,41.201477,29.108276,Sarıyer,Avrupa,nearest_coastal_or_bridge,0.478,4296
-sxkdqm,sxkdq,sxkd,41.20697,29.108276,Sarıyer,Avrupa,nearest_coastal_or_bridge,0.19,4296
+sxkdqk,sxkdq,sxkd,41.201477,29.108276,Sarıyer,Avrupa,nearest_coastal_or_bridge,0.551,4296
+sxkdqm,sxkdq,sxkd,41.20697,29.108276,Sarıyer,Avrupa,nearest_coastal_or_bridge,0.222,4296
 sxkdqn,sxkdq,sxkd,41.212463,29.09729,Sarıyer,Avrupa,exact,0.0,4294
-sxkdqs,sxkdq,sxkd,41.201477,29.119263,Beykoz,Anadolu,nearest_coastal_or_bridge,0.085,4296
+sxkdqs,sxkdq,sxkd,41.201477,29.119263,Beykoz,Anadolu,nearest_coastal_or_bridge,0.11,4296
 sxkdr5,sxkdr,sxkd,41.195984,29.141235,Beykoz,Anadolu,exact,0.0,4296
 sxkdr7,sxkdr,sxkd,41.195984,29.152222,Beykoz,Anadolu,exact,0.0,4296
 sxkdre,sxkdr,sxkd,41.195984,29.163208,Beykoz,Anadolu,exact,0.0,4296

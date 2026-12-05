@@ -1,7 +1,9 @@
-pyspark
-pyarrow
-pandas
-matplotlib
-seaborn
-shapely
-requests
+# Python 3.12 + Java 17 gerekir; kurulum: VERI_GUNLUGU.md "Ilk Kurulum Notu".
+# web/ (npm) icin: web/README.md
+pyspark==4.3.0
+pyarrow==26.0.1
+pandas==2.3.3        # 2.x: pyspark 4.3 pandas 3'u henuz desteklemiyor (toPandas)
+numpy==2.5.5
+matplotlib==3.11.2
+seaborn==0.13.2
+shapely==2.2.0

@@ -7,6 +7,9 @@ from pathlib import Path
 from pyspark.sql import functions as F
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from partial_hours import (
+    CELL_RATIO_COLLAPSE, VOL_RATIO_COLLAPSE, VOL_RATIO_EDGE, detect_partial_hours, hourly_profile,
+)
 from spark_session import get_spark
 
 IN_PARQUET = Path("data/processed/enriched_temporal.parquet")
@@ -57,13 +60,10 @@ def main():
         expected_dts.append(cur)
         cur += timedelta(hours=1)
 
-    present_ts_rows = (
-        df.groupBy("DATE_TIME")
-        .agg(F.count("*").alias("active_geohashes"))
-        .orderBy("DATE_TIME")
-        .collect()
-    )
-    present_map = {r["DATE_TIME"].replace(tzinfo=None): int(r["active_geohashes"]) for r in present_ts_rows}
+    # Saatler Spark tarafinda (session TZ = Europe/Istanbul) metne cevrilerek toplanir; collect() ile gelen
+    # datetime degerleri driver isletim sisteminin saat dilimine cevrildigi icin dogrudan kullanilmaz.
+    profile = hourly_profile(df)  # {datetime: (aktif hucre, toplam arac, is_holiday)}
+    present_map = {dt: cells for dt, (cells, _, _) in profile.items()}
     missing_dts = [dt for dt in expected_dts if dt not in present_map]
     outage_blocks = build_outage_blocks(missing_dts)
 
@@ -162,6 +162,13 @@ def main():
         "max_obs": geo_obs[-1],
     }
 
+    # 6. Gizli kismi kesintiler: satiri olan ama arac hacmi/hucre sayisi cokmus saatler
+    partial_hours = detect_partial_hours(profile)
+    partial_ts = [p["date_time"] for p in partial_hours]
+    partial_rows = (
+        df.filter(F.date_format("DATE_TIME", "yyyy-MM-dd HH:mm").isin(partial_ts)).count() if partial_ts else 0
+    )
+
     elapsed_sec = round(time.perf_counter() - t0, 2)
 
     metrics = {
@@ -172,6 +179,16 @@ def main():
             "missing_hours": len(missing_dts),
             "missing_hours_pct": round(len(missing_dts) * 100.0 / expected_hours, 3),
             "outage_blocks": outage_blocks,
+        },
+        "partial_outage_hours": {
+            "rules": {
+                "collapse": f"tatil disi; hacim < %{int(VOL_RATIO_COLLAPSE * 100)} (ayni gun-saat medyani) "
+                            f"veya hucre < %{int(CELL_RATIO_COLLAPSE * 100)} (ayni saat medyani)",
+                "edge": f"tatil disi; kesinti/collapse saatine bitisik ve hacim < %{int(VOL_RATIO_EDGE * 100)}",
+            },
+            "count": len(partial_hours),
+            "rows": partial_rows,
+            "hours": partial_hours,
         },
         "panel_completeness": {
             "unique_geohashes": unique_geohashes,

@@ -1,10 +1,10 @@
 {
   "timings_sec": {
-    "clean_and_write_parquet": 58.33,
-    "post_clean_stats": 1.66,
-    "imputation_3_scenarios": 25.08
+    "clean_and_write_parquet": 40.65,
+    "post_clean_stats": 2.99,
+    "imputation_3_scenarios": 49.88
   },
-  "output_parquet_size_mb": 121.98,
+  "output_parquet_size_mb": 122.26,
   "output_columns": [
     "GEOHASH",
     "DATE_TIME",
@@ -35,18 +35,36 @@
     "CLEAN_AVG_SPEED",
     "is_speed_clipped",
     "is_low_sample",
+    "is_partial_hour",
     "quality_tier",
     "year_month"
   ],
   "synthetic_rows_added": 0,
-  "imputation_policy": "cleaned_traffic.parquet icine sentetik doldurulmus satir YAZILMAMISTIR. Aktif saatlerdeki 338.674 bosluk MNAR (gece/kirsal arac gecmemesi) oldugu icin ortalamayla doldurma trafigi sisebilir; doldurma yalnizca 3 senaryoda kiyaslamali test edilmistir.",
+  "imputation_policy": {
+    "summary": "cleaned_traffic.parquet icine sentetik doldurulmus satir YAZILMAMISTIR (synthetic_rows_added = 0).",
+    "systemic_outage_hours": "95 sistemik kesinti saati (14 Haz 24s, 25-26 Haz 48s, 7-10 Agu aksamlari 23s) ve 9 gizli kismi kesinti saati: tum sehir ayni anda olcum disi kalmistir. Bu MNAR degil, veri toplama kesintisidir; 72 saatlik tam gun bloklarini ortalamayla doldurmak veri uydurmak olur. Bosluk olarak birakilir (kismi saatler is_partial_hour ile bayraklanir), modellemede maskelenir.",
+    "cell_gaps": "Aktif saatlerdeki 338.674 hucre boslugu MNAR'dir: gece/kirsal hucrelerden arac gecmemistir ve arac yokken hiz tanimsizdir. Ortalamayla doldurmak gece/kirsal trafigi oldugundan yogun gosterir; doldurulmaz.",
+    "imputation_test": "3 senaryolu test yalnizca bir YONTEM KARSILASTIRMASIDIR: tahminler hicbir dosyaya yazilmaz, cleaned_traffic.parquet'i degistirmez."
+  },
   "cleaning_rules": {
-    "removed_outside_istanbul_rows": 171028,
-    "removed_outside_istanbul_pct": 1.67,
+    "removed_outside_istanbul_rows": 192499,
+    "removed_outside_istanbul_pct": 1.88,
     "max_speed_cap_kmh": 180,
     "avg_speed_cap_kmh": 130,
     "min_speed_floor_kmh": 1,
-    "low_sample_threshold_vehicles": 5
+    "low_sample_threshold_vehicles": 5,
+    "partial_hours_flagged": 9,
+    "partial_hours": [
+      "2024-08-07 17:00",
+      "2024-10-10 09:00",
+      "2024-10-10 10:00",
+      "2024-11-03 05:00",
+      "2024-11-06 12:00",
+      "2024-11-06 13:00",
+      "2024-11-11 21:00",
+      "2024-11-26 22:00",
+      "2024-11-30 02:00"
+    ]
   },
   "before_cleaning": {
     "rows": 10240540,
@@ -60,92 +78,99 @@
     "veh_mean": 106.889
   },
   "after_cleaning": {
-    "rows": 10069512,
-    "avg_speed_mean": 56.525,
-    "avg_speed_std": 26.056,
+    "rows": 10048041,
+    "avg_speed_mean": 56.495,
+    "avg_speed_std": 26.059,
     "avg_speed_max": 130,
-    "max_speed_mean": 101.907,
-    "max_speed_std": 36.923,
+    "max_speed_mean": 101.873,
+    "max_speed_std": 36.934,
     "max_speed_max": 180,
     "min_speed_min": 1,
-    "veh_mean": 107.212,
-    "clipped_rows": 143357,
-    "low_sample_rows": 794801
+    "veh_mean": 107.216,
+    "clipped_rows": 143298,
+    "low_sample_rows": 794387,
+    "partial_hour_rows": 16160
   },
   "quality_tier_distribution": [
     {
       "quality_tier": "HIGH",
-      "rows": 9134004,
-      "pct": 90.71,
-      "avg_speed": 55.63
+      "rows": 9102404,
+      "pct": 90.589,
+      "avg_speed": 55.59
     },
     {
       "quality_tier": "LOW_SAMPLE",
-      "rows": 792151,
-      "pct": 7.867,
-      "avg_speed": 59.72
+      "rows": 786279,
+      "pct": 7.825,
+      "avg_speed": 59.74
     },
     {
       "quality_tier": "CLIPPED",
-      "rows": 140707,
-      "pct": 1.397,
+      "rows": 140576,
+      "pct": 1.399,
       "avg_speed": 95.45
     },
     {
+      "quality_tier": "PARTIAL_HOUR",
+      "rows": 16160,
+      "pct": 0.161,
+      "avg_speed": 55.27
+    },
+    {
       "quality_tier": "LOW_SAMPLE_AND_CLIPPED",
-      "rows": 2650,
+      "rows": 2622,
       "pct": 0.026,
       "avg_speed": 128.78
     }
   ],
   "imputation_benchmarks": {
     "mcar_random_2pct": {
-      "test_rows": 202144,
-      "speed_a_mae": 5.762,
-      "speed_a_rmse": 8.38,
-      "speed_b_mae": 3.69,
-      "speed_b_rmse": 5.882,
-      "veh_a_mae": 45.593,
-      "veh_a_rmse": 76.775,
-      "veh_b_mae": 16.086,
-      "veh_b_rmse": 29.761,
+      "test_rows": 201880,
+      "speed_a_mae": 5.785,
+      "speed_a_rmse": 8.413,
+      "speed_b_mae": 3.719,
+      "speed_b_rmse": 5.931,
+      "veh_a_mae": 45.725,
+      "veh_a_rmse": 76.901,
+      "veh_b_mae": 15.998,
+      "veh_b_rmse": 29.278,
       "scenario": "mcar_random_2pct",
-      "speed_mae_improvement_pct": 35.96,
-      "speed_rmse_improvement_pct": 29.81,
-      "veh_mae_improvement_pct": 64.72,
-      "veh_rmse_improvement_pct": 61.24
+      "speed_mae_improvement_pct": 35.71,
+      "speed_rmse_improvement_pct": 29.5,
+      "veh_mae_improvement_pct": 65.01,
+      "veh_rmse_improvement_pct": 61.93
     },
     "block_outage_48h": {
-      "test_rows": 112480,
-      "speed_a_mae": 6.157,
-      "speed_a_rmse": 8.918,
-      "speed_b_mae": 3.32,
-      "speed_b_rmse": 5.319,
+      "test_rows": 112241,
+      "speed_a_mae": 6.162,
+      "speed_a_rmse": 8.925,
+      "speed_b_mae": 3.321,
+      "speed_b_rmse": 5.321,
       "veh_a_mae": 59.111,
-      "veh_a_rmse": 96.88,
-      "veh_b_mae": 16.921,
-      "veh_b_rmse": 29.517,
+      "veh_a_rmse": 96.866,
+      "veh_b_mae": 16.813,
+      "veh_b_rmse": 29.353,
       "scenario": "block_outage_48h_oct15_16",
-      "speed_mae_improvement_pct": 46.08,
-      "speed_rmse_improvement_pct": 40.36,
-      "veh_mae_improvement_pct": 71.37,
-      "veh_rmse_improvement_pct": 69.53
+      "speed_mae_improvement_pct": 46.11,
+      "speed_rmse_improvement_pct": 40.38,
+      "veh_mae_improvement_pct": 71.56,
+      "veh_rmse_improvement_pct": 69.7
     },
     "mnar_night_rural": {
-      "test_rows": 11254,
-      "speed_a_mae": 7.631,
-      "speed_a_rmse": 10.486,
-      "speed_b_mae": 5.413,
-      "speed_b_rmse": 8.299,
-      "veh_a_mae": 35.333,
-      "veh_a_rmse": 56.019,
-      "veh_b_mae": 5.381,
-      "veh_b_rmse": 9.888,
+      "test_rows": 11230,
+      "speed_a_mae": 7.656,
+      "speed_a_rmse": 10.499,
+      "speed_b_mae": 5.42,
+      "speed_b_rmse": 8.273,
+      "veh_a_mae": 36.2,
+      "veh_a_rmse": 57.162,
+      "veh_b_mae": 5.5,
+      "veh_b_rmse": 10.12,
       "scenario": "mnar_night_00_05_rural",
-      "speed_mae_improvement_pct": 29.07,
-      "speed_rmse_improvement_pct": 20.86,
-      "veh_mae_improvement_pct": 84.77,
-      "veh_rmse_improvement_pct": 82.35
+      "speed_mae_improvement_pct": 29.21,
+      "speed_rmse_improvement_pct": 21.2,
+      "veh_mae_improvement_pct": 84.81,
+      "veh_rmse_improvement_pct": 82.3
     }
   }
 }

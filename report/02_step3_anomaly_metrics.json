@@ -1,6 +1,6 @@
 {
   "total_rows": 10240540,
-  "elapsed_sec": 32.48,
+  "elapsed_sec": 33.76,
   "speed_anomaly_thresholds": {
     "max_gt_130": {
       "count": 2532412,
@@ -57,7 +57,7 @@
     153,
     165,
     184,
-    205
+    206
   ],
   "avg_speed_quantiles_p01_05_50_95_99_999": [
     16,
@@ -333,10 +333,10 @@
     {
       "DISTRICT": "Tuzla",
       "SIDE": "Anadolu",
-      "rows": 462457,
-      "max_gt_200_cnt": 1384,
-      "max_gt_200_pct": 0.2993,
-      "max_gt_150_pct": 17.427,
+      "rows": 453865,
+      "max_gt_200_cnt": 1380,
+      "max_gt_200_pct": 0.3041,
+      "max_gt_150_pct": 17.107,
       "avg_gt_130_cnt": 13
     },
     {
@@ -369,10 +369,10 @@
     {
       "DISTRICT": "Silivri",
       "SIDE": "Avrupa",
-      "rows": 1003841,
+      "rows": 990962,
       "max_gt_200_cnt": 2210,
-      "max_gt_200_pct": 0.2202,
-      "max_gt_150_pct": 15.196,
+      "max_gt_200_pct": 0.223,
+      "max_gt_150_pct": 15.393,
       "avg_gt_130_cnt": 533
     },
     {
@@ -425,10 +425,10 @@
     {
       "DISTRICT": "Tuzla",
       "SIDE": "Anadolu",
-      "rows": 462457,
-      "max_gt_200_cnt": 1384,
-      "max_gt_200_pct": 0.2993,
-      "max_gt_150_pct": 17.427,
+      "rows": 453865,
+      "max_gt_200_cnt": 1380,
+      "max_gt_200_pct": 0.3041,
+      "max_gt_150_pct": 17.107,
       "avg_gt_130_cnt": 13
     },
     {
@@ -461,10 +461,10 @@
     {
       "DISTRICT": "Silivri",
       "SIDE": "Avrupa",
-      "rows": 1003841,
+      "rows": 990962,
       "max_gt_200_cnt": 2210,
-      "max_gt_200_pct": 0.2202,
-      "max_gt_150_pct": 15.196,
+      "max_gt_200_pct": 0.223,
+      "max_gt_150_pct": 15.393,
       "avg_gt_130_cnt": 533
     },
     {
@@ -542,10 +542,10 @@
     {
       "DISTRICT": "Il Siniri Disi",
       "SIDE": "Il Disi",
-      "rows": 171028,
-      "max_gt_200_cnt": 23,
-      "max_gt_200_pct": 0.0134,
-      "max_gt_150_pct": 6.633,
+      "rows": 192499,
+      "max_gt_200_cnt": 27,
+      "max_gt_200_pct": 0.014,
+      "max_gt_150_pct": 7.429,
       "avg_gt_130_cnt": 2
     },
     {

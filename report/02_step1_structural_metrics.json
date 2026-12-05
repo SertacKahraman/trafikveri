@@ -1,6 +1,6 @@
 {
   "total_rows": 10240540,
-  "elapsed_sec": 30.99,
+  "elapsed_sec": 34.63,
   "null_counts": {
     "DATE_TIME": 0,
     "LATITUDE": 0,
@@ -104,29 +104,29 @@
     },
     {
       "MATCH_TYPE": "nearest_coastal_or_bridge",
-      "geohashes": 131,
-      "rows": 529769,
-      "row_pct": 5.173,
-      "avg_speed": 58.73,
-      "avg_vehicles": 82.64,
-      "max_dist_km": 2.919
+      "geohashes": 126,
+      "rows": 508298,
+      "row_pct": 4.964,
+      "avg_speed": 58.23,
+      "avg_vehicles": 81.68,
+      "max_dist_km": 3.0
     },
     {
       "MATCH_TYPE": "outside_istanbul",
-      "geohashes": 42,
-      "rows": 171028,
-      "row_pct": 1.67,
-      "avg_speed": 66.84,
-      "avg_vehicles": 87.86,
-      "max_dist_km": 8.746
+      "geohashes": 47,
+      "rows": 192499,
+      "row_pct": 1.88,
+      "avg_speed": 67.26,
+      "avg_vehicles": 89.82,
+      "max_dist_km": 9.735
     }
   ],
   "outside_istanbul_detail": {
     "summary": {
-      "geohash_count": 42,
-      "min_km_outside": 3.09,
-      "max_km_outside": 8.75,
-      "avg_km_outside": 5.18,
+      "geohash_count": 47,
+      "min_km_outside": 3.04,
+      "max_km_outside": 9.74,
+      "avg_km_outside": 5.78,
       "lat_min": 40.7675,
       "lat_max": 41.3443,
       "lon_min": 27.9657,
@@ -137,71 +137,71 @@
         "GEOHASH": "sx7ghq",
         "LATITUDE": 41.344299,
         "LONGITUDE": 27.965698,
-        "NEAREST_KM": 8.746,
+        "NEAREST_KM": 9.735,
         "OBS_COUNT_6M": 4226
       },
       {
         "GEOHASH": "sx7ghm",
         "LATITUDE": 41.338806,
         "LONGITUDE": 27.965698,
-        "NEAREST_KM": 8.346,
+        "NEAREST_KM": 9.592,
         "OBS_COUNT_6M": 4274
       },
       {
         "GEOHASH": "sx7ghk",
         "LATITUDE": 41.333313,
         "LONGITUDE": 27.965698,
-        "NEAREST_KM": 7.952,
+        "NEAREST_KM": 9.487,
         "OBS_COUNT_6M": 4274
       },
       {
         "GEOHASH": "sx7ghs",
         "LATITUDE": 41.333313,
         "LONGITUDE": 27.976685,
-        "NEAREST_KM": 7.511,
+        "NEAREST_KM": 8.578,
         "OBS_COUNT_6M": 2588
       },
       {
         "GEOHASH": "sx7ghe",
         "LATITUDE": 41.32782,
         "LONGITUDE": 27.976685,
-        "NEAREST_KM": 7.101,
+        "NEAREST_KM": 8.504,
         "OBS_COUNT_6M": 4279
-      },
-      {
-        "GEOHASH": "sxhzvt",
-        "LATITUDE": 40.767517,
-        "LONGITUDE": 29.42688,
-        "NEAREST_KM": 6.815,
-        "OBS_COUNT_6M": 4295
       },
       {
         "GEOHASH": "sx7ghd",
         "LATITUDE": 41.322327,
         "LONGITUDE": 27.976685,
-        "NEAREST_KM": 6.696,
+        "NEAREST_KM": 8.431,
         "OBS_COUNT_6M": 4295
       },
       {
-        "GEOHASH": "sxhzvw",
-        "LATITUDE": 40.77301,
+        "GEOHASH": "sxhzvt",
+        "LATITUDE": 40.767517,
         "LONGITUDE": 29.42688,
-        "NEAREST_KM": 6.54,
+        "NEAREST_KM": 7.697,
         "OBS_COUNT_6M": 4295
-      },
-      {
-        "GEOHASH": "sxkbjf",
-        "LATITUDE": 40.794983,
-        "LONGITUDE": 29.437866,
-        "NEAREST_KM": 6.528,
-        "OBS_COUNT_6M": 4296
       },
       {
         "GEOHASH": "sx7ghf",
         "LATITUDE": 41.322327,
         "LONGITUDE": 27.987671,
-        "NEAREST_KM": 6.302,
+        "NEAREST_KM": 7.551,
         "OBS_COUNT_6M": 4293
+      },
+      {
+        "GEOHASH": "sx7ghc",
+        "LATITUDE": 41.316833,
+        "LONGITUDE": 27.987671,
+        "NEAREST_KM": 7.502,
+        "OBS_COUNT_6M": 4296
+      },
+      {
+        "GEOHASH": "sxhzvw",
+        "LATITUDE": 40.77301,
+        "LONGITUDE": 29.42688,
+        "NEAREST_KM": 7.279,
+        "OBS_COUNT_6M": 4295
       }
     ]
   }

@@ -17,8 +17,8 @@
   ],
   "total_columns": 21,
   "total_rows": 10240540,
-  "enrichment_write_sec": 29.73,
-  "summary_queries_sec": 8.45,
+  "enrichment_write_sec": 11.3,
+  "summary_queries_sec": 5.8,
   "null_checks": {
     "year": 0,
     "month": 0,
@@ -184,17 +184,17 @@
   "by_school_open_weekday_non_holiday": [
     {
       "is_school_open": false,
-      "rows": 3682872,
-      "days": 65,
-      "avg_speed": 56.14,
-      "avg_vehicles": 119.3
+      "rows": 3166165,
+      "days": 56,
+      "avg_speed": 56.25,
+      "avg_vehicles": 117.63
     },
     {
       "is_school_open": true,
-      "rows": 3085234,
-      "days": 54,
-      "avg_speed": 55.78,
-      "avg_vehicles": 118.87
+      "rows": 3601941,
+      "days": 63,
+      "avg_speed": 55.74,
+      "avg_vehicles": 120.4
     }
   ]
 }
