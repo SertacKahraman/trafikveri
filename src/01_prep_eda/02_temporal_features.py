@@ -65,8 +65,12 @@ def main():
     )
     is_holiday_expr = holiday_name_expr != "Normal"
 
-    # 2024-2025 egitim-ogretim yili: 9 Eylul acilis, 11-15 Kasim 1. donem ara tatili
-    is_school_open_expr = (d_str >= "2024-09-09") & ~((d_str >= "2024-11-11") & (d_str <= "2024-11-15"))
+    # 2023-2024 egitim-ogretim yili 14 Haziran 2024 Cuma bitti (1-14 Haziran okul acik).
+    # 2024-2025 egitim-ogretim yili: 9 Eylul acilis, 11-15 Kasim 1. donem ara tatili.
+    is_school_open_expr = (
+        (d_str <= "2024-06-14")
+        | ((d_str >= "2024-09-09") & ~((d_str >= "2024-11-11") & (d_str <= "2024-11-15")))
+    )
 
     df_enriched = (
         df.withColumn("year", F.year("DATE_TIME"))

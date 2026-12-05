@@ -1,5 +1,4 @@
 import json
-import os
 import shutil
 import sys
 import time
@@ -104,6 +103,10 @@ def main():
     parquet_size_bytes = dir_size_bytes(PARQUET_DIR)
     compression_ratio_pct = round((1 - parquet_size_bytes / csv_size_bytes) * 100, 2)
     size_reduction_x = round(csv_size_bytes / parquet_size_bytes, 2)
+
+    # Benchmark kosullari: her sorgu TEK kez olculur ve CSV'ler Parquet yazimi icin az once okundugundan
+    # isletim sistemi onbelleginde "sicak"tir; CSV sureleri iyimser, hizlanma oranlari temkinli (alt sinir)
+    # okunmalidir. Soguk okuma + tekrarli olcum Ogrenci 5'in 1/2/4/6 ay benchmark'inda yapilir.
 
     # 2. Benchmark 1: Tam Tarama - count() (CSV vs Parquet)
     t0 = time.perf_counter()

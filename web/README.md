@@ -5,7 +5,7 @@ içerik kalıp hâlindedir (yer tutucular `[köşeli parantez]` içinde). Kendi 
 
 ## Gereksinimler
 
-- **Node.js 20 veya üzeri** (geliştirilirken Node 24 kullanıldı) ve **npm**
+- **Node.js 20.19+ veya 22.12+** (vite 8 bunu ister; geliştirilirken Node 24 kullanıldı) ve **npm**
 - İnternet yalnızca ilk `npm install` için gerekir; sonrasında site offline çalışır.
 
 ### Kütüphaneler (`npm install` ile otomatik kurulur)

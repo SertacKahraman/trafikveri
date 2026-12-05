@@ -8,6 +8,7 @@ import pandas as pd
 import pyarrow as pa
 import pyarrow.parquet as pq
 from pyspark.sql import functions as F
+import shapely
 from shapely.geometry import Point, shape
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -25,8 +26,24 @@ ANADOLU_DISTRICTS = {
 }
 
 
-def approx_deg_to_km(deg_dist: float, lat: float = 41.0) -> float:
-    return deg_dist * 111.32 * math.cos(math.radians(lat))
+NEAREST_MAX_KM = 3.0
+
+
+def km_per_degree(lat: float) -> tuple[float, float]:
+    """Verilen enlemde 1 derece boylam (dogu-bati) ve 1 derece enlem (kuzey-guney) kac km (WGS84 serisi)."""
+    p = math.radians(lat)
+    km_lon = (111412.84 * math.cos(p) - 93.5 * math.cos(3 * p)) / 1000
+    km_lat = (111132.92 - 559.82 * math.cos(2 * p) + 1.175 * math.cos(4 * p)) / 1000
+    return km_lon, km_lat
+
+
+def distance_km(poly, lon: float, lat: float) -> float:
+    """Nokta-poligon mesafesi km cinsinden: iki geometri de noktanin enlemindeki yerel km duzlemine cevrilir.
+    (Derece cinsinden Oklid mesafesini tek bir cos(lat) carpaniyla km'ye cevirmek kuzey-guney bileseni
+    ~%25 kucuk olcer.)"""
+    kx, ky = km_per_degree(lat)
+    to_km = lambda coords: coords * [kx, ky]
+    return shapely.transform(poly, to_km).distance(Point(lon * kx, lat * ky))
 
 
 def main():
@@ -77,14 +94,14 @@ def main():
 
         if matched_district is None:
             best_name = None
-            best_deg = float("inf")
+            best_km = float("inf")
             for name, poly in polygons:
-                d = poly.distance(pt)
-                if d < best_deg:
-                    best_deg = d
+                d = distance_km(poly, lon, lat)
+                if d < best_km:
+                    best_km = d
                     best_name = name
-            nearest_km = round(approx_deg_to_km(best_deg, lat), 3)
-            if nearest_km <= 3.0:
+            nearest_km = round(best_km, 3)
+            if nearest_km <= NEAREST_MAX_KM:
                 matched_district = best_name
                 match_type = "nearest_coastal_or_bridge"
                 nearest_cnt += 1
@@ -158,6 +175,7 @@ def main():
             "exact_polygon": exact_cnt,
             "nearest_coastal_or_bridge_le_3km": nearest_cnt,
             "outside_istanbul_gt_3km": outside_cnt,
+            "distance_method": "noktanin enlemindeki yerel km duzlemi (WGS84 derece-km serisi), shapely distance",
         },
         "timings_sec": {
             "extract_unique_geohashes": extract_sec,

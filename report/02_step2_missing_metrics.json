@@ -1,5 +1,5 @@
 {
-  "elapsed_sec": 24.09,
+  "elapsed_sec": 23.32,
   "systemic_outages": {
     "expected_hours": 4392,
     "active_hours": 4297,
@@ -35,6 +35,88 @@
         "start": "2024-08-10 18:00",
         "end": "2024-08-10 23:00",
         "duration_hours": 6
+      }
+    ]
+  },
+  "partial_outage_hours": {
+    "rules": {
+      "collapse": "tatil disi; hacim < %25 (ayni gun-saat medyani) veya hucre < %50 (ayni saat medyani)",
+      "edge": "tatil disi; kesinti/collapse saatine bitisik ve hacim < %50"
+    },
+    "count": 9,
+    "rows": 16463,
+    "hours": [
+      {
+        "date_time": "2024-08-07 17:00",
+        "rule": "collapse",
+        "cells": 2360,
+        "vehicles": 96339,
+        "vol_ratio": 0.237,
+        "cell_ratio": 0.98
+      },
+      {
+        "date_time": "2024-10-10 09:00",
+        "rule": "edge",
+        "cells": 2371,
+        "vehicles": 156845,
+        "vol_ratio": 0.426,
+        "cell_ratio": 0.984
+      },
+      {
+        "date_time": "2024-10-10 10:00",
+        "rule": "collapse",
+        "cells": 35,
+        "vehicles": 275,
+        "vol_ratio": 0.001,
+        "cell_ratio": 0.015
+      },
+      {
+        "date_time": "2024-11-03 05:00",
+        "rule": "collapse",
+        "cells": 1475,
+        "vehicles": 6320,
+        "vol_ratio": 0.068,
+        "cell_ratio": 0.626
+      },
+      {
+        "date_time": "2024-11-06 12:00",
+        "rule": "collapse",
+        "cells": 2307,
+        "vehicles": 52433,
+        "vol_ratio": 0.147,
+        "cell_ratio": 0.957
+      },
+      {
+        "date_time": "2024-11-06 13:00",
+        "rule": "edge",
+        "cells": 2374,
+        "vehicles": 109608,
+        "vol_ratio": 0.316,
+        "cell_ratio": 0.985
+      },
+      {
+        "date_time": "2024-11-11 21:00",
+        "rule": "collapse",
+        "cells": 1535,
+        "vehicles": 4936,
+        "vol_ratio": 0.021,
+        "cell_ratio": 0.64
+      },
+      {
+        "date_time": "2024-11-26 22:00",
+        "rule": "collapse",
+        "cells": 2256,
+        "vehicles": 40533,
+        "vol_ratio": 0.187,
+        "cell_ratio": 0.942
+      },
+      {
+        "date_time": "2024-11-30 02:00",
+        "rule": "collapse",
+        "cells": 1750,
+        "vehicles": 8187,
+        "vol_ratio": 0.092,
+        "cell_ratio": 0.758
       }
     ]
   },
@@ -290,15 +372,6 @@
       "missing_pct": 5.808
     },
     {
-      "DISTRICT": "Il Siniri Disi",
-      "SIDE": "Il Disi",
-      "geohashes": 42,
-      "expected_cells": 180474,
-      "observed_cells": 171028,
-      "missing_cells": 9446,
-      "missing_pct": 5.234
-    },
-    {
       "DISTRICT": "Arnavutköy",
       "SIDE": "Avrupa",
       "geohashes": 148,
@@ -317,6 +390,15 @@
       "missing_pct": 4.75
     },
     {
+      "DISTRICT": "Il Siniri Disi",
+      "SIDE": "Il Disi",
+      "geohashes": 47,
+      "expected_cells": 201959,
+      "observed_cells": 192499,
+      "missing_cells": 9460,
+      "missing_pct": 4.684
+    },
+    {
       "DISTRICT": "Çatalca",
       "SIDE": "Avrupa",
       "geohashes": 116,
@@ -326,6 +408,15 @@
       "missing_pct": 4.538
     },
     {
+      "DISTRICT": "Silivri",
+      "SIDE": "Avrupa",
+      "geohashes": 241,
+      "expected_cells": 1035577,
+      "observed_cells": 990962,
+      "missing_cells": 44615,
+      "missing_pct": 4.308
+    },
+    {
       "DISTRICT": "Beykoz",
       "SIDE": "Anadolu",
       "geohashes": 107,
@@ -333,15 +424,6 @@
       "observed_cells": 440070,
       "missing_cells": 19709,
       "missing_pct": 4.287
-    },
-    {
-      "DISTRICT": "Silivri",
-      "SIDE": "Avrupa",
-      "geohashes": 244,
-      "expected_cells": 1048468,
-      "observed_cells": 1003841,
-      "missing_cells": 44627,
-      "missing_pct": 4.256
     }
   ],
   "top5_most_complete_districts": [
@@ -429,15 +511,6 @@
       "missing_pct": 5.808
     },
     {
-      "DISTRICT": "Il Siniri Disi",
-      "SIDE": "Il Disi",
-      "geohashes": 42,
-      "expected_cells": 180474,
-      "observed_cells": 171028,
-      "missing_cells": 9446,
-      "missing_pct": 5.234
-    },
-    {
       "DISTRICT": "Arnavutköy",
       "SIDE": "Avrupa",
       "geohashes": 148,
@@ -456,6 +529,15 @@
       "missing_pct": 4.75
     },
     {
+      "DISTRICT": "Il Siniri Disi",
+      "SIDE": "Il Disi",
+      "geohashes": 47,
+      "expected_cells": 201959,
+      "observed_cells": 192499,
+      "missing_cells": 9460,
+      "missing_pct": 4.684
+    },
+    {
       "DISTRICT": "Çatalca",
       "SIDE": "Avrupa",
       "geohashes": 116,
@@ -465,6 +547,15 @@
       "missing_pct": 4.538
     },
     {
+      "DISTRICT": "Silivri",
+      "SIDE": "Avrupa",
+      "geohashes": 241,
+      "expected_cells": 1035577,
+      "observed_cells": 990962,
+      "missing_cells": 44615,
+      "missing_pct": 4.308
+    },
+    {
       "DISTRICT": "Beykoz",
       "SIDE": "Anadolu",
       "geohashes": 107,
@@ -472,15 +563,6 @@
       "observed_cells": 440070,
       "missing_cells": 19709,
       "missing_pct": 4.287
-    },
-    {
-      "DISTRICT": "Silivri",
-      "SIDE": "Avrupa",
-      "geohashes": 244,
-      "expected_cells": 1048468,
-      "observed_cells": 1003841,
-      "missing_cells": 44627,
-      "missing_pct": 4.256
     },
     {
       "DISTRICT": "Eyüpsultan",
@@ -494,11 +576,11 @@
     {
       "DISTRICT": "Tuzla",
       "SIDE": "Anadolu",
-      "geohashes": 112,
-      "expected_cells": 481264,
-      "observed_cells": 462457,
-      "missing_cells": 18807,
-      "missing_pct": 3.908
+      "geohashes": 110,
+      "expected_cells": 472670,
+      "observed_cells": 453865,
+      "missing_cells": 18805,
+      "missing_pct": 3.978
     },
     {
       "DISTRICT": "Çekmeköy",

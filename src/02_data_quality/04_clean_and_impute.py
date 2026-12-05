@@ -7,6 +7,7 @@ from pathlib import Path
 from pyspark.sql import DataFrame, functions as F
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from partial_hours import detect_partial_hours, hourly_profile, in_partial_hours
 from spark_session import get_spark
 
 IN_PARQUET = Path("data/processed/enriched_temporal.parquet")
@@ -97,9 +98,15 @@ def main():
     )
 
     # 2. Uzamsal join + il disi filtreleme + GPS hiz kirpma + kalite bayraklari
-    # NOT: Eksik saat/hucreler icin sentetik satir EKLENMEZ (MNAR politikasi).
+    # NOT: Eksik saat/hucreler icin sentetik satir EKLENMEZ. Iki ayri gerekce (bkz. imputation_policy):
+    # 95 sistemik kesinti saati = olcum yok (MNAR degil); 338.674 hucre boslugu = MNAR (arac yok, hiz tanimsiz).
     df_joined = df_raw.join(F.broadcast(df_lookup), on="GEOHASH", how="left")
     df_istanbul = df_joined.filter(F.col("SIDE") != "Il Disi")
+
+    # Gizli kismi kesinti saatleri (src/partial_hours.py): satirlar tutulur ama bayraklanir
+    partial_hours = detect_partial_hours(hourly_profile(df_raw))
+    partial_ts = [p["date_time"] for p in partial_hours]
+    is_partial_hour = in_partial_hours(partial_hours)
 
     is_clipped = (
         (F.col("MAXIMUM_SPEED") > 180)
@@ -109,7 +116,8 @@ def main():
     is_low_sample = F.col("NUMBER_OF_VEHICLES") <= 5
 
     quality_tier = (
-        F.when(is_clipped & is_low_sample, "LOW_SAMPLE_AND_CLIPPED")
+        F.when(is_partial_hour, "PARTIAL_HOUR")
+        .when(is_clipped & is_low_sample, "LOW_SAMPLE_AND_CLIPPED")
         .when(is_clipped, "CLIPPED")
         .when(is_low_sample, "LOW_SAMPLE")
         .otherwise("HIGH")
@@ -124,6 +132,7 @@ def main():
         .withColumn("CLEAN_MIN_SPEED", F.least(F.col("CLEAN_MIN_SPEED"), F.col("CLEAN_AVG_SPEED")))
         .withColumn("is_speed_clipped", is_clipped)
         .withColumn("is_low_sample", is_low_sample)
+        .withColumn("is_partial_hour", is_partial_hour)
         .withColumn("quality_tier", quality_tier)
     )
 
@@ -155,6 +164,7 @@ def main():
             F.round(F.avg("NUMBER_OF_VEHICLES"), 3).alias("veh_mean"),
             F.sum(F.col("is_speed_clipped").cast("int")).alias("clipped_rows"),
             F.sum(F.col("is_low_sample").cast("int")).alias("low_sample_rows"),
+            F.sum(F.col("is_partial_hour").cast("int")).alias("partial_hour_rows"),
         )
         .collect()[0]
         .asDict()
@@ -174,8 +184,9 @@ def main():
     post_stats_sec = round(time.perf_counter() - t1, 2)
 
     # 4. 3 Senaryolu Gercekci Imputation Dogrulama Testi (Hiz + Arac Sayisi)
+    # Kismi kesinti saatleri ne egitimde ne testte kullanilir (bozuk hedef degeri).
     t2 = time.perf_counter()
-    base_cols = df_out.select(
+    base_cols = df_out.filter(~F.col("is_partial_hour")).select(
         "DATE_TIME", "GEOHASH", "DISTRICT", "is_weekend", "is_holiday", "hour",
         "CLEAN_AVG_SPEED", "NUMBER_OF_VEHICLES",
     )
@@ -206,11 +217,25 @@ def main():
         "output_parquet_size_mb": dir_size_mb(OUT_PARQUET),
         "output_columns": df_out.columns,
         "synthetic_rows_added": 0,
-        "imputation_policy": (
-            "cleaned_traffic.parquet icine sentetik doldurulmus satir YAZILMAMISTIR. "
-            "Aktif saatlerdeki 338.674 bosluk MNAR (gece/kirsal arac gecmemesi) oldugu icin "
-            "ortalamayla doldurma trafigi sisebilir; doldurma yalnizca 3 senaryoda kiyaslamali test edilmistir."
-        ),
+        "imputation_policy": {
+            "summary": "cleaned_traffic.parquet icine sentetik doldurulmus satir YAZILMAMISTIR (synthetic_rows_added = 0).",
+            "systemic_outage_hours": (
+                "95 sistemik kesinti saati (14 Haz 24s, 25-26 Haz 48s, 7-10 Agu aksamlari 23s) ve "
+                f"{len(partial_hours)} gizli kismi kesinti saati: tum sehir ayni anda olcum disi kalmistir. "
+                "Bu MNAR degil, veri toplama kesintisidir; 72 saatlik tam gun bloklarini ortalamayla doldurmak "
+                "veri uydurmak olur. Bosluk olarak birakilir (kismi saatler is_partial_hour ile bayraklanir), "
+                "modellemede maskelenir."
+            ),
+            "cell_gaps": (
+                "Aktif saatlerdeki 338.674 hucre boslugu MNAR'dir: gece/kirsal hucrelerden arac gecmemistir ve "
+                "arac yokken hiz tanimsizdir. Ortalamayla doldurmak gece/kirsal trafigi oldugundan yogun gosterir; "
+                "doldurulmaz."
+            ),
+            "imputation_test": (
+                "3 senaryolu test yalnizca bir YONTEM KARSILASTIRMASIDIR: tahminler hicbir dosyaya yazilmaz, "
+                "cleaned_traffic.parquet'i degistirmez."
+            ),
+        },
         "cleaning_rules": {
             "removed_outside_istanbul_rows": removed_outside_rows,
             "removed_outside_istanbul_pct": round(removed_outside_rows * 100.0 / before_stats["rows"], 3),
@@ -218,6 +243,8 @@ def main():
             "avg_speed_cap_kmh": 130,
             "min_speed_floor_kmh": 1,
             "low_sample_threshold_vehicles": 5,
+            "partial_hours_flagged": len(partial_hours),
+            "partial_hours": partial_ts,
         },
         "before_cleaning": before_stats,
         "after_cleaning": after_stats,

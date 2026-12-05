@@ -4,35 +4,36 @@
   "unique_districts_matched": 38,
   "match_breakdown": {
     "exact_polygon": 2289,
-    "nearest_coastal_or_bridge_le_3km": 131,
-    "outside_istanbul_gt_3km": 42
+    "nearest_coastal_or_bridge_le_3km": 126,
+    "outside_istanbul_gt_3km": 47,
+    "distance_method": "noktanin enlemindeki yerel km duzlemi (WGS84 derece-km serisi), shapely distance"
   },
   "timings_sec": {
-    "extract_unique_geohashes": 4.99,
-    "shapely_spatial_join": 0.27,
-    "spark_broadcast_join_10_24M": 4.0
+    "extract_unique_geohashes": 5.2,
+    "shapely_spatial_join": 0.26,
+    "spark_broadcast_join_10_24M": 5.39
   },
   "by_side": [
     {
       "SIDE": "Avrupa",
-      "geohashes": 1517,
-      "rows": 6311848,
+      "geohashes": 1514,
+      "rows": 6298969,
       "avg_speed": 57.32,
-      "avg_vehicles": 98.8
+      "avg_vehicles": 98.93
     },
     {
       "SIDE": "Anadolu",
-      "geohashes": 903,
-      "rows": 3757664,
-      "avg_speed": 55.19,
-      "avg_vehicles": 121.34
+      "geohashes": 901,
+      "rows": 3749072,
+      "avg_speed": 55.12,
+      "avg_vehicles": 121.14
     },
     {
       "SIDE": "Il Disi",
-      "geohashes": 42,
-      "rows": 171028,
-      "avg_speed": 66.84,
-      "avg_vehicles": 87.86
+      "geohashes": 47,
+      "rows": 192499,
+      "avg_speed": 67.26,
+      "avg_vehicles": 89.82
     }
   ],
   "slowest_10_districts": [
@@ -137,10 +138,10 @@
     {
       "DISTRICT": "Silivri",
       "SIDE": "Avrupa",
-      "geohashes": 244,
-      "rows": 1003841,
-      "avg_speed": 80.7,
-      "avg_vehicles": 40.79
+      "geohashes": 241,
+      "rows": 990962,
+      "avg_speed": 80.99,
+      "avg_vehicles": 40.84
     },
     {
       "DISTRICT": "Çekmeköy",
@@ -485,10 +486,18 @@
     {
       "DISTRICT": "Il Siniri Disi",
       "SIDE": "Il Disi",
-      "geohashes": 42,
-      "rows": 171028,
-      "avg_speed": 66.84,
-      "avg_vehicles": 87.86
+      "geohashes": 47,
+      "rows": 192499,
+      "avg_speed": 67.26,
+      "avg_vehicles": 89.82
+    },
+    {
+      "DISTRICT": "Tuzla",
+      "SIDE": "Anadolu",
+      "geohashes": 110,
+      "rows": 453865,
+      "avg_speed": 68.62,
+      "avg_vehicles": 150.51
     },
     {
       "DISTRICT": "Arnavutköy",
@@ -505,14 +514,6 @@
       "rows": 440070,
       "avg_speed": 68.7,
       "avg_vehicles": 93.4
-    },
-    {
-      "DISTRICT": "Tuzla",
-      "SIDE": "Anadolu",
-      "geohashes": 112,
-      "rows": 462457,
-      "avg_speed": 69.0,
-      "avg_vehicles": 151.58
     },
     {
       "DISTRICT": "Büyükçekmece",
@@ -533,10 +534,10 @@
     {
       "DISTRICT": "Silivri",
       "SIDE": "Avrupa",
-      "geohashes": 244,
-      "rows": 1003841,
-      "avg_speed": 80.7,
-      "avg_vehicles": 40.79
+      "geohashes": 241,
+      "rows": 990962,
+      "avg_speed": 80.99,
+      "avg_vehicles": 40.84
     },
     {
       "DISTRICT": "Çekmeköy",

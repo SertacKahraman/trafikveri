@@ -1,6 +1,6 @@
 {
-  "spark_eda_agg_sec": 26.82,
-  "plotting_8_figs_sec": 3.78,
+  "spark_eda_agg_sec": 24.36,
+  "plotting_8_figs_sec": 5.07,
   "generated_figures": [
     "report\\figures\\01_eda_csv_vs_parquet.png",
     "report\\figures\\02_eda_monthly_volume_hours.png",
