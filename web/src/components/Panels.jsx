@@ -1,5 +1,7 @@
 import { motion } from 'framer-motion'
 import { MEMBERS, STUDENTS } from '../content/team.js'
+import TrafficMap from './TrafficMap.jsx'
+import Ogrenci4, { SAYFALAR as OGRENCI4_SAYFALAR } from './Ogrenci4.jsx'
 
 const TYPE = {
   table: { label: 'TABLO', icon: '▦' },
@@ -31,7 +33,8 @@ const CHECKS = [
 ]
 
 export function slideCount(panel) {
-  if (panel.kind === 'intro') return 3
+  if (panel.kind === 'intro') return 4
+  if (panel.id === 'ogrenci-4') return OGRENCI4_SAYFALAR.length
   if (panel.kind === 'student') return 1 + panel.items.length + (panel.answer ? 1 : 0)
   return 1
 }
@@ -121,6 +124,14 @@ export function Intro({ slide = 0 }) {
           </ul>
         </>
       )}
+
+      {slide === 3 && (
+        <>
+          <h2 className="mb-1 text-3xl font-extrabold">Veri haritada: İstanbul trafiği gün gün</h2>
+          <p className="mb-4 text-ink-muted">2.420 geohash hücresi (~0,6 × 0,9 km), Haziran–Kasım 2024. Ay, gün ve saat seçerek filtrele; ▶ ile günleri ya da saatleri oynat.</p>
+          <TrafficMap />
+        </>
+      )}
     </div>
   )
 }
@@ -143,6 +154,11 @@ function ItemSlide({ item }) {
         <Block label="Nasıl okunur" tone="text-ink-muted" body={item.how} />
         <Block label="Ana çıkarım" tone="text-taxi-ink" body={<><Placeholder className="mb-2 inline-block text-sm">[kendi sonucunu yaz]</Placeholder><br /><span className="text-ink-muted">Önceki sunumda: {item.example}</span></>} />
       </div>
+      {item.not && (
+        <p className="mt-4 rounded-2xl border border-dashed border-warn/60 bg-warn/10 px-5 py-3 text-base leading-snug">
+          <span className="font-bold text-warn">NOT (Öğrenci 1 için): </span>{item.not}
+        </p>
+      )}
     </section>
   )
 }
@@ -157,6 +173,7 @@ function Block({ label, tone, body }) {
 }
 
 export function StudentPanel({ panel, slide = 0 }) {
+  if (panel.id === 'ogrenci-4') return <Ogrenci4 slide={slide} />
   const s = STUDENTS[panel.n - 1]
   const itemSlide = slide - 1
   if (slide === 0) {

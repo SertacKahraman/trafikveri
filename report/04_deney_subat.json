@@ -1,0 +1,88 @@
+{
+  "subat_bilgi": {
+    "ham_satir": 1564661,
+    "yeni_hucre_satir_atilan": 33187,
+    "subat_y_ortalama": 114.4,
+    "hazkas_y_ortalama": 107.63
+  },
+  "A_zaman_sirali": {
+    "kendi_testi": {
+      "satir": 3081081,
+      "lightgbm_mae": 11.2,
+      "profil_mae": 16.853,
+      "iyilesme_pct": 33.5
+    },
+    "subat_tumu": {
+      "satir": 1564661,
+      "lightgbm_mae": 11.85,
+      "profil_mae": 16.624,
+      "iyilesme_pct": 28.7
+    },
+    "subat_8_29": {
+      "satir": 1226834,
+      "lightgbm_mae": 11.589,
+      "profil_mae": 16.799,
+      "iyilesme_pct": 31.0
+    }
+  },
+  "B_rastgele_gun_tohum1": {
+    "kendi_testi": {
+      "satir": 2988909,
+      "lightgbm_mae": 11.778,
+      "profil_mae": 18.19,
+      "iyilesme_pct": 35.3
+    },
+    "subat_tumu": {
+      "satir": 1564661,
+      "lightgbm_mae": 11.987,
+      "profil_mae": 16.706,
+      "iyilesme_pct": 28.2
+    },
+    "subat_8_29": {
+      "satir": 1226834,
+      "lightgbm_mae": 11.718,
+      "profil_mae": 16.867,
+      "iyilesme_pct": 30.5
+    }
+  },
+  "B_rastgele_gun_tohum2": {
+    "kendi_testi": {
+      "satir": 2961823,
+      "lightgbm_mae": 11.449,
+      "profil_mae": 16.271,
+      "iyilesme_pct": 29.6
+    },
+    "subat_tumu": {
+      "satir": 1564661,
+      "lightgbm_mae": 11.781,
+      "profil_mae": 16.696,
+      "iyilesme_pct": 29.4
+    },
+    "subat_8_29": {
+      "satir": 1226834,
+      "lightgbm_mae": 11.546,
+      "profil_mae": 16.928,
+      "iyilesme_pct": 31.8
+    }
+  },
+  "B_rastgele_gun_tohum3": {
+    "kendi_testi": {
+      "satir": 2940164,
+      "lightgbm_mae": 11.364,
+      "profil_mae": 16.484,
+      "iyilesme_pct": 31.1
+    },
+    "subat_tumu": {
+      "satir": 1564661,
+      "lightgbm_mae": 11.781,
+      "profil_mae": 16.78,
+      "iyilesme_pct": 29.8
+    },
+    "subat_8_29": {
+      "satir": 1226834,
+      "lightgbm_mae": 11.459,
+      "profil_mae": 16.944,
+      "iyilesme_pct": 32.4
+    }
+  }
+}

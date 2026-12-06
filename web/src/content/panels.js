@@ -31,7 +31,9 @@ export const PANELS = [
         did: 'pandas ve Spark\'ın CSV ve Parquet dosyalarını okuma süresi, her veri boyutu için ölçüldü.',
         how: 'İki eksen log ölçekli; renk motoru (pandas / Spark), çizgi biçimi formatı gösterir.',
         example: 'CSV metin olduğu için her satır tek tek çözülüyor ve okuma yavaş; Parquet bu darboğazı kaldırıyor.',
-        holder: 'Çizgi grafik (log-log), motor × format' },
+        holder: 'Çizgi grafik (log-log), motor × format',
+        // Öğrenci 4'ün "Süre kazancı" kartı (Ogrenci4.jsx, Veri bölümleme sayfası) buraya bağlanıyor: #ogrenci-1/4
+        not: "Öğrenci 4 bu slayta atıf yapıyor: ay bazlı bölümleme (year_month) sayesinde yalnız gereken ayın okunması. Buraya bölüm budamanın okuma süresine etkisi gelmeli. Elimizdeki ölçümler: VERI_GUNLUGU.md'de tek ay filtresi CSV 2,09 sn → Parquet 0,18 sn (11,61×); Öğrenci 4'ün ölçümü model_panel'de tüm veri 0,68 sn → tek ay 0,09 sn (~7×)." },
       { type: 'chart', title: 'pandas belleği ve RAM sınırı',
         did: 'pandas ile okurken ulaşılan en yüksek bellek kullanımı, kayıt sayısı büyüdükçe ölçüldü.',
         how: 'X ekseni kayıt sayısı, Y ekseni megabayt; çizgi dikleştikçe bellek hızla artıyor.',
@@ -117,7 +119,7 @@ export const PANELS = [
     ],
   },
   {
-    id: 'ogrenci-4', kind: 'student', n: 4, short: 'ML: süre tahmini',
+    id: 'ogrenci-4', kind: 'student', n: 4, short: 'ML: trafik tahmini',
     contribution: 'Yolculuk süresini tahmin eden doğrusal ve gradyan artırmalı modelleri PySpark MLlib ve scikit-learn ile farklı veri boyutlarında eğitip doğruluk, süre ve belleği karşılaştırdı.',
     items: [
       { type: 'code', title: 'Spark modeli eğitimi ve süre ölçümü',

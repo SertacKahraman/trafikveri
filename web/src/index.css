@@ -93,3 +93,7 @@ html[data-theme="light"] body { background: radial-gradient(1200px 600px at 85% 
 
 .num { font-variant-numeric: tabular-nums; }
 :fullscreen body, :fullscreen { background-color: var(--color-night-950); }
+
+/* Hover kartı (Atif) açıkken arkadaki slayt bulanıklaşır; üst çubuk ve kenar menü net kalır */
+main > div { transition: filter 0.18s ease, opacity 0.18s ease; }
+html[data-atif] main > div { filter: blur(6px); opacity: 0.75; }

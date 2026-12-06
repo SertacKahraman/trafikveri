@@ -1,0 +1,137 @@
+{
+  "ileriye_kayan": {
+    "2024-07": {
+      "egitim_aylari": [
+        "2024-06"
+      ],
+      "tum_ay": {
+        "satir": 1739978,
+        "lightgbm_mae": 11.683,
+        "profil_mae": 17.523,
+        "iyilesme_pct": 33.3
+      },
+      "ayin_22_sonrasi": {
+        "satir": 561056,
+        "lightgbm_mae": 12.07,
+        "profil_mae": 18.174,
+        "iyilesme_pct": 33.6
+      }
+    },
+    "2024-08": {
+      "egitim_aylari": [
+        "2024-06",
+        "2024-07"
+      ],
+      "tum_ay": {
+        "satir": 1684959,
+        "lightgbm_mae": 10.852,
+        "profil_mae": 15.765,
+        "iyilesme_pct": 31.2
+      },
+      "ayin_22_sonrasi": {
+        "satir": 561111,
+        "lightgbm_mae": 10.482,
+        "profil_mae": 15.38,
+        "iyilesme_pct": 31.8
+      }
+    },
+    "2024-09": {
+      "egitim_aylari": [
+        "2024-06",
+        "2024-07",
+        "2024-08"
+      ],
+      "tum_ay": {
+        "satir": 1681543,
+        "lightgbm_mae": 10.908,
+        "profil_mae": 15.331,
+        "iyilesme_pct": 28.8
+      },
+      "ayin_22_sonrasi": {
+        "satir": 504152,
+        "lightgbm_mae": 11.075,
+        "profil_mae": 15.808,
+        "iyilesme_pct": 29.9
+      }
+    },
+    "2024-10": {
+      "egitim_aylari": [
+        "2024-06",
+        "2024-07",
+        "2024-08",
+        "2024-09"
+      ],
+      "tum_ay": {
+        "satir": 1733313,
+        "lightgbm_mae": 12.398,
+        "profil_mae": 18.198,
+        "iyilesme_pct": 31.9
+      },
+      "ayin_22_sonrasi": {
+        "satir": 559925,
+        "lightgbm_mae": 13.14,
+        "profil_mae": 20.691,
+        "iyilesme_pct": 36.5
+      }
+    },
+    "2024-11": {
+      "egitim_aylari": [
+        "2024-06",
+        "2024-07",
+        "2024-08",
+        "2024-09",
+        "2024-10"
+      ],
+      "tum_ay": {
+        "satir": 1669144,
+        "lightgbm_mae": 13.413,
+        "profil_mae": 20.472,
+        "iyilesme_pct": 34.5
+      },
+      "ayin_22_sonrasi": {
+        "satir": 502509,
+        "lightgbm_mae": 13.334,
+        "profil_mae": 22.972,
+        "iyilesme_pct": 42.0
+      }
+    }
+  },
+  "bizim_bolme": {
+    "toplam": {
+      "satir": 3081081,
+      "lightgbm_mae": 11.716,
+      "profil_mae": 16.853,
+      "iyilesme_pct": 30.5
+    },
+    "2024-07": {
+      "satir": 561056,
+      "lightgbm_mae": 10.132,
+      "profil_mae": 13.449,
+      "iyilesme_pct": 24.7
+    },
+    "2024-08": {
+      "satir": 561111,
+      "lightgbm_mae": 10.223,
+      "profil_mae": 14.936,
+      "iyilesme_pct": 31.6
+    },
+    "2024-09": {
+      "satir": 504152,
+      "lightgbm_mae": 10.76,
+      "profil_mae": 14.031,
+      "iyilesme_pct": 23.3
+    },
+    "2024-10": {
+      "satir": 559925,
+      "lightgbm_mae": 12.958,
+      "profil_mae": 19.891,
+      "iyilesme_pct": 34.9
+    },
+    "2024-11": {
+      "satir": 502509,
+      "lightgbm_mae": 12.718,
+      "profil_mae": 22.187,
+      "iyilesme_pct": 42.7
+    }
+  }
+}
