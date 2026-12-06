@@ -3,6 +3,7 @@ import { MEMBERS, STUDENTS } from '../content/team.js'
 import TrafficMap from './TrafficMap.jsx'
 import Ogrenci1, { SAYFALAR as OGRENCI1_SAYFALAR } from './Ogrenci1.jsx'
 import Ogrenci2, { SAYFALAR as OGRENCI2_SAYFALAR } from './Ogrenci2.jsx'
+import Ogrenci3, { SAYFALAR as OGRENCI3_SAYFALAR } from './Ogrenci3.jsx'
 import Ogrenci4, { SAYFALAR as OGRENCI4_SAYFALAR } from './Ogrenci4.jsx'
 
 const TYPE = {
@@ -38,6 +39,7 @@ export function slideCount(panel) {
   if (panel.kind === 'intro') return 4
   if (panel.id === 'ogrenci-1') return OGRENCI1_SAYFALAR.length
   if (panel.id === 'ogrenci-2') return OGRENCI2_SAYFALAR.length
+  if (panel.id === 'ogrenci-3') return OGRENCI3_SAYFALAR.length
   if (panel.id === 'ogrenci-4') return OGRENCI4_SAYFALAR.length
   if (panel.kind === 'student') return 1 + panel.items.length + (panel.answer ? 1 : 0)
   return 1
@@ -51,9 +53,9 @@ function Placeholder({ children, className = '' }) {
 
 const TEAM = [
   { name: 'Sertaç Kahraman', no: '233311083', area: 'Veri Hazırlama, EDA & Kalite' },
-  { name: 'Buğra Can Salar', no: '223311146', area: 'Spark Yoğunluk Analizi' },
+  { name: 'Ahmet Çalışıcı', no: '233311042', area: 'Spark Yoğunluk Analizi' },
   { name: 'Hamza Başkan', no: '233311134', area: 'Makine Öğrenmesi & Tahmin' },
-  { name: 'Ahmet Çalışıcı', no: '233311042', area: 'Dashboard & Performans' },
+  { name: 'Buğra Can Salar', no: '223311146', area: 'Dashboard & Performans' },
 ]
 
 function TeamList() {
@@ -212,6 +214,7 @@ function Block({ label, tone, body }) {
 export function StudentPanel({ panel, slide = 0 }) {
   if (panel.id === 'ogrenci-1') return <Ogrenci1 slide={slide} />
   if (panel.id === 'ogrenci-2') return <Ogrenci2 slide={slide} />
+  if (panel.id === 'ogrenci-3') return <Ogrenci3 slide={slide} />
   if (panel.id === 'ogrenci-4') return <Ogrenci4 slide={slide} />
   const s = STUDENTS[panel.n - 1]
   const itemSlide = slide - 1
