@@ -4,16 +4,16 @@ export function applyTheme(t) {
   window.dispatchEvent(new Event('themechange'))
 }
 export function initTheme() {
-  let t = 'dark'
-  try { t = localStorage.getItem('bva-theme') || 'dark' } catch {}
+  let t = 'light'
+  try { t = localStorage.getItem('bva-theme') || 'light' } catch {}
   document.documentElement.dataset.theme = t
 }
 
 import { useEffect, useState } from 'react'
 export function useTheme() {
-  const [t, setT] = useState(() => document.documentElement.dataset.theme || 'dark')
+  const [t, setT] = useState(() => document.documentElement.dataset.theme || 'light')
   useEffect(() => {
-    const on = () => setT(document.documentElement.dataset.theme || 'dark')
+    const on = () => setT(document.documentElement.dataset.theme || 'light')
     window.addEventListener('themechange', on)
     return () => window.removeEventListener('themechange', on)
   }, [])

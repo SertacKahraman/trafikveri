@@ -1,0 +1,1943 @@
+{
+  "step1": {
+    "total_rows": 10240540,
+    "elapsed_sec": 34.63,
+    "null_counts": {
+      "DATE_TIME": 0,
+      "LATITUDE": 0,
+      "LONGITUDE": 0,
+      "GEOHASH": 0,
+      "MINIMUM_SPEED": 0,
+      "MAXIMUM_SPEED": 0,
+      "AVERAGE_SPEED": 0,
+      "NUMBER_OF_VEHICLES": 0
+    },
+    "duplicates": {
+      "duplicate_key_groups": 0,
+      "duplicate_extra_rows": 0
+    },
+    "logic": {
+      "neg_min_speed": 0,
+      "neg_max_speed": 0,
+      "neg_avg_speed": 0,
+      "zero_min_speed": 8,
+      "zero_avg_speed": 0,
+      "min_gt_max": 0,
+      "avg_out_of_min_max": 0,
+      "zero_or_neg_vehicles": 0,
+      "geohash_len_not_6": 0,
+      "global_min_speed_min": 0,
+      "global_max_speed_max": 255,
+      "global_avg_speed_min": 1,
+      "global_avg_speed_max": 207,
+      "global_veh_min": 1,
+      "global_veh_max": 1684,
+      "lat_min": 40.767517,
+      "lat_max": 41.344299,
+      "lon_min": 27.965698,
+      "lon_max": 29.63562
+    },
+    "spatial_boundary": [
+      {
+        "MATCH_TYPE": "exact",
+        "geohashes": 2289,
+        "rows": 9539743,
+        "row_pct": 93.157,
+        "avg_speed": 56.41,
+        "avg_vehicles": 108.58,
+        "max_dist_km": 0.0
+      },
+      {
+        "MATCH_TYPE": "nearest_coastal_or_bridge",
+        "geohashes": 126,
+        "rows": 508298,
+        "row_pct": 4.964,
+        "avg_speed": 58.23,
+        "avg_vehicles": 81.68,
+        "max_dist_km": 3.0
+      },
+      {
+        "MATCH_TYPE": "outside_istanbul",
+        "geohashes": 47,
+        "rows": 192499,
+        "row_pct": 1.88,
+        "avg_speed": 67.26,
+        "avg_vehicles": 89.82,
+        "max_dist_km": 9.735
+      }
+    ],
+    "outside_summary": {
+      "geohash_count": 47,
+      "min_km_outside": 3.04,
+      "max_km_outside": 9.74,
+      "avg_km_outside": 5.78,
+      "lat_min": 40.7675,
+      "lat_max": 41.3443,
+      "lon_min": 27.9657,
+      "lon_max": 29.4379
+    }
+  },
+  "step2": {
+    "systemic_outages": {
+      "expected_hours": 4392,
+      "active_hours": 4297,
+      "missing_hours": 95,
+      "missing_hours_pct": 2.163,
+      "outage_blocks": [
+        {
+          "start": "2024-06-14 00:00",
+          "end": "2024-06-14 23:00",
+          "duration_hours": 24
+        },
+        {
+          "start": "2024-06-25 00:00",
+          "end": "2024-06-26 23:00",
+          "duration_hours": 48
+        },
+        {
+          "start": "2024-08-07 18:00",
+          "end": "2024-08-07 23:00",
+          "duration_hours": 6
+        },
+        {
+          "start": "2024-08-08 20:00",
+          "end": "2024-08-08 23:00",
+          "duration_hours": 4
+        },
+        {
+          "start": "2024-08-09 17:00",
+          "end": "2024-08-09 23:00",
+          "duration_hours": 7
+        },
+        {
+          "start": "2024-08-10 18:00",
+          "end": "2024-08-10 23:00",
+          "duration_hours": 6
+        }
+      ]
+    },
+    "partial_outages": {},
+    "panel_completeness": {
+      "unique_geohashes": 2462,
+      "observed_rows": 10240540,
+      "active_hours_expected_cells": 10579214,
+      "active_hours_implicit_missing_cells": 338674,
+      "active_hours_implicit_missing_pct": 3.201,
+      "full_calendar_expected_cells": 10813104,
+      "full_calendar_total_missing_cells": 572564,
+      "full_calendar_total_missing_pct": 5.295
+    },
+    "geohash_coverage_buckets": {
+      "full_100pct": 27,
+      "high_99_to_100pct": 2001,
+      "good_90_to_99pct": 280,
+      "medium_50_to_90pct": 96,
+      "low_under_50pct": 58,
+      "min_obs": 2,
+      "median_obs": 4295,
+      "max_obs": 4297
+    },
+    "missing_by_hour": [
+      {
+        "hour": 0,
+        "active_hours_count": 180,
+        "expected_cells": 443160,
+        "observed_cells": 427738,
+        "missing_cells": 15422,
+        "missing_pct": 3.48
+      },
+      {
+        "hour": 1,
+        "active_hours_count": 180,
+        "expected_cells": 443160,
+        "observed_cells": 421968,
+        "missing_cells": 21192,
+        "missing_pct": 4.782
+      },
+      {
+        "hour": 2,
+        "active_hours_count": 180,
+        "expected_cells": 443160,
+        "observed_cells": 414520,
+        "missing_cells": 28640,
+        "missing_pct": 6.463
+      },
+      {
+        "hour": 3,
+        "active_hours_count": 180,
+        "expected_cells": 443160,
+        "observed_cells": 409685,
+        "missing_cells": 33475,
+        "missing_pct": 7.554
+      },
+      {
+        "hour": 4,
+        "active_hours_count": 180,
+        "expected_cells": 443160,
+        "observed_cells": 412379,
+        "missing_cells": 30781,
+        "missing_pct": 6.946
+      },
+      {
+        "hour": 5,
+        "active_hours_count": 180,
+        "expected_cells": 443160,
+        "observed_cells": 422300,
+        "missing_cells": 20860,
+        "missing_pct": 4.707
+      },
+      {
+        "hour": 6,
+        "active_hours_count": 180,
+        "expected_cells": 443160,
+        "observed_cells": 430558,
+        "missing_cells": 12602,
+        "missing_pct": 2.844
+      },
+      {
+        "hour": 7,
+        "active_hours_count": 180,
+        "expected_cells": 443160,
+        "observed_cells": 432499,
+        "missing_cells": 10661,
+        "missing_pct": 2.406
+      },
+      {
+        "hour": 8,
+        "active_hours_count": 180,
+        "expected_cells": 443160,
+        "observed_cells": 432833,
+        "missing_cells": 10327,
+        "missing_pct": 2.33
+      },
+      {
+        "hour": 9,
+        "active_hours_count": 180,
+        "expected_cells": 443160,
+        "observed_cells": 433399,
+        "missing_cells": 9761,
+        "missing_pct": 2.203
+      },
+      {
+        "hour": 10,
+        "active_hours_count": 180,
+        "expected_cells": 443160,
+        "observed_cells": 431366,
+        "missing_cells": 11794,
+        "missing_pct": 2.661
+      },
+      {
+        "hour": 11,
+        "active_hours_count": 180,
+        "expected_cells": 443160,
+        "observed_cells": 433816,
+        "missing_cells": 9344,
+        "missing_pct": 2.108
+      },
+      {
+        "hour": 12,
+        "active_hours_count": 180,
+        "expected_cells": 443160,
+        "observed_cells": 433793,
+        "missing_cells": 9367,
+        "missing_pct": 2.114
+      },
+      {
+        "hour": 13,
+        "active_hours_count": 180,
+        "expected_cells": 443160,
+        "observed_cells": 433599,
+        "missing_cells": 9561,
+        "missing_pct": 2.157
+      },
+      {
+        "hour": 14,
+        "active_hours_count": 180,
+        "expected_cells": 443160,
+        "observed_cells": 433831,
+        "missing_cells": 9329,
+        "missing_pct": 2.105
+      },
+      {
+        "hour": 15,
+        "active_hours_count": 180,
+        "expected_cells": 443160,
+        "observed_cells": 433613,
+        "missing_cells": 9547,
+        "missing_pct": 2.154
+      },
+      {
+        "hour": 16,
+        "active_hours_count": 180,
+        "expected_cells": 443160,
+        "observed_cells": 433656,
+        "missing_cells": 9504,
+        "missing_pct": 2.145
+      },
+      {
+        "hour": 17,
+        "active_hours_count": 179,
+        "expected_cells": 440698,
+        "observed_cells": 431029,
+        "missing_cells": 9669,
+        "missing_pct": 2.194
+      },
+      {
+        "hour": 18,
+        "active_hours_count": 177,
+        "expected_cells": 435774,
+        "observed_cells": 426009,
+        "missing_cells": 9765,
+        "missing_pct": 2.241
+      },
+      {
+        "hour": 19,
+        "active_hours_count": 177,
+        "expected_cells": 435774,
+        "observed_cells": 425926,
+        "missing_cells": 9848,
+        "missing_pct": 2.26
+      },
+      {
+        "hour": 20,
+        "active_hours_count": 176,
+        "expected_cells": 433312,
+        "observed_cells": 422887,
+        "missing_cells": 10425,
+        "missing_pct": 2.406
+      },
+      {
+        "hour": 21,
+        "active_hours_count": 176,
+        "expected_cells": 433312,
+        "observed_cells": 421226,
+        "missing_cells": 12086,
+        "missing_pct": 2.789
+      },
+      {
+        "hour": 22,
+        "active_hours_count": 176,
+        "expected_cells": 433312,
+        "observed_cells": 421138,
+        "missing_cells": 12174,
+        "missing_pct": 2.81
+      },
+      {
+        "hour": 23,
+        "active_hours_count": 176,
+        "expected_cells": 433312,
+        "observed_cells": 420772,
+        "missing_cells": 12540,
+        "missing_pct": 2.894
+      }
+    ],
+    "top10_missing_districts": [
+      {
+        "DISTRICT": "Şile",
+        "SIDE": "Anadolu",
+        "geohashes": 53,
+        "expected_cells": 227741,
+        "observed_cells": 201072,
+        "missing_cells": 26669,
+        "missing_pct": 11.71
+      },
+      {
+        "DISTRICT": "Sarıyer",
+        "SIDE": "Avrupa",
+        "geohashes": 154,
+        "expected_cells": 661738,
+        "observed_cells": 610126,
+        "missing_cells": 51612,
+        "missing_pct": 7.799
+      },
+      {
+        "DISTRICT": "Beylikdüzü",
+        "SIDE": "Avrupa",
+        "geohashes": 17,
+        "expected_cells": 73049,
+        "observed_cells": 68183,
+        "missing_cells": 4866,
+        "missing_pct": 6.661
+      },
+      {
+        "DISTRICT": "Sultanbeyli",
+        "SIDE": "Anadolu",
+        "geohashes": 17,
+        "expected_cells": 73049,
+        "observed_cells": 68806,
+        "missing_cells": 4243,
+        "missing_pct": 5.808
+      },
+      {
+        "DISTRICT": "Arnavutköy",
+        "SIDE": "Avrupa",
+        "geohashes": 148,
+        "expected_cells": 635956,
+        "observed_cells": 604089,
+        "missing_cells": 31867,
+        "missing_pct": 5.011
+      },
+      {
+        "DISTRICT": "Maltepe",
+        "SIDE": "Anadolu",
+        "geohashes": 81,
+        "expected_cells": 348057,
+        "observed_cells": 331526,
+        "missing_cells": 16531,
+        "missing_pct": 4.75
+      },
+      {
+        "DISTRICT": "Il Siniri Disi",
+        "SIDE": "Il Disi",
+        "geohashes": 47,
+        "expected_cells": 201959,
+        "observed_cells": 192499,
+        "missing_cells": 9460,
+        "missing_pct": 4.684
+      },
+      {
+        "DISTRICT": "Çatalca",
+        "SIDE": "Avrupa",
+        "geohashes": 116,
+        "expected_cells": 498452,
+        "observed_cells": 475834,
+        "missing_cells": 22618,
+        "missing_pct": 4.538
+      },
+      {
+        "DISTRICT": "Silivri",
+        "SIDE": "Avrupa",
+        "geohashes": 241,
+        "expected_cells": 1035577,
+        "observed_cells": 990962,
+        "missing_cells": 44615,
+        "missing_pct": 4.308
+      },
+      {
+        "DISTRICT": "Beykoz",
+        "SIDE": "Anadolu",
+        "geohashes": 107,
+        "expected_cells": 459779,
+        "observed_cells": 440070,
+        "missing_cells": 19709,
+        "missing_pct": 4.287
+      }
+    ],
+    "top5_complete_districts": [
+      {
+        "DISTRICT": "Kağıthane",
+        "SIDE": "Avrupa",
+        "geohashes": 24,
+        "expected_cells": 103128,
+        "observed_cells": 103099,
+        "missing_cells": 29,
+        "missing_pct": 0.028
+      },
+      {
+        "DISTRICT": "Şişli",
+        "SIDE": "Avrupa",
+        "geohashes": 20,
+        "expected_cells": 85940,
+        "observed_cells": 85916,
+        "missing_cells": 24,
+        "missing_pct": 0.028
+      },
+      {
+        "DISTRICT": "Bayrampaşa",
+        "SIDE": "Avrupa",
+        "geohashes": 17,
+        "expected_cells": 73049,
+        "observed_cells": 73029,
+        "missing_cells": 20,
+        "missing_pct": 0.027
+      },
+      {
+        "DISTRICT": "Gaziosmanpaşa",
+        "SIDE": "Avrupa",
+        "geohashes": 18,
+        "expected_cells": 77346,
+        "observed_cells": 77326,
+        "missing_cells": 20,
+        "missing_pct": 0.026
+      },
+      {
+        "DISTRICT": "Bahçelievler",
+        "SIDE": "Avrupa",
+        "geohashes": 31,
+        "expected_cells": 133207,
+        "observed_cells": 133181,
+        "missing_cells": 26,
+        "missing_pct": 0.02
+      }
+    ],
+    "daily_coverage": [
+      {
+        "date": "2024-06-01",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2396.4
+      },
+      {
+        "date": "2024-06-02",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2384.8
+      },
+      {
+        "date": "2024-06-03",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2391.7
+      },
+      {
+        "date": "2024-06-04",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2395.6
+      },
+      {
+        "date": "2024-06-05",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2388.7
+      },
+      {
+        "date": "2024-06-06",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2390.4
+      },
+      {
+        "date": "2024-06-07",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2392.6
+      },
+      {
+        "date": "2024-06-08",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2390.9
+      },
+      {
+        "date": "2024-06-09",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2386.0
+      },
+      {
+        "date": "2024-06-10",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2389.2
+      },
+      {
+        "date": "2024-06-11",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2390.8
+      },
+      {
+        "date": "2024-06-12",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2394.2
+      },
+      {
+        "date": "2024-06-13",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2396.4
+      },
+      {
+        "date": "2024-06-14",
+        "present_hours": 0,
+        "missing_hours": 24,
+        "avg_active_geohashes": 0.0
+      },
+      {
+        "date": "2024-06-15",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2388.1
+      },
+      {
+        "date": "2024-06-16",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2381.0
+      },
+      {
+        "date": "2024-06-17",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2368.9
+      },
+      {
+        "date": "2024-06-18",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2371.7
+      },
+      {
+        "date": "2024-06-19",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2373.6
+      },
+      {
+        "date": "2024-06-20",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2379.7
+      },
+      {
+        "date": "2024-06-21",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2382.9
+      },
+      {
+        "date": "2024-06-22",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2389.0
+      },
+      {
+        "date": "2024-06-23",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2379.2
+      },
+      {
+        "date": "2024-06-24",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2384.3
+      },
+      {
+        "date": "2024-06-25",
+        "present_hours": 0,
+        "missing_hours": 24,
+        "avg_active_geohashes": 0.0
+      },
+      {
+        "date": "2024-06-26",
+        "present_hours": 0,
+        "missing_hours": 24,
+        "avg_active_geohashes": 0.0
+      },
+      {
+        "date": "2024-06-27",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2385.8
+      },
+      {
+        "date": "2024-06-28",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2379.0
+      },
+      {
+        "date": "2024-06-29",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2392.6
+      },
+      {
+        "date": "2024-06-30",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2385.8
+      },
+      {
+        "date": "2024-07-01",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2389.0
+      },
+      {
+        "date": "2024-07-02",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2390.5
+      },
+      {
+        "date": "2024-07-03",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2389.5
+      },
+      {
+        "date": "2024-07-04",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2387.8
+      },
+      {
+        "date": "2024-07-05",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2388.9
+      },
+      {
+        "date": "2024-07-06",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2393.6
+      },
+      {
+        "date": "2024-07-07",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2390.1
+      },
+      {
+        "date": "2024-07-08",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2388.1
+      },
+      {
+        "date": "2024-07-09",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2390.5
+      },
+      {
+        "date": "2024-07-10",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2390.2
+      },
+      {
+        "date": "2024-07-11",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2389.8
+      },
+      {
+        "date": "2024-07-12",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2391.4
+      },
+      {
+        "date": "2024-07-13",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2396.2
+      },
+      {
+        "date": "2024-07-14",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2389.5
+      },
+      {
+        "date": "2024-07-15",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2387.0
+      },
+      {
+        "date": "2024-07-16",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2387.0
+      },
+      {
+        "date": "2024-07-17",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2389.6
+      },
+      {
+        "date": "2024-07-18",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2390.8
+      },
+      {
+        "date": "2024-07-19",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2388.1
+      },
+      {
+        "date": "2024-07-20",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2392.1
+      },
+      {
+        "date": "2024-07-21",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2385.5
+      },
+      {
+        "date": "2024-07-22",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2383.4
+      },
+      {
+        "date": "2024-07-23",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2386.2
+      },
+      {
+        "date": "2024-07-24",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2387.8
+      },
+      {
+        "date": "2024-07-25",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2391.0
+      },
+      {
+        "date": "2024-07-26",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2390.7
+      },
+      {
+        "date": "2024-07-27",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2389.0
+      },
+      {
+        "date": "2024-07-28",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2385.4
+      },
+      {
+        "date": "2024-07-29",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2387.2
+      },
+      {
+        "date": "2024-07-30",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2388.3
+      },
+      {
+        "date": "2024-07-31",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2388.4
+      },
+      {
+        "date": "2024-08-01",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2389.5
+      },
+      {
+        "date": "2024-08-02",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2389.0
+      },
+      {
+        "date": "2024-08-03",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2386.9
+      },
+      {
+        "date": "2024-08-04",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2386.0
+      },
+      {
+        "date": "2024-08-05",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2381.0
+      },
+      {
+        "date": "2024-08-06",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2381.2
+      },
+      {
+        "date": "2024-08-07",
+        "present_hours": 18,
+        "missing_hours": 6,
+        "avg_active_geohashes": 2376.4
+      },
+      {
+        "date": "2024-08-08",
+        "present_hours": 20,
+        "missing_hours": 4,
+        "avg_active_geohashes": 2381.7
+      },
+      {
+        "date": "2024-08-09",
+        "present_hours": 17,
+        "missing_hours": 7,
+        "avg_active_geohashes": 2381.4
+      },
+      {
+        "date": "2024-08-10",
+        "present_hours": 18,
+        "missing_hours": 6,
+        "avg_active_geohashes": 2388.6
+      },
+      {
+        "date": "2024-08-11",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2381.5
+      },
+      {
+        "date": "2024-08-12",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2385.1
+      },
+      {
+        "date": "2024-08-13",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2384.0
+      },
+      {
+        "date": "2024-08-14",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2388.6
+      },
+      {
+        "date": "2024-08-15",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2387.8
+      },
+      {
+        "date": "2024-08-16",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2388.8
+      },
+      {
+        "date": "2024-08-17",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2393.8
+      },
+      {
+        "date": "2024-08-18",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2381.5
+      },
+      {
+        "date": "2024-08-19",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2387.9
+      },
+      {
+        "date": "2024-08-20",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2387.7
+      },
+      {
+        "date": "2024-08-21",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2388.9
+      },
+      {
+        "date": "2024-08-22",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2388.6
+      },
+      {
+        "date": "2024-08-23",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2389.3
+      },
+      {
+        "date": "2024-08-24",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2389.7
+      },
+      {
+        "date": "2024-08-25",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2378.7
+      },
+      {
+        "date": "2024-08-26",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2383.8
+      },
+      {
+        "date": "2024-08-27",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2387.8
+      },
+      {
+        "date": "2024-08-28",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2389.5
+      },
+      {
+        "date": "2024-08-29",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2387.0
+      },
+      {
+        "date": "2024-08-30",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2389.2
+      },
+      {
+        "date": "2024-08-31",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2388.0
+      },
+      {
+        "date": "2024-09-01",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2378.9
+      },
+      {
+        "date": "2024-09-02",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2386.8
+      },
+      {
+        "date": "2024-09-03",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2383.5
+      },
+      {
+        "date": "2024-09-04",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2386.2
+      },
+      {
+        "date": "2024-09-05",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2386.3
+      },
+      {
+        "date": "2024-09-06",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2388.4
+      },
+      {
+        "date": "2024-09-07",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2391.2
+      },
+      {
+        "date": "2024-09-08",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2380.2
+      },
+      {
+        "date": "2024-09-09",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2380.1
+      },
+      {
+        "date": "2024-09-10",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2388.7
+      },
+      {
+        "date": "2024-09-11",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2384.8
+      },
+      {
+        "date": "2024-09-12",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2389.2
+      },
+      {
+        "date": "2024-09-13",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2390.0
+      },
+      {
+        "date": "2024-09-14",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2387.4
+      },
+      {
+        "date": "2024-09-15",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2375.5
+      },
+      {
+        "date": "2024-09-16",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2379.5
+      },
+      {
+        "date": "2024-09-17",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2382.2
+      },
+      {
+        "date": "2024-09-18",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2385.2
+      },
+      {
+        "date": "2024-09-19",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2384.9
+      },
+      {
+        "date": "2024-09-20",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2390.5
+      },
+      {
+        "date": "2024-09-21",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2378.9
+      },
+      {
+        "date": "2024-09-22",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2374.7
+      },
+      {
+        "date": "2024-09-23",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2380.1
+      },
+      {
+        "date": "2024-09-24",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2386.3
+      },
+      {
+        "date": "2024-09-25",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2386.2
+      },
+      {
+        "date": "2024-09-26",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2386.8
+      },
+      {
+        "date": "2024-09-27",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2386.5
+      },
+      {
+        "date": "2024-09-28",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2387.0
+      },
+      {
+        "date": "2024-09-29",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2376.6
+      },
+      {
+        "date": "2024-09-30",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2378.8
+      },
+      {
+        "date": "2024-10-01",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2381.0
+      },
+      {
+        "date": "2024-10-02",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2382.5
+      },
+      {
+        "date": "2024-10-03",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2382.8
+      },
+      {
+        "date": "2024-10-04",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2376.8
+      },
+      {
+        "date": "2024-10-05",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2385.4
+      },
+      {
+        "date": "2024-10-06",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2374.1
+      },
+      {
+        "date": "2024-10-07",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2380.2
+      },
+      {
+        "date": "2024-10-08",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2388.3
+      },
+      {
+        "date": "2024-10-09",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2384.2
+      },
+      {
+        "date": "2024-10-10",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2283.0
+      },
+      {
+        "date": "2024-10-11",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2387.0
+      },
+      {
+        "date": "2024-10-12",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2387.8
+      },
+      {
+        "date": "2024-10-13",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2367.6
+      },
+      {
+        "date": "2024-10-14",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2383.1
+      },
+      {
+        "date": "2024-10-15",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2382.8
+      },
+      {
+        "date": "2024-10-16",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2383.3
+      },
+      {
+        "date": "2024-10-17",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2385.5
+      },
+      {
+        "date": "2024-10-18",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2387.2
+      },
+      {
+        "date": "2024-10-19",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2383.0
+      },
+      {
+        "date": "2024-10-20",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2373.8
+      },
+      {
+        "date": "2024-10-21",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2374.2
+      },
+      {
+        "date": "2024-10-22",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2386.5
+      },
+      {
+        "date": "2024-10-23",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2386.4
+      },
+      {
+        "date": "2024-10-24",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2385.3
+      },
+      {
+        "date": "2024-10-25",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2388.7
+      },
+      {
+        "date": "2024-10-26",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2386.3
+      },
+      {
+        "date": "2024-10-27",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2372.8
+      },
+      {
+        "date": "2024-10-28",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2375.4
+      },
+      {
+        "date": "2024-10-29",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2375.2
+      },
+      {
+        "date": "2024-10-30",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2381.0
+      },
+      {
+        "date": "2024-10-31",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2384.0
+      },
+      {
+        "date": "2024-11-01",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2381.9
+      },
+      {
+        "date": "2024-11-02",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2389.1
+      },
+      {
+        "date": "2024-11-03",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2329.0
+      },
+      {
+        "date": "2024-11-04",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2378.0
+      },
+      {
+        "date": "2024-11-05",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2383.5
+      },
+      {
+        "date": "2024-11-06",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2380.5
+      },
+      {
+        "date": "2024-11-07",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2386.2
+      },
+      {
+        "date": "2024-11-08",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2385.7
+      },
+      {
+        "date": "2024-11-09",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2388.0
+      },
+      {
+        "date": "2024-11-10",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2367.5
+      },
+      {
+        "date": "2024-11-11",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2344.0
+      },
+      {
+        "date": "2024-11-12",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2379.5
+      },
+      {
+        "date": "2024-11-13",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2380.2
+      },
+      {
+        "date": "2024-11-14",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2384.7
+      },
+      {
+        "date": "2024-11-15",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2381.9
+      },
+      {
+        "date": "2024-11-16",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2378.6
+      },
+      {
+        "date": "2024-11-17",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2369.3
+      },
+      {
+        "date": "2024-11-18",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2373.2
+      },
+      {
+        "date": "2024-11-19",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2378.2
+      },
+      {
+        "date": "2024-11-20",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2378.7
+      },
+      {
+        "date": "2024-11-21",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2381.6
+      },
+      {
+        "date": "2024-11-22",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2380.4
+      },
+      {
+        "date": "2024-11-23",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2379.9
+      },
+      {
+        "date": "2024-11-24",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2362.9
+      },
+      {
+        "date": "2024-11-25",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2367.6
+      },
+      {
+        "date": "2024-11-26",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2368.5
+      },
+      {
+        "date": "2024-11-27",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2379.0
+      },
+      {
+        "date": "2024-11-28",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2378.4
+      },
+      {
+        "date": "2024-11-29",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2381.1
+      },
+      {
+        "date": "2024-11-30",
+        "present_hours": 24,
+        "missing_hours": 0,
+        "avg_active_geohashes": 2358.5
+      }
+    ]
+  },
+  "step3": {
+    "thresholds": {
+      "max_gt_130": {
+        "count": 2532412,
+        "pct": 24.7293
+      },
+      "max_gt_150": {
+        "count": 1136240,
+        "pct": 11.0955
+      },
+      "max_gt_180": {
+        "count": 141135,
+        "pct": 1.3782
+      },
+      "max_gt_200": {
+        "count": 17450,
+        "pct": 0.1704
+      },
+      "max_gt_220": {
+        "count": 2532,
+        "pct": 0.0247
+      },
+      "avg_gt_120": {
+        "count": 9569,
+        "pct": 0.0934
+      },
+      "avg_gt_130": {
+        "count": 2609,
+        "pct": 0.0255
+      },
+      "avg_gt_150": {
+        "count": 342,
+        "pct": 0.0033
+      },
+      "min_gt_120": {
+        "count": 4302,
+        "pct": 0.042
+      },
+      "spread_gt_100": {
+        "count": 2799751,
+        "pct": 27.3399
+      },
+      "spread_gt_120": {
+        "count": 1239863,
+        "pct": 12.1074
+      },
+      "spread_gt_150": {
+        "count": 177434,
+        "pct": 1.7327
+      }
+    },
+    "mean_spread": 79.39,
+    "top10_anomaly_districts": [
+      {
+        "DISTRICT": "Çatalca",
+        "SIDE": "Avrupa",
+        "rows": 475834,
+        "max_gt_200_cnt": 2620,
+        "max_gt_200_pct": 0.5506,
+        "max_gt_150_pct": 25.809,
+        "avg_gt_130_cnt": 564
+      },
+      {
+        "DISTRICT": "Çekmeköy",
+        "SIDE": "Anadolu",
+        "rows": 368595,
+        "max_gt_200_cnt": 1729,
+        "max_gt_200_pct": 0.4691,
+        "max_gt_150_pct": 27.465,
+        "avg_gt_130_cnt": 616
+      },
+      {
+        "DISTRICT": "Arnavutköy",
+        "SIDE": "Avrupa",
+        "rows": 604089,
+        "max_gt_200_cnt": 2503,
+        "max_gt_200_pct": 0.4143,
+        "max_gt_150_pct": 19.585,
+        "avg_gt_130_cnt": 32
+      },
+      {
+        "DISTRICT": "Beykoz",
+        "SIDE": "Anadolu",
+        "rows": 440070,
+        "max_gt_200_cnt": 1664,
+        "max_gt_200_pct": 0.3781,
+        "max_gt_150_pct": 22.327,
+        "avg_gt_130_cnt": 376
+      },
+      {
+        "DISTRICT": "Tuzla",
+        "SIDE": "Anadolu",
+        "rows": 453865,
+        "max_gt_200_cnt": 1380,
+        "max_gt_200_pct": 0.3041,
+        "max_gt_150_pct": 17.107,
+        "avg_gt_130_cnt": 13
+      },
+      {
+        "DISTRICT": "Sancaktepe",
+        "SIDE": "Anadolu",
+        "rows": 209816,
+        "max_gt_200_cnt": 592,
+        "max_gt_200_pct": 0.2822,
+        "max_gt_150_pct": 17.345,
+        "avg_gt_130_cnt": 0
+      },
+      {
+        "DISTRICT": "Sarıyer",
+        "SIDE": "Avrupa",
+        "rows": 610126,
+        "max_gt_200_cnt": 1577,
+        "max_gt_200_pct": 0.2585,
+        "max_gt_150_pct": 12.631,
+        "avg_gt_130_cnt": 25
+      },
+      {
+        "DISTRICT": "Eyüpsultan",
+        "SIDE": "Avrupa",
+        "rows": 547202,
+        "max_gt_200_cnt": 1373,
+        "max_gt_200_pct": 0.2509,
+        "max_gt_150_pct": 18.231,
+        "avg_gt_130_cnt": 13
+      },
+      {
+        "DISTRICT": "Silivri",
+        "SIDE": "Avrupa",
+        "rows": 990962,
+        "max_gt_200_cnt": 2210,
+        "max_gt_200_pct": 0.223,
+        "max_gt_150_pct": 15.393,
+        "avg_gt_130_cnt": 533
+      },
+      {
+        "DISTRICT": "Pendik",
+        "SIDE": "Anadolu",
+        "rows": 413913,
+        "max_gt_200_cnt": 666,
+        "max_gt_200_pct": 0.1609,
+        "max_gt_150_pct": 13.963,
+        "avg_gt_130_cnt": 19
+      }
+    ],
+    "low_sample_noise": [
+      {
+        "veh_bucket_id": 1,
+        "veh_bucket": "1 arac",
+        "rows": 185580,
+        "row_pct": 1.812,
+        "mean_avg_speed": 60.4,
+        "global_std_speed": 28.34,
+        "mae_from_cell_hour_mean": 11.24,
+        "std_dev_from_cell_mean": 10.26,
+        "avg_gt_130_pct": 0.8988,
+        "avg_lt_10_pct": 1.3601
+      },
+      {
+        "veh_bucket_id": 2,
+        "veh_bucket": "2-5 arac",
+        "rows": 618555,
+        "row_pct": 6.04,
+        "mean_avg_speed": 59.72,
+        "global_std_speed": 25.5,
+        "mae_from_cell_hour_mean": 7.05,
+        "std_dev_from_cell_mean": 6.56,
+        "avg_gt_130_pct": 0.1306,
+        "avg_lt_10_pct": 0.1327
+      },
+      {
+        "veh_bucket_id": 3,
+        "veh_bucket": "6-10 arac",
+        "rows": 644578,
+        "row_pct": 6.294,
+        "mean_avg_speed": 57.86,
+        "global_std_speed": 24.85,
+        "mae_from_cell_hour_mean": 5.0,
+        "std_dev_from_cell_mean": 4.78,
+        "avg_gt_130_pct": 0.0158,
+        "avg_lt_10_pct": 0.0324
+      },
+      {
+        "veh_bucket_id": 4,
+        "veh_bucket": "11-20 arac",
+        "rows": 1082529,
+        "row_pct": 10.571,
+        "mean_avg_speed": 57.15,
+        "global_std_speed": 25.18,
+        "mae_from_cell_hour_mean": 4.03,
+        "std_dev_from_cell_mean": 3.97,
+        "avg_gt_130_pct": 0.0022,
+        "avg_lt_10_pct": 0.0388
+      },
+      {
+        "veh_bucket_id": 5,
+        "veh_bucket": "21-50 arac",
+        "rows": 2168709,
+        "row_pct": 21.178,
+        "mean_avg_speed": 56.41,
+        "global_std_speed": 26.28,
+        "mae_from_cell_hour_mean": 3.33,
+        "std_dev_from_cell_mean": 3.69,
+        "avg_gt_130_pct": 0.0003,
+        "avg_lt_10_pct": 0.026
+      },
+      {
+        "veh_bucket_id": 6,
+        "veh_bucket": "51-100 arac",
+        "rows": 2055053,
+        "row_pct": 20.068,
+        "mean_avg_speed": 54.91,
+        "global_std_speed": 27.35,
+        "mae_from_cell_hour_mean": 3.03,
+        "std_dev_from_cell_mean": 3.91,
+        "avg_gt_130_pct": 0.0,
+        "avg_lt_10_pct": 0.0002
+      },
+      {
+        "veh_bucket_id": 7,
+        "veh_bucket": "100+ arac",
+        "rows": 3485536,
+        "row_pct": 34.037,
+        "mean_avg_speed": 56.85,
+        "global_std_speed": 25.34,
+        "mae_from_cell_hour_mean": 4.17,
+        "std_dev_from_cell_mean": 5.28,
+        "avg_gt_130_pct": 0.0,
+        "avg_lt_10_pct": 0.0
+      }
+    ]
+  },
+  "step4": {
+    "output_parquet_size_mb": 122.26,
+    "num_columns": 32,
+    "synthetic_rows_added": 0,
+    "imputation_policy": {
+      "summary": "cleaned_traffic.parquet icine sentetik doldurulmus satir YAZILMAMISTIR (synthetic_rows_added = 0).",
+      "systemic_outage_hours": "95 sistemik kesinti saati (14 Haz 24s, 25-26 Haz 48s, 7-10 Agu aksamlari 23s) ve 9 gizli kismi kesinti saati: tum sehir ayni anda olcum disi kalmistir. Bu MNAR degil, veri toplama kesintisidir; 72 saatlik tam gun bloklarini ortalamayla doldurmak veri uydurmak olur. Bosluk olarak birakilir (kismi saatler is_partial_hour ile bayraklanir), modellemede maskelenir.",
+      "cell_gaps": "Aktif saatlerdeki 338.674 hucre boslugu MNAR'dir: gece/kirsal hucrelerden arac gecmemistir ve arac yokken hiz tanimsizdir. Ortalamayla doldurmak gece/kirsal trafigi oldugundan yogun gosterir; doldurulmaz.",
+      "imputation_test": "3 senaryolu test yalnizca bir YONTEM KARSILASTIRMASIDIR: tahminler hicbir dosyaya yazilmaz, cleaned_traffic.parquet'i degistirmez."
+    },
+    "cleaning_rules": {
+      "removed_outside_istanbul_rows": 192499,
+      "removed_outside_istanbul_pct": 1.88,
+      "max_speed_cap_kmh": 180,
+      "avg_speed_cap_kmh": 130,
+      "min_speed_floor_kmh": 1,
+      "low_sample_threshold_vehicles": 5,
+      "partial_hours_flagged": 9,
+      "partial_hours": [
+        "2024-08-07 17:00",
+        "2024-10-10 09:00",
+        "2024-10-10 10:00",
+        "2024-11-03 05:00",
+        "2024-11-06 12:00",
+        "2024-11-06 13:00",
+        "2024-11-11 21:00",
+        "2024-11-26 22:00",
+        "2024-11-30 02:00"
+      ]
+    },
+    "before_cleaning": {
+      "rows": 10240540,
+      "avg_speed_mean": 56.7,
+      "avg_speed_std": 26.005,
+      "avg_speed_max": 207,
+      "max_speed_mean": 102.213,
+      "max_speed_std": 37.16,
+      "max_speed_max": 255,
+      "min_speed_min": 0,
+      "veh_mean": 106.889
+    },
+    "after_cleaning": {
+      "rows": 10048041,
+      "avg_speed_mean": 56.495,
+      "avg_speed_std": 26.059,
+      "avg_speed_max": 130,
+      "max_speed_mean": 101.873,
+      "max_speed_std": 36.934,
+      "max_speed_max": 180,
+      "min_speed_min": 1,
+      "veh_mean": 107.216,
+      "clipped_rows": 143298,
+      "low_sample_rows": 794387,
+      "partial_hour_rows": 16160
+    },
+    "quality_tiers": [
+      {
+        "quality_tier": "HIGH",
+        "rows": 9102404,
+        "pct": 90.589,
+        "avg_speed": 55.59
+      },
+      {
+        "quality_tier": "LOW_SAMPLE",
+        "rows": 786279,
+        "pct": 7.825,
+        "avg_speed": 59.74
+      },
+      {
+        "quality_tier": "CLIPPED",
+        "rows": 140576,
+        "pct": 1.399,
+        "avg_speed": 95.45
+      },
+      {
+        "quality_tier": "PARTIAL_HOUR",
+        "rows": 16160,
+        "pct": 0.161,
+        "avg_speed": 55.27
+      },
+      {
+        "quality_tier": "LOW_SAMPLE_AND_CLIPPED",
+        "rows": 2622,
+        "pct": 0.026,
+        "avg_speed": 128.78
+      }
+    ],
+    "imputation_benchmarks": {
+      "mcar_random_2pct": {
+        "test_rows": 201880,
+        "speed_a_mae": 5.785,
+        "speed_a_rmse": 8.413,
+        "speed_b_mae": 3.719,
+        "speed_b_rmse": 5.931,
+        "veh_a_mae": 45.725,
+        "veh_a_rmse": 76.901,
+        "veh_b_mae": 15.998,
+        "veh_b_rmse": 29.278,
+        "scenario": "mcar_random_2pct",
+        "speed_mae_improvement_pct": 35.71,
+        "speed_rmse_improvement_pct": 29.5,
+        "veh_mae_improvement_pct": 65.01,
+        "veh_rmse_improvement_pct": 61.93
+      },
+      "block_outage_48h": {
+        "test_rows": 112241,
+        "speed_a_mae": 6.162,
+        "speed_a_rmse": 8.925,
+        "speed_b_mae": 3.321,
+        "speed_b_rmse": 5.321,
+        "veh_a_mae": 59.111,
+        "veh_a_rmse": 96.866,
+        "veh_b_mae": 16.813,
+        "veh_b_rmse": 29.353,
+        "scenario": "block_outage_48h_oct15_16",
+        "speed_mae_improvement_pct": 46.11,
+        "speed_rmse_improvement_pct": 40.38,
+        "veh_mae_improvement_pct": 71.56,
+        "veh_rmse_improvement_pct": 69.7
+      },
+      "mnar_night_rural": {
+        "test_rows": 11230,
+        "speed_a_mae": 7.656,
+        "speed_a_rmse": 10.499,
+        "speed_b_mae": 5.42,
+        "speed_b_rmse": 8.273,
+        "veh_a_mae": 36.2,
+        "veh_a_rmse": 57.162,
+        "veh_b_mae": 5.5,
+        "veh_b_rmse": 10.12,
+        "scenario": "mnar_night_00_05_rural",
+        "speed_mae_improvement_pct": 29.21,
+        "speed_rmse_improvement_pct": 21.2,
+        "veh_mae_improvement_pct": 84.81,
+        "veh_rmse_improvement_pct": 82.3
+      }
+    }
+  }
+}

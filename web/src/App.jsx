@@ -81,16 +81,16 @@ export default function App() {
     <div className="flex h-screen overflow-hidden">
       <div className="relative z-30 w-[84px] shrink-0">
       <aside className="group absolute inset-y-0 left-0 flex w-[84px] flex-col overflow-hidden border-r border-night-700 bg-night-900 transition-[width,box-shadow] duration-300 ease-out hover:w-[340px] hover:shadow-[12px_0_40px_-12px_rgba(0,0,0,0.45)] focus-within:w-[340px] focus-within:shadow-[12px_0_40px_-12px_rgba(0,0,0,0.45)]">
-        <div className="h-[84px] shrink-0 overflow-hidden whitespace-nowrap border-b border-night-700 px-5 py-4">
-          <div className="text-xs font-semibold tracking-[0.2em] text-taxi-ink">BVA<span className="opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-within:opacity-100"> SUNUM</span></div>
-          <div className="text-lg font-bold leading-tight opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-within:opacity-100">Büyük Veri Analitiği</div>
+        <div className="flex h-[84px] shrink-0 flex-col justify-center overflow-hidden whitespace-nowrap border-b border-night-700 px-0 text-center transition-[padding] duration-200 group-hover:px-5 group-hover:text-left group-focus-within:px-5 group-focus-within:text-left">
+          <div className="text-xs font-semibold tracking-[0.2em] text-taxi-ink">BVA<span className="hidden group-hover:inline group-focus-within:inline"> SUNUM</span></div>
+          <div className="hidden text-lg font-bold leading-tight group-hover:block group-focus-within:block">Büyük Veri Analitiği</div>
         </div>
         <nav className="flex-1 overflow-y-auto overflow-x-hidden px-3 py-3" aria-label="Paneller">
           {PANELS.map((p, i) => {
             const active = i === index
             return (
               <button key={p.id} type="button" onClick={() => go(i)} aria-current={active ? 'page' : undefined}
-                className={`mb-1 flex w-full items-center whitespace-nowrap gap-3 rounded-xl px-3 py-2 text-left transition ${active ? 'bg-taxi text-on-taxi' : 'text-ink-muted hover:bg-night-800 hover:text-ink'}`}>
+                className={`mb-1 flex w-full items-center justify-center whitespace-nowrap gap-3 rounded-xl px-0 py-2 text-left transition group-hover:justify-start group-hover:px-3 group-focus-within:justify-start group-focus-within:px-3 ${active ? 'bg-taxi text-on-taxi' : 'text-ink-muted hover:bg-night-800 hover:text-ink'}`}>
                 <span className={`grid h-7 w-7 shrink-0 place-items-center rounded-lg text-xs font-bold ${active ? 'bg-on-taxi text-taxi' : 'bg-night-800 text-ink-faint'}`}>{i + 1}</span>
                 <span className="hidden min-w-0 group-hover:block group-focus-within:block">
                   <span className="block truncate text-[0.95rem] font-semibold">{p.short}</span>

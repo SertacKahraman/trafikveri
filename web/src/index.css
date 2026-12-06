@@ -24,31 +24,33 @@
   --color-signal: #f2c38b;
   --color-ok: #4ade80;
   --color-warn: #fb923c;
+  --color-danger: #f87171;
   --text-xs: 0.88rem;
   --text-xs--line-height: 1.4;
   --text-sm: 1rem;
   --text-sm--line-height: 1.5;
 }
 
-/* Aydınlık mod: sıcak kırık beyaz zemin, koyu arduvaz yazı, çam yeşili-turkuaz vurgu */
+/* Aydınlık mod (projektör uyumlu): yüksek kontrast, yıkanmayan koyu metinler ve net sınırlar */
 html[data-theme="light"] {
-  --color-night-950: #f6f4ef;
-  --color-night-900: #fdfcf9;
-  --color-night-850: #faf8f4;
-  --color-night-800: #ece9e1;
-  --color-night-700: #d9d5ca;
-  --color-night-600: #b5b0a2;
-  --color-ink: #17212b;
-  --color-ink-strong: #0b0f14;
-  --color-ink-muted: #42505e;
-  --color-ink-faint: #6b7886;
-  --color-taxi: #2dd4bf;
-  --color-taxi-deep: #14b8a6;
-  --color-taxi-ink: #0f766e;
-  --color-on-taxi: #052e2a;
-  --color-signal: #9a4a12;
-  --color-ok: #15803d;
+  --color-night-950: #e8edf3;
+  --color-night-900: #ffffff;
+  --color-night-850: #ffffff;
+  --color-night-800: #dce3ec;
+  --color-night-700: #b6c2d1;
+  --color-night-600: #7c8ea3;
+  --color-ink: #090d16;
+  --color-ink-strong: #000000;
+  --color-ink-muted: #2d3a4b;
+  --color-ink-faint: #475569;
+  --color-taxi: #0f766e;
+  --color-taxi-deep: #115e59;
+  --color-taxi-ink: #0d5c55;
+  --color-on-taxi: #ffffff;
+  --color-signal: #9a3412;
+  --color-ok: #166534;
   --color-warn: #c2410c;
+  --color-danger: #b91c1c;
 }
 
 html { font-size: 21px; scroll-behavior: smooth; }
@@ -65,7 +67,12 @@ body {
 }
 ::selection { background: rgba(45, 212, 191, 0.35); }
 * { scrollbar-width: thin; scrollbar-color: var(--color-night-600) transparent; }
-html[data-theme="light"] body { background: radial-gradient(1200px 600px at 85% -10%, rgba(45, 212, 191, 0.14), transparent 60%), var(--color-night-950); }
+html[data-theme="light"] body {
+  background: var(--color-night-950);
+}
+html[data-theme="light"] .bg-night-850 {
+  box-shadow: 0 2px 6px rgba(9, 13, 22, 0.08), 0 1px 2px rgba(9, 13, 22, 0.06);
+}
 
 /* Notebook markdown içeriği */
 .prose-nb { font-size: 1rem; color: var(--color-ink); }

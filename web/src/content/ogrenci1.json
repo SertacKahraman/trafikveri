@@ -1,0 +1,870 @@
+{
+  "step2": {
+    "write_engine": "PySpark",
+    "csv_size_mb": 775.1,
+    "parquet_size_mb": 67.87,
+    "compression_ratio_pct": 91.24,
+    "size_reduction_x": 11.42,
+    "conversion_sec": 14.29,
+    "total_rows_csv": 10240540,
+    "total_rows_parquet": 10240540,
+    "benchmarks": {
+      "full_count": {
+        "csv_sec": 0.74,
+        "parquet_sec": 0.48,
+        "speedup_x": 1.54
+      },
+      "columnar_groupby": {
+        "csv_sec": 3.15,
+        "parquet_sec": 1.21,
+        "speedup_x": 2.6
+      },
+      "single_month_filter_2024_11": {
+        "csv_sec": 2.09,
+        "parquet_sec": 0.18,
+        "speedup_x": 11.61,
+        "rows_csv": 1710138,
+        "rows_parquet": 1710138
+      }
+    },
+    "monthly_summary": [
+      {
+        "year_month": "2024-06",
+        "rows": 1546301,
+        "unique_hours": 648,
+        "unique_geohashes": 2457,
+        "avg_speed": 57.6,
+        "avg_vehicles": 101.74
+      },
+      {
+        "year_month": "2024-07",
+        "rows": 1777494,
+        "unique_hours": 744,
+        "unique_geohashes": 2459,
+        "avg_speed": 56.82,
+        "avg_vehicles": 109.36
+      },
+      {
+        "year_month": "2024-08",
+        "rows": 1720457,
+        "unique_hours": 721,
+        "unique_geohashes": 2457,
+        "avg_speed": 57.01,
+        "avg_vehicles": 104.17
+      },
+      {
+        "year_month": "2024-09",
+        "rows": 1716507,
+        "unique_hours": 720,
+        "unique_geohashes": 2460,
+        "avg_speed": 56.57,
+        "avg_vehicles": 109.81
+      },
+      {
+        "year_month": "2024-10",
+        "rows": 1769643,
+        "unique_hours": 744,
+        "unique_geohashes": 2458,
+        "avg_speed": 56.41,
+        "avg_vehicles": 113.86
+      },
+      {
+        "year_month": "2024-11",
+        "rows": 1710138,
+        "unique_hours": 720,
+        "unique_geohashes": 2458,
+        "avg_speed": 55.89,
+        "avg_vehicles": 101.55
+      }
+    ]
+  },
+  "step3": {
+    "input_size_mb": 67.87,
+    "output_size_mb": 72.17,
+    "added_columns": [
+      "year",
+      "month",
+      "day",
+      "hour",
+      "day_of_week",
+      "day_name",
+      "is_weekend",
+      "season",
+      "time_slot",
+      "is_holiday",
+      "holiday_name",
+      "is_school_open"
+    ],
+    "total_columns": 21,
+    "total_rows": 10240540,
+    "enrichment_write_sec": 11.3,
+    "summary_queries_sec": 5.8,
+    "null_checks": {
+      "year": 0,
+      "month": 0,
+      "day": 0,
+      "hour": 0,
+      "day_of_week": 0,
+      "day_name": 0,
+      "is_weekend": 0,
+      "season": 0,
+      "time_slot": 0,
+      "is_holiday": 0,
+      "holiday_name": 0,
+      "is_school_open": 0
+    },
+    "by_time_slot": [
+      {
+        "time_slot": "Aksam Pik (16-20)",
+        "rows": 2139507,
+        "avg_speed": 54.28,
+        "avg_vehicles": 131.09
+      },
+      {
+        "time_slot": "Gunduz (10-15)",
+        "rows": 2600018,
+        "avg_speed": 54.72,
+        "avg_vehicles": 131.23
+      },
+      {
+        "time_slot": "Aksam (21-23)",
+        "rows": 1263136,
+        "avg_speed": 57.04,
+        "avg_vehicles": 89.79
+      },
+      {
+        "time_slot": "Sabah Pik (06-09)",
+        "rows": 1729289,
+        "avg_speed": 57.43,
+        "avg_vehicles": 140.0
+      },
+      {
+        "time_slot": "Gece (00-05)",
+        "rows": 2508590,
+        "avg_speed": 60.14,
+        "avg_vehicles": 46.81
+      }
+    ],
+    "by_weekend": [
+      {
+        "is_weekend": false,
+        "rows": 7224780,
+        "avg_speed": 56.18,
+        "avg_vehicles": 116.58
+      },
+      {
+        "is_weekend": true,
+        "rows": 3015760,
+        "avg_speed": 57.94,
+        "avg_vehicles": 83.68
+      }
+    ],
+    "by_season": [
+      {
+        "season": "Sonbahar",
+        "rows": 5196288,
+        "avg_speed": 56.29,
+        "avg_vehicles": 108.47
+      },
+      {
+        "season": "Yaz",
+        "rows": 5044252,
+        "avg_speed": 57.12,
+        "avg_vehicles": 105.26
+      }
+    ],
+    "by_day_of_week": [
+      {
+        "day_of_week": 1,
+        "day_name": "Pazartesi",
+        "rows": 1485299,
+        "avg_speed": 56.64,
+        "avg_vehicles": 112.28
+      },
+      {
+        "day_of_week": 2,
+        "day_name": "Sali",
+        "rows": 1430526,
+        "avg_speed": 56.29,
+        "avg_vehicles": 114.72
+      },
+      {
+        "day_of_week": 3,
+        "day_name": "Carsamba",
+        "rows": 1416707,
+        "avg_speed": 56.08,
+        "avg_vehicles": 117.12
+      },
+      {
+        "day_of_week": 4,
+        "day_name": "Persembe",
+        "rows": 1477147,
+        "avg_speed": 55.95,
+        "avg_vehicles": 119.9
+      },
+      {
+        "day_of_week": 5,
+        "day_name": "Cuma",
+        "rows": 1415101,
+        "avg_speed": 55.94,
+        "avg_vehicles": 118.97
+      },
+      {
+        "day_of_week": 6,
+        "day_name": "Cumartesi",
+        "rows": 1532611,
+        "avg_speed": 56.79,
+        "avg_vehicles": 98.27
+      },
+      {
+        "day_of_week": 7,
+        "day_name": "Pazar",
+        "rows": 1483149,
+        "avg_speed": 59.12,
+        "avg_vehicles": 68.6
+      }
+    ],
+    "by_holiday_weekday": [
+      {
+        "holiday_name": "Kurban Bayrami",
+        "rows": 285042,
+        "days": 5,
+        "avg_speed": 60.11,
+        "avg_vehicles": 72.96
+      },
+      {
+        "holiday_name": "29 Ekim",
+        "rows": 57005,
+        "days": 1,
+        "avg_speed": 57.9,
+        "avg_vehicles": 86.53
+      },
+      {
+        "holiday_name": "15 Temmuz",
+        "rows": 57287,
+        "days": 1,
+        "avg_speed": 58.06,
+        "avg_vehicles": 89.18
+      },
+      {
+        "holiday_name": "30 Agustos",
+        "rows": 57340,
+        "days": 1,
+        "avg_speed": 57.43,
+        "avg_vehicles": 92.49
+      },
+      {
+        "holiday_name": "Normal",
+        "rows": 6768106,
+        "days": 119,
+        "avg_speed": 55.98,
+        "avg_vehicles": 119.1
+      }
+    ],
+    "by_school_open_weekday_non_holiday": [
+      {
+        "is_school_open": false,
+        "rows": 3166165,
+        "days": 56,
+        "avg_speed": 56.25,
+        "avg_vehicles": 117.63
+      },
+      {
+        "is_school_open": true,
+        "rows": 3601941,
+        "days": 63,
+        "avg_speed": 55.74,
+        "avg_vehicles": 120.4
+      }
+    ]
+  },
+  "step4": {
+    "unique_geohashes_6m": 2462,
+    "unique_geohash_5": 199,
+    "unique_districts_matched": 38,
+    "match_breakdown": {
+      "exact_polygon": 2289,
+      "nearest_coastal_or_bridge_le_3km": 126,
+      "outside_istanbul_gt_3km": 47,
+      "distance_method": "noktanin enlemindeki yerel km duzlemi (WGS84 derece-km serisi), shapely distance"
+    },
+    "timings_sec": {
+      "extract_unique_geohashes": 5.2,
+      "shapely_spatial_join": 0.26,
+      "spark_broadcast_join_10_24M": 5.39
+    },
+    "by_side": [
+      {
+        "SIDE": "Avrupa",
+        "geohashes": 1514,
+        "rows": 6298969,
+        "avg_speed": 57.32,
+        "avg_vehicles": 98.93
+      },
+      {
+        "SIDE": "Anadolu",
+        "geohashes": 901,
+        "rows": 3749072,
+        "avg_speed": 55.12,
+        "avg_vehicles": 121.14
+      },
+      {
+        "SIDE": "Il Disi",
+        "geohashes": 47,
+        "rows": 192499,
+        "avg_speed": 67.26,
+        "avg_vehicles": 89.82
+      }
+    ],
+    "slowest_10_districts": [
+      {
+        "DISTRICT": "Gaziosmanpaşa",
+        "SIDE": "Avrupa",
+        "geohashes": 18,
+        "rows": 77326,
+        "avg_speed": 26.61,
+        "avg_vehicles": 130.49
+      },
+      {
+        "DISTRICT": "Güngören",
+        "SIDE": "Avrupa",
+        "geohashes": 12,
+        "rows": 51540,
+        "avg_speed": 27.24,
+        "avg_vehicles": 113.1
+      },
+      {
+        "DISTRICT": "Şişli",
+        "SIDE": "Avrupa",
+        "geohashes": 20,
+        "rows": 85916,
+        "avg_speed": 30.16,
+        "avg_vehicles": 168.13
+      },
+      {
+        "DISTRICT": "Kadıköy",
+        "SIDE": "Anadolu",
+        "geohashes": 51,
+        "rows": 218143,
+        "avg_speed": 30.7,
+        "avg_vehicles": 99.37
+      },
+      {
+        "DISTRICT": "Beyoğlu",
+        "SIDE": "Avrupa",
+        "geohashes": 20,
+        "rows": 85912,
+        "avg_speed": 31.82,
+        "avg_vehicles": 132.11
+      },
+      {
+        "DISTRICT": "Bahçelievler",
+        "SIDE": "Avrupa",
+        "geohashes": 31,
+        "rows": 133181,
+        "avg_speed": 31.95,
+        "avg_vehicles": 183.58
+      },
+      {
+        "DISTRICT": "Üsküdar",
+        "SIDE": "Anadolu",
+        "geohashes": 72,
+        "rows": 301296,
+        "avg_speed": 32.73,
+        "avg_vehicles": 75.91
+      },
+      {
+        "DISTRICT": "Bağcılar",
+        "SIDE": "Avrupa",
+        "geohashes": 43,
+        "rows": 184715,
+        "avg_speed": 32.74,
+        "avg_vehicles": 199.48
+      },
+      {
+        "DISTRICT": "Küçükçekmece",
+        "SIDE": "Avrupa",
+        "geohashes": 65,
+        "rows": 276062,
+        "avg_speed": 34.26,
+        "avg_vehicles": 94.94
+      },
+      {
+        "DISTRICT": "Fatih",
+        "SIDE": "Avrupa",
+        "geohashes": 36,
+        "rows": 154529,
+        "avg_speed": 34.3,
+        "avg_vehicles": 84.65
+      }
+    ],
+    "fastest_5_districts": [
+      {
+        "DISTRICT": "Büyükçekmece",
+        "SIDE": "Avrupa",
+        "geohashes": 87,
+        "rows": 362592,
+        "avg_speed": 70.81,
+        "avg_vehicles": 90.29
+      },
+      {
+        "DISTRICT": "Şile",
+        "SIDE": "Anadolu",
+        "geohashes": 53,
+        "rows": 201072,
+        "avg_speed": 78.07,
+        "avg_vehicles": 16.4
+      },
+      {
+        "DISTRICT": "Silivri",
+        "SIDE": "Avrupa",
+        "geohashes": 241,
+        "rows": 990962,
+        "avg_speed": 80.99,
+        "avg_vehicles": 40.84
+      },
+      {
+        "DISTRICT": "Çekmeköy",
+        "SIDE": "Anadolu",
+        "geohashes": 89,
+        "rows": 368595,
+        "avg_speed": 81.52,
+        "avg_vehicles": 94.73
+      },
+      {
+        "DISTRICT": "Çatalca",
+        "SIDE": "Avrupa",
+        "geohashes": 116,
+        "rows": 475834,
+        "avg_speed": 81.93,
+        "avg_vehicles": 43.05
+      }
+    ],
+    "busiest_10_districts_by_vehicles": [
+      {
+        "DISTRICT": "Sultanbeyli",
+        "SIDE": "Anadolu",
+        "geohashes": 17,
+        "rows": 68806,
+        "avg_speed": 56.14,
+        "avg_vehicles": 238.66
+      },
+      {
+        "DISTRICT": "Bağcılar",
+        "SIDE": "Avrupa",
+        "geohashes": 43,
+        "rows": 184715,
+        "avg_speed": 32.74,
+        "avg_vehicles": 199.48
+      },
+      {
+        "DISTRICT": "Bayrampaşa",
+        "SIDE": "Avrupa",
+        "geohashes": 17,
+        "rows": 73029,
+        "avg_speed": 38.74,
+        "avg_vehicles": 185.45
+      },
+      {
+        "DISTRICT": "Bahçelievler",
+        "SIDE": "Avrupa",
+        "geohashes": 31,
+        "rows": 133181,
+        "avg_speed": 31.95,
+        "avg_vehicles": 183.58
+      },
+      {
+        "DISTRICT": "Esenyurt",
+        "SIDE": "Avrupa",
+        "geohashes": 43,
+        "rows": 184707,
+        "avg_speed": 52.68,
+        "avg_vehicles": 181.43
+      },
+      {
+        "DISTRICT": "Sancaktepe",
+        "SIDE": "Anadolu",
+        "geohashes": 50,
+        "rows": 209816,
+        "avg_speed": 52.87,
+        "avg_vehicles": 175.7
+      },
+      {
+        "DISTRICT": "Kağıthane",
+        "SIDE": "Avrupa",
+        "geohashes": 24,
+        "rows": 103099,
+        "avg_speed": 36.56,
+        "avg_vehicles": 172.38
+      },
+      {
+        "DISTRICT": "Pendik",
+        "SIDE": "Anadolu",
+        "geohashes": 98,
+        "rows": 413913,
+        "avg_speed": 61.25,
+        "avg_vehicles": 169.49
+      },
+      {
+        "DISTRICT": "Avcılar",
+        "SIDE": "Avrupa",
+        "geohashes": 43,
+        "rows": 180842,
+        "avg_speed": 38.93,
+        "avg_vehicles": 168.27
+      },
+      {
+        "DISTRICT": "Şişli",
+        "SIDE": "Avrupa",
+        "geohashes": 20,
+        "rows": 85916,
+        "avg_speed": 30.16,
+        "avg_vehicles": 168.13
+      }
+    ]
+  },
+  "step5": {
+    "spark_eda_agg_sec": 24.36,
+    "plotting_8_figs_sec": 5.07,
+    "generated_figures": [
+      "report\\figures\\01_eda_csv_vs_parquet.png",
+      "report\\figures\\02_eda_monthly_volume_hours.png",
+      "report\\figures\\03_eda_hourly_weekday_vs_weekend.png",
+      "report\\figures\\04_eda_dow_hour_heatmap.png",
+      "report\\figures\\05_eda_season_timeslot.png",
+      "report\\figures\\06_eda_istanbul_spatial_map.png",
+      "report\\figures\\07_eda_top15_districts.png",
+      "report\\figures\\08_eda_fundamental_diagram.png"
+    ],
+    "weekday_peak_highlights": {
+      "slowest_hour": {
+        "hour": 18,
+        "avg_speed": 52.1,
+        "avg_vehicles": 159.59
+      },
+      "busiest_hour": {
+        "hour": 7,
+        "avg_speed": 56.96,
+        "avg_vehicles": 178.41
+      }
+    },
+    "fundamental_diagram_bins": [
+      {
+        "bin_id": 1,
+        "veh_bin": "1-10",
+        "rows": 1448713,
+        "avg_speed": 58.98,
+        "p25_speed": 37,
+        "p75_speed": 80
+      },
+      {
+        "bin_id": 2,
+        "veh_bin": "11-25",
+        "rows": 1534833,
+        "avg_speed": 57.09,
+        "p25_speed": 34,
+        "p75_speed": 80
+      },
+      {
+        "bin_id": 3,
+        "veh_bin": "26-50",
+        "rows": 1716405,
+        "avg_speed": 56.26,
+        "p25_speed": 32,
+        "p75_speed": 81
+      },
+      {
+        "bin_id": 4,
+        "veh_bin": "51-100",
+        "rows": 2055053,
+        "avg_speed": 54.91,
+        "p25_speed": 29,
+        "p75_speed": 80
+      },
+      {
+        "bin_id": 5,
+        "veh_bin": "101-150",
+        "rows": 1155430,
+        "avg_speed": 55.98,
+        "p25_speed": 29,
+        "p75_speed": 83
+      },
+      {
+        "bin_id": 6,
+        "veh_bin": "151-200",
+        "rows": 683988,
+        "avg_speed": 58.66,
+        "p25_speed": 33,
+        "p75_speed": 85
+      },
+      {
+        "bin_id": 7,
+        "veh_bin": "201-300",
+        "rows": 812640,
+        "avg_speed": 60.42,
+        "p25_speed": 39,
+        "p75_speed": 84
+      },
+      {
+        "bin_id": 8,
+        "veh_bin": "301-450",
+        "rows": 493988,
+        "avg_speed": 57.12,
+        "p25_speed": 39,
+        "p75_speed": 74
+      },
+      {
+        "bin_id": 9,
+        "veh_bin": "450+",
+        "rows": 339490,
+        "avg_speed": 47.28,
+        "p25_speed": 34,
+        "p75_speed": 58
+      }
+    ]
+  },
+  "hourly_weekday": [
+    {
+      "hour": 0,
+      "avg_speed": 58.99,
+      "avg_vehicles": 69.0
+    },
+    {
+      "hour": 1,
+      "avg_speed": 59.8,
+      "avg_vehicles": 45.2
+    },
+    {
+      "hour": 2,
+      "avg_speed": 60.02,
+      "avg_vehicles": 32.8
+    },
+    {
+      "hour": 3,
+      "avg_speed": 60.68,
+      "avg_vehicles": 29.6
+    },
+    {
+      "hour": 4,
+      "avg_speed": 60.85,
+      "avg_vehicles": 35.3
+    },
+    {
+      "hour": 5,
+      "avg_speed": 59.75,
+      "avg_vehicles": 72.1
+    },
+    {
+      "hour": 6,
+      "avg_speed": 59.28,
+      "avg_vehicles": 161.5
+    },
+    {
+      "hour": 7,
+      "avg_speed": 56.96,
+      "avg_vehicles": 178.4
+    },
+    {
+      "hour": 8,
+      "avg_speed": 54.89,
+      "avg_vehicles": 152.4
+    },
+    {
+      "hour": 9,
+      "avg_speed": 54.64,
+      "avg_vehicles": 146.8
+    },
+    {
+      "hour": 10,
+      "avg_speed": 54.47,
+      "avg_vehicles": 144.3
+    },
+    {
+      "hour": 11,
+      "avg_speed": 54.28,
+      "avg_vehicles": 142.1
+    },
+    {
+      "hour": 12,
+      "avg_speed": 54.22,
+      "avg_vehicles": 143.3
+    },
+    {
+      "hour": 13,
+      "avg_speed": 54.3,
+      "avg_vehicles": 139.9
+    },
+    {
+      "hour": 14,
+      "avg_speed": 53.64,
+      "avg_vehicles": 140.6
+    },
+    {
+      "hour": 15,
+      "avg_speed": 53.35,
+      "avg_vehicles": 142.9
+    },
+    {
+      "hour": 16,
+      "avg_speed": 53.4,
+      "avg_vehicles": 144.9
+    },
+    {
+      "hour": 17,
+      "avg_speed": 53.02,
+      "avg_vehicles": 159.0
+    },
+    {
+      "hour": 18,
+      "avg_speed": 52.1,
+      "avg_vehicles": 159.6
+    },
+    {
+      "hour": 19,
+      "avg_speed": 53.65,
+      "avg_vehicles": 145.8
+    },
+    {
+      "hour": 20,
+      "avg_speed": 55.7,
+      "avg_vehicles": 116.0
+    },
+    {
+      "hour": 21,
+      "avg_speed": 56.39,
+      "avg_vehicles": 101.7
+    },
+    {
+      "hour": 22,
+      "avg_speed": 56.82,
+      "avg_vehicles": 91.8
+    },
+    {
+      "hour": 23,
+      "avg_speed": 57.99,
+      "avg_vehicles": 86.4
+    }
+  ],
+  "hourly_weekend": [
+    {
+      "hour": 0,
+      "avg_speed": 58.46,
+      "avg_vehicles": 74.5
+    },
+    {
+      "hour": 1,
+      "avg_speed": 60.08,
+      "avg_vehicles": 50.7
+    },
+    {
+      "hour": 2,
+      "avg_speed": 60.86,
+      "avg_vehicles": 34.5
+    },
+    {
+      "hour": 3,
+      "avg_speed": 61.38,
+      "avg_vehicles": 29.0
+    },
+    {
+      "hour": 4,
+      "avg_speed": 61.4,
+      "avg_vehicles": 30.7
+    },
+    {
+      "hour": 5,
+      "avg_speed": 60.67,
+      "avg_vehicles": 48.9
+    },
+    {
+      "hour": 6,
+      "avg_speed": 60.72,
+      "avg_vehicles": 73.1
+    },
+    {
+      "hour": 7,
+      "avg_speed": 60.44,
+      "avg_vehicles": 99.2
+    },
+    {
+      "hour": 8,
+      "avg_speed": 59.67,
+      "avg_vehicles": 100.3
+    },
+    {
+      "hour": 9,
+      "avg_speed": 58.49,
+      "avg_vehicles": 96.8
+    },
+    {
+      "hour": 10,
+      "avg_speed": 57.8,
+      "avg_vehicles": 98.3
+    },
+    {
+      "hour": 11,
+      "avg_speed": 57.23,
+      "avg_vehicles": 98.5
+    },
+    {
+      "hour": 12,
+      "avg_speed": 56.6,
+      "avg_vehicles": 104.3
+    },
+    {
+      "hour": 13,
+      "avg_speed": 55.78,
+      "avg_vehicles": 109.2
+    },
+    {
+      "hour": 14,
+      "avg_speed": 55.33,
+      "avg_vehicles": 109.1
+    },
+    {
+      "hour": 15,
+      "avg_speed": 55.29,
+      "avg_vehicles": 110.9
+    },
+    {
+      "hour": 16,
+      "avg_speed": 55.66,
+      "avg_vehicles": 108.6
+    },
+    {
+      "hour": 17,
+      "avg_speed": 55.88,
+      "avg_vehicles": 103.3
+    },
+    {
+      "hour": 18,
+      "avg_speed": 55.72,
+      "avg_vehicles": 99.7
+    },
+    {
+      "hour": 19,
+      "avg_speed": 56.01,
+      "avg_vehicles": 91.6
+    },
+    {
+      "hour": 20,
+      "avg_speed": 56.6,
+      "avg_vehicles": 83.6
+    },
+    {
+      "hour": 21,
+      "avg_speed": 56.48,
+      "avg_vehicles": 83.3
+    },
+    {
+      "hour": 22,
+      "avg_speed": 56.72,
+      "avg_vehicles": 80.5
+    },
+    {
+      "hour": 23,
+      "avg_speed": 57.7,
+      "avg_vehicles": 80.3
+    }
+  ]
+}

@@ -1,10 +1,15 @@
-// KALIP: kendi ekibinin bilgisini buraya yaz. Ad ve numara boşken "Öğrenci N" görünür.
+// Proje 9 — Şehir Trafik ve GPS Büyük Veri Analizi ekip listesi
 export const MEMBERS = [
-  { name: '', no: '' }, // Öğrenci 1
-  { name: '', no: '' }, // Öğrenci 2
-  { name: '', no: '' }, // Öğrenci 3
-  { name: '', no: '' }, // Öğrenci 4
-  { name: '', no: '' }, // Öğrenci 5
+  { name: 'Sertaç Kahraman', no: '233311083' }, // Öğrenci 1
+  { name: 'Sertaç Kahraman', no: '233311083' }, // Öğrenci 2
+  { name: 'Buğra Can Salar', no: '223311146' }, // Öğrenci 3
+  { name: 'Hamza Başkan', no: '233311134' },    // Öğrenci 4
+  { name: 'Ahmet Çalışıcı', no: '233311042' },  // Öğrenci 5
 ]
 
-export const STUDENTS = MEMBERS.map((m, i) => ({ n: i + 1, role: `Öğrenci ${i + 1}`, name: m.name || `Öğrenci ${i + 1}`, no: m.no }))
+export const STUDENTS = MEMBERS.map((m, i) => ({
+  n: i + 1,
+  role: `Öğrenci ${i + 1}`,
+  name: m.name || `Öğrenci ${i + 1}`,
+  no: m.no,
+}))
