@@ -24,7 +24,7 @@ Bu dosya, **Proje 9: Şehir Trafik ve GPS Büyük Veri Analizi** kapsamında ver
 * Ham veriler sıkıştırılmadan ve birleştirilmeden `data/raw/YYYY-MM_ibb_trafik.csv` şeklinde **6 ayrı dosya** olarak tutulmuştur.
 * **Gerekçeler:**
   1. Spark klasördeki tüm dosyaları paralel okur (`spark.read.csv("data/raw/*.csv", header=True, quote='"')`).
-  2. Öğrenci 5'in **1 / 2 / 4 / 6 ay** hacim benchmark'ı veriyi yeniden bölmeden doğrudan çalıştırılabilir.
+  2. Öğrenci 5'in hacim benchmark'ı için ay bazlı alt kümeler veriyi yeniden bölmeden seçilebilir (gerçekleşen ölçek **1 ay / 3 ay / tüm veri**: Adım 21).
   3. **CSV → Parquet** dönüşümü ve boyut/hız kazanımı sunumda ayrı bir mimari aşama olarak gösterilecektir.
 
 ---
@@ -77,7 +77,7 @@ Script: `src/01_prep_eda/01_csv_to_parquet.py` | Ham metrik JSON: `report/01_ste
 | **Kolon Bazlı Agregasyon (`groupBy GEOHASH`)** | 3,15 sn | 1,21 sn | **2,60×** | Columnar pruning (sadece 3 sütun okunur) |
 | **Tek Ay Filtresi (`2024-11`, 1,71 M satır)** | 2,09 sn | **0,18 sn** | **11,61×** | Partition pruning (`year_month=2024-11`) |
 
-> **Ölçüm koşulları:** Her sorgu **tek kez** ölçülmüştür ve CSV dosyaları Parquet yazımı için hemen önce okunduğundan işletim sistemi önbelleğinde **sıcaktır**. Bu yüzden CSV süreleri iyimser, hızlanma oranları ise temkinli (alt sınır) okunmalıdır; diskten soğuk okumada CSV'nin farkı daha büyük çıkması beklenir. Soğuk önbellekli ve tekrarlı (ortalama ± sapma) ölçümler Öğrenci 5'in 1 / 2 / 4 / 6 ay benchmark'ında yapılacaktır.
+> **Ölçüm koşulları:** Her sorgu **tek kez** ölçülmüştür ve CSV dosyaları Parquet yazımı için hemen önce okunduğundan işletim sistemi önbelleğinde **sıcaktır**. Bu yüzden CSV süreleri iyimser, hızlanma oranları ise temkinli (alt sınır) okunmalıdır; diskten soğuk okumada CSV'nin farkı daha büyük çıkması beklenir. Tekrarlı (medyan) ölçümler Öğrenci 5'in 1 ay / 3 ay / tüm veri benchmark'ında yapıldı (Adım 21); orada da ısınma turu atıldığı için önbellek sıcaktır.
 
 ### 6 Aylık Özet Tablo (Haziran – Kasım 2024)
 | Ay (`year_month`) | Satır Sayısı | Mevcut Saat / Beklenen Saat | Eksik Saat | Benzersiz Geohash | Ort. Hız (km/s) | Ort. Araç |
