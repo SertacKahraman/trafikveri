@@ -15,16 +15,6 @@ const DAY_TR = {
   7: 'Pazar',
 }
 
-const DAY_SHORT_TR = {
-  1: 'Pzt',
-  2: 'Sal',
-  3: 'Çar',
-  4: 'Per',
-  5: 'Cum',
-  6: 'Cmt',
-  7: 'Paz',
-}
-
 const DAY_NAME_FIX = {
   Sali: 'Salı',
   Carsamba: 'Çarşamba',
@@ -217,7 +207,7 @@ function KapakOzet() {
 
       <p className="mt-4 max-w-5xl rounded-2xl border-l-4 border-taxi bg-night-850 px-6 py-4 text-lg leading-relaxed">
         Kısmi kesinti yaşanan 9 saat hariç tutulan <strong>{fmt(meta.analyzed_rows)} satır</strong> temiz İstanbul trafik verisi üzerinde,{' '}
-        <strong>PySpark</strong> ile 7×24 trafik örüntülerini, ilçe ve yaka darboğazlarını, 7 günlük anomali trendini ve pik saat koridor yayılımını çıkardık.
+        <strong>PySpark</strong> ile günlük ve saatlik yoğunluk profilini, ilçe ve yaka darboğazlarını, 7 günlük anomali trendini ve pik saat koridor yayılımını çıkardık.
       </p>
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -232,7 +222,7 @@ function KapakOzet() {
 
       <div className="mt-6 grid gap-4 lg:grid-cols-3">
         <Kart baslik="1 · Zamansal & Bölgesel Özetler">
-          7×24 gün–saat matrisi, 38 ilçe, Avrupa/Anadolu yakaları, hafta sonu, resmi tatil ve okul dönemi karşılaştırmaları.
+          Günlük ve saatlik profil, 38 ilçe, Avrupa/Anadolu yakaları, hafta sonu, resmi tatil ve okul dönemi karşılaştırmaları.
         </Kart>
         <Kart baslik="2 · Darboğaz Tespiti">
           Her bölgenin gece boş yol hızına göre gündüz ne kadar yavaşladığı ölçülerek sabah ve akşam pik darboğazları sıralandı.
@@ -252,7 +242,7 @@ const FLOW_STEPS = [
   ['1 · Parquet Okuma', 'Aylık bölümlenmiş sıkıştırılmış dosyadan yalnız gereken sütunlar okunur', '122,3 MB · 6 ay'],
   ['2 · Kısmi Kesinti Filtresi', 'Veri akışının yarım kaldığı 9 saat (16.160 satır) analiz dışı bırakılır', '10.031.881 satır'],
   ['3 · PySpark Paralel Gruplama', '10 milyon+ satır tüm işlemci çekirdeklerinde paralel olarak özetlenir', 'Çok çekirdekli'],
-  ['4 · Özet Sonuçlar', '7×24 matris, 38 ilçe, yaka, tatil ve darboğaz tabloları üretilir', '16,1 sn analiz'],
+  ['4 · Özet Sonuçlar', 'Günlük ve saatlik profil, 38 ilçe, yaka, tatil ve darboğaz tabloları üretilir', '16,1 sn analiz'],
 ]
 
 function PySparkMimari() {
@@ -317,7 +307,7 @@ function PySparkMimari() {
       <div className="mt-5 rounded-2xl border-l-4 border-taxi bg-night-850 px-6 py-4">
         <div className="text-xs font-extrabold tracking-[0.06em] text-taxi-ink">Neden PySpark?</div>
         <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">
-          10 milyon satır üzerinde 12 farklı özet tablo (7×24 matris, 38 ilçe, yaka, tatil, okul ve 2.415 bölge hücresi) tek oturumda yalnızca{' '}
+          10 milyon satır üzerinde 12 farklı özet tablo (günlük ve saatlik profil, 38 ilçe, yaka, tatil, okul ve 2.415 bölge hücresi) tek oturumda yalnızca{' '}
           <strong className="text-ink">16,1 saniyede</strong> hesaplandı. Her işlemci çekirdeği kendi veri parçasını önce yerinde özetlediği için hem bellek taşması yaşanmaz hem de veri yıllarca büyüse bile aynı kod değişmeden ölçeklenir.
         </p>
       </div>
@@ -326,60 +316,43 @@ function PySparkMimari() {
 }
 
 /* =========================================================================
-   SLAYT 3 (Slide 2): PARAMETRELİ 7×24 GÜN × SAAT ISI HARİTASI
+   SLAYT 3 (Slide 2): GÜNLÜK VE SAATLİK YOĞUNLUK PROFİLİ (Zaman Dilimi Analizi)
    ========================================================================= */
-function heatColor(val, min, max, mode) {
-  const t = Math.max(0, Math.min(1, (val - min) / (max - min || 1)))
-  if (mode === 'speed') {
-    if (t < 0.5) {
-      const u = t * 2
-      const r = Math.round(185 + (245 - 185) * u)
-      const g = Math.round(28 + (158 - 28) * u)
-      const b = Math.round(28 + (11 - 28) * u)
-      return { bg: `rgb(${r},${g},${b})`, darkText: u > 0.65 }
-    }
-    const u = (t - 0.5) * 2
-    const r = Math.round(245 + (22 - 245) * u)
-    const g = Math.round(158 + (163 - 158) * u)
-    const b = Math.round(11 + (74 - 11) * u)
-    return { bg: `rgb(${r},${g},${b})`, darkText: u < 0.55 }
-  }
-  if (t < 0.5) {
-    const u = t * 2
-    const r = Math.round(254 + (251 - 254) * u)
-    const g = Math.round(243 + (146 - 243) * u)
-    const b = Math.round(199 + (60 - 199) * u)
-    return { bg: `rgb(${r},${g},${b})`, darkText: true }
-  }
-  const u = (t - 0.5) * 2
-  const r = Math.round(251 + (153 - 251) * u)
-  const g = Math.round(146 + (27 - 146) * u)
-  const b = Math.round(60 + (27 - 60) * u)
-  return { bg: `rgb(${r},${g},${b})`, darkText: u < 0.3 }
-}
-
-function IsiHaritasi7x24() {
-  const [metric, setMetric] = useState('speed')
-  const matrix = d.day_hour_matrix
+function ZamanDilimiAnalizi() {
+  const [metric, setMetric] = useState('speed') // 'speed' | 'veh'
+  const [hoverHour, setHoverHour] = useState(18)
   const { slowest_cell, busiest_cell, fastest_cell } = d.highlights
 
-  const lookup = {}
-  for (const r of matrix) lookup[`${r.d}-${r.h}`] = r
+  const wk = d.congestion_by_hour_weekend.filter((r) => !r.is_weekend)
+  const we = d.congestion_by_hour_weekend.filter((r) => r.is_weekend)
 
-  const defaultKey = metric === 'speed' ? `${slowest_cell.day_of_week}-${slowest_cell.hour}` : `${busiest_cell.day_of_week}-${busiest_cell.hour}`
-  const [hoverKey, setHoverKey] = useState(null)
-  const active = lookup[hoverKey || defaultKey] || matrix[0]
+  // Haftanın 7 günü özeti (day_hour_matrix üzerinden gün bazlı ortalama)
+  const dailySummary = [1, 2, 3, 4, 5, 6, 7].map((dayNum) => {
+    const cells = d.day_hour_matrix.filter((r) => r.d === dayNum)
+    const avgSpd = cells.reduce((a, c) => a + c.s, 0) / (cells.length || 1)
+    const avgVeh = cells.reduce((a, c) => a + c.v, 0) / (cells.length || 1)
+    return { d: dayNum, label: DAY_TR[dayNum], avg_speed: avgSpd, avg_vehicles: avgVeh }
+  })
 
-  const vals = matrix.map((r) => (metric === 'speed' ? r.s : r.v))
-  const minV = Math.min(...vals)
-  const maxV = Math.max(...vals)
+  const key = metric === 'speed' ? 'avg_speed' : 'avg_vehicles'
+  const actWk = wk.find((r) => r.hour === hoverHour) || wk[18]
+  const actWe = we.find((r) => r.hour === hoverHour) || we[18]
+
+  const W = 740, H = 270, PL = 48, PR = 20, PT = 18, PB = 32
+  const allVals = [...wk, ...we].map((r) => r[key])
+  const minV = metric === 'speed' ? Math.floor(Math.min(...allVals) - 2) : 0
+  const maxV = metric === 'speed' ? Math.ceil(Math.max(...allVals) + 2) : Math.ceil(Math.max(...allVals) * 1.1)
+  const xOf = (h) => PL + (h / 23) * (W - PL - PR)
+  const yOf = (v) => H - PB - ((v - minV) / (maxV - minV || 1)) * (H - PT - PB)
+  const pathOf = (arr) =>
+    arr.map((r, i) => `${i === 0 ? 'M' : 'L'}${xOf(r.hour).toFixed(1)},${yOf(r[key]).toFixed(1)}`).join(' ')
 
   const tabControl = (
     <Tabs
       value={metric}
       onChange={(v) => {
         setMetric(v)
-        setHoverKey(null)
+        setHoverHour(v === 'speed' ? 18 : 7)
       }}
       options={[
         ['speed', 'Ortalama Hız (km/s)'],
@@ -390,98 +363,129 @@ function IsiHaritasi7x24() {
 
   return (
     <article>
-      <div className="text-xs font-bold tracking-[0.18em] text-taxi-ink">7×24 ZAMANSAL ÖRÜNTÜ</div>
+      <div className="text-xs font-bold tracking-[0.18em] text-taxi-ink">ZAMAN DİLİMİ ANALİZİ</div>
       <div className="mt-1 flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-3xl font-extrabold">Parametreli 7×24 Gün × Saat Isı Haritası</h2>
+        <h2 className="text-3xl font-extrabold">Günlük ve Saatlik Yoğunluk Profili</h2>
         {tabControl}
       </div>
 
-      <div className="mt-4">
+      <div className="mt-4 grid gap-5 lg:grid-cols-[1.45fr_1fr]">
         <ZoomableCard
-          title={metric === 'speed' ? 'Gün × Saat Ortalama Hız (km/s)' : 'Gün × Saat Ortalama Araç Yoğunluğu (Araç / Hücre)'}
-          subtitle="Hücrelerin üzerine gelerek detaylı saatlik değerleri inceleyin"
+          title={
+            metric === 'speed'
+              ? '24 Saatlik Ortalama Hız Profili (Hafta İçi vs. Hafta Sonu)'
+              : '24 Saatlik Araç Yoğunluğu Profili (Hafta İçi vs. Hafta Sonu)'
+          }
+          subtitle="Saat noktalarının üzerine gelin · Sabah (06–09) ve Akşam (16–20) pik dilimleri vurgulu"
           modalRight={tabControl}
         >
-          <div className="mb-3 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-night-700 bg-night-800/60 px-4 py-2 text-xs">
-            <div className="flex flex-wrap items-center gap-4">
-              <span className="font-extrabold text-taxi-ink">
-                {DAY_TR[active.d]} · {String(active.h).padStart(2, '0')}:00
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div className="flex items-center gap-4">
+              <span className="flex items-center gap-1.5 font-semibold">
+                <i className={`inline-block h-2.5 w-5 rounded ${metric === 'speed' ? 'bg-taxi' : 'bg-danger'}`} />
+                Hafta İçi
               </span>
-              <span className="num">
-                Ort. Hız: <strong className="text-ink">{fmt(active.s, 2)} km/s</strong>
-              </span>
-              <span className="num">
-                Ort. Araç: <strong className="text-ink">{fmt(active.v, 1)} / hücre</strong>
-              </span>
-              <span className="num text-ink-muted">
-                6 Aylık Toplam: <strong className="text-ink">{fmt(active.t / 1e6, 2)}M araç</strong>
+              <span className="flex items-center gap-1.5 font-semibold text-ink-muted">
+                <i className="inline-block h-0.5 w-5 border-t-2 border-dashed border-signal" />
+                Hafta Sonu
               </span>
             </div>
-            <div className="flex items-center gap-2 text-[0.7rem] text-ink-muted">
-              <span>{metric === 'speed' ? 'Yavaş' : 'Az'}</span>
-              <span
-                className="inline-block h-2.5 w-20 rounded-full"
-                style={{
-                  background:
-                    metric === 'speed'
-                      ? 'linear-gradient(90deg, rgb(185,28,28), rgb(245,158,11), rgb(22,163,74))'
-                      : 'linear-gradient(90deg, rgb(254,243,199), rgb(251,146,60), rgb(153,27,27))',
-                }}
-              />
-              <span>{metric === 'speed' ? 'Akıcı' : 'Yoğun'}</span>
-            </div>
+            <span className="rounded-lg bg-night-800 px-2.5 py-1 font-semibold num">
+              {String(hoverHour).padStart(2, '0')}:00 → H.İçi{' '}
+              <strong className={metric === 'speed' ? 'text-taxi-ink' : 'text-danger'}>
+                {metric === 'speed' ? `${fmt(actWk.avg_speed, 2)} km/s` : `${fmt(actWk.avg_vehicles, 1)} araç`}
+              </strong>{' '}
+              · H.Sonu{' '}
+              <strong className="text-signal">
+                {metric === 'speed' ? `${fmt(actWe.avg_speed, 2)} km/s` : `${fmt(actWe.avg_vehicles, 1)} araç`}
+              </strong>
+            </span>
           </div>
 
-          <div className="overflow-x-auto">
-            <div className="min-w-[820px]">
-              <div className="mb-1 grid grid-cols-[68px_repeat(24,minmax(0,1fr))] gap-1 text-center text-[0.68rem] font-bold text-ink-faint num">
-                <div className="text-left">Gün / Saat</div>
-                {Array.from({ length: 24 }, (_, h) => (
-                  <div key={h}>{String(h).padStart(2, '0')}</div>
-                ))}
-              </div>
-              <div className="grid gap-1">
-                {[1, 2, 3, 4, 5, 6, 7].map((dayNum) => (
-                  <div key={dayNum} className="grid grid-cols-[68px_repeat(24,minmax(0,1fr))] items-center gap-1">
-                    <div className="text-xs font-bold text-ink">{DAY_SHORT_TR[dayNum]}</div>
-                    {Array.from({ length: 24 }, (_, h) => {
-                      const key = `${dayNum}-${h}`
-                      const cell = lookup[key]
-                      const val = metric === 'speed' ? cell.s : cell.v
-                      const { bg, darkText } = heatColor(val, minV, maxV, metric)
-                      const isSlowest = dayNum === slowest_cell.day_of_week && h === slowest_cell.hour
-                      const isBusiest = dayNum === busiest_cell.day_of_week && h === busiest_cell.hour
-                      const isHovered = (hoverKey || defaultKey) === key
-                      return (
-                        <button
-                          key={key}
-                          type="button"
-                          onMouseEnter={() => setHoverKey(key)}
-                          onFocus={() => setHoverKey(key)}
-                          style={{ backgroundColor: bg, color: darkText ? '#090d16' : '#ffffff' }}
-                          className={`flex h-9 items-center justify-center rounded-md text-[0.66rem] font-bold transition num ${
-                            isHovered
-                              ? 'z-10 scale-110 ring-2 ring-ink shadow-md'
-                              : isSlowest || isBusiest
-                                ? 'ring-2 ring-ink/80'
-                                : 'hover:scale-105'
-                          }`}
-                          title={`${DAY_TR[dayNum]} ${String(h).padStart(2, '0')}:00 · ${fmt(cell.s, 2)} km/s · ${fmt(cell.v, 1)} araç`}
-                        >
-                          {metric === 'speed' ? fmt(val, 0) : Math.round(val)}
-                        </button>
-                      )
-                    })}
+          <svg viewBox={`0 0 ${W} ${H}`} className="w-full overflow-visible">
+            <rect x={xOf(6)} y={PT} width={xOf(9) - xOf(6)} height={H - PT - PB} fill="var(--color-warn)" opacity="0.12" rx="4" />
+            <rect x={xOf(16)} y={PT} width={xOf(20) - xOf(16)} height={H - PT - PB} fill="var(--color-danger)" opacity="0.12" rx="4" />
+            {[0, 0.25, 0.5, 0.75, 1].map((t) => {
+              const v = minV + t * (maxV - minV)
+              const y = yOf(v)
+              return (
+                <g key={t}>
+                  <line x1={PL} y1={y} x2={W - PR} y2={y} stroke="var(--color-night-700)" strokeDasharray="3 3" />
+                  <text x={PL - 7} y={y + 4} textAnchor="end" fontSize="11" fill="var(--color-ink-faint)">
+                    {metric === 'speed' ? fmt(v, 0) : Math.round(v)}
+                  </text>
+                </g>
+              )
+            })}
+            {[0, 3, 6, 9, 12, 15, 18, 21, 23].map((h) => (
+              <text key={h} x={xOf(h)} y={H - 8} textAnchor="middle" fontSize="11" fill="var(--color-ink-faint)">
+                {String(h).padStart(2, '0')}:00
+              </text>
+            ))}
+            <path d={pathOf(we)} fill="none" stroke="var(--color-signal)" strokeWidth="2.8" strokeDasharray="6 4" />
+            <path
+              d={pathOf(wk)}
+              fill="none"
+              stroke={metric === 'speed' ? 'var(--color-taxi)' : 'var(--color-danger)'}
+              strokeWidth="3.4"
+            />
+            {wk.map((r) => (
+              <g key={r.hour} onMouseEnter={() => setHoverHour(r.hour)} className="cursor-pointer">
+                <rect x={xOf(r.hour) - 13} y={PT} width={26} height={H - PT - PB} fill="transparent" />
+                <circle
+                  cx={xOf(r.hour)}
+                  cy={yOf(r[key])}
+                  r={r.hour === hoverHour ? 6 : r.hour === 7 || r.hour === 18 ? 4.4 : 2.8}
+                  fill={r.hour === 18 ? 'var(--color-danger)' : r.hour === 7 ? 'var(--color-warn)' : metric === 'speed' ? 'var(--color-taxi)' : 'var(--color-danger)'}
+                  stroke={r.hour === hoverHour ? 'var(--color-ink)' : 'none'}
+                  strokeWidth="1.6"
+                />
+              </g>
+            ))}
+          </svg>
+        </ZoomableCard>
+
+        <ZoomableCard
+          title="Haftanın 7 Günü Özeti"
+          subtitle={metric === 'speed' ? 'Günlük ortalama hız (km/s)' : 'Günlük ort. araç sayısı / hücre'}
+          modalRight={tabControl}
+        >
+          <div className="grid gap-3 pt-1">
+            {dailySummary.map((r) => {
+              const val = r[key]
+              const pct =
+                metric === 'speed'
+                  ? ((val - 52) / (61 - 52)) * 100
+                  : (val / 130) * 100
+              const isBusyDay = r.d === 4 || r.d === 5
+              const isSunday = r.d === 7
+              return (
+                <div key={r.d} className="grid grid-cols-[105px_1fr_102px] items-center gap-3 text-xs">
+                  <span className="font-bold text-ink">{r.label}</span>
+                  <div className="h-6 overflow-hidden rounded-lg bg-night-800">
+                    <div
+                      className={`h-full rounded-lg transition-[width] duration-500 ${
+                        isBusyDay ? 'bg-warn' : isSunday ? 'bg-ok' : 'bg-taxi'
+                      }`}
+                      style={{ width: `${Math.max(14, Math.min(100, pct))}%` }}
+                    />
                   </div>
-                ))}
-              </div>
-            </div>
+                  <span className="text-right font-bold whitespace-nowrap num">
+                    {metric === 'speed' ? `${fmt(r.avg_speed, 2)} km/s` : `${fmt(r.avg_vehicles, 1)} araç`}
+                  </span>
+                </div>
+              )
+            })}
+          </div>
+          <div className="mt-4 border-t border-night-700/60 pt-3 text-xs text-ink-muted">
+            <strong className="text-warn">Perşembe & Cuma</strong> haftanın en yoğun iş günleri;{' '}
+            <strong className="text-ok">Pazar</strong> en sakin ve en akıcı gün.
           </div>
         </ZoomableCard>
       </div>
 
       <div className="mt-4 grid gap-4 lg:grid-cols-3">
-        <Kart baslik="En Yavaş Hücre: Cuma 18:00" ton="text-danger">
+        <Kart baslik="En Yavaş Dilim: Cuma 18:00" ton="text-danger">
           Ortalama hız <strong>{fmt(slowest_cell.avg_speed, 2)} km/s</strong> ile haftanın en düşük noktasında ({fmt(slowest_cell.avg_vehicles, 1)} araç/hücre).
         </Kart>
         <Kart baslik="En Yoğun Akış: Perşembe 07:00" ton="text-warn">
@@ -1416,7 +1420,7 @@ function KoridorVeCanliSorgu() {
 export const SAYFALAR = [
   KapakOzet,
   PySparkMimari,
-  IsiHaritasi7x24,
+  ZamanDilimiAnalizi,
   IlceYakaAnalizi,
   TakvimTatilOkul,
   WindowVeSerbestAkis,

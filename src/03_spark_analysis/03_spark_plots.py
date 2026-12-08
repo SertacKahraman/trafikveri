@@ -5,7 +5,7 @@ Girdiler:
   - report/03_step1_temporal_spatial.json
   - report/03_step2_window_bottleneck.json
 Ciktilar (report/figures/):
-  1. 03_heatmap_day_hour.png
+  1. 03_hourly_daily_profile.png
   2. 03_top10_districts_bottlenecks.png
   3. 03_rolling7d_anomalies.png
   4. 03_side_holiday_school_compare.png
@@ -20,7 +20,6 @@ import matplotlib.dates as mdates
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import seaborn as sns
 
 STEP1_JSON = Path("report/03_step1_temporal_spatial.json")
 STEP2_JSON = Path("report/03_step2_window_bottleneck.json")
@@ -65,67 +64,117 @@ def save_fig(fig, name: str) -> Path:
     return out
 
 
-def plot_1_heatmap_day_hour(m1: dict) -> Path:
-    df = pd.DataFrame(m1["day_hour_matrix"])
-    df["day_label"] = df["day_of_week"].map(DAY_LABELS_TR)
-    day_order = [DAY_LABELS_TR[i] for i in range(1, 8)]
+def plot_1_hourly_daily_profile(m1: dict) -> Path:
+    df_hw = pd.DataFrame(m1["hourly_by_weekend"])
+    wk = df_hw[~df_hw["is_weekend"]].sort_values("hour")
+    we = df_hw[df_hw["is_weekend"]].sort_values("hour")
 
-    piv_spd = df.pivot(index="day_label", columns="hour", values="avg_speed").reindex(day_order)
-    piv_veh = df.pivot(index="day_label", columns="hour", values="avg_vehicles").reindex(day_order)
+    df_dh = pd.DataFrame(m1["day_hour_matrix"])
+    daily = (
+        df_dh.groupby("day_of_week", as_index=False)
+        .agg(avg_speed=("avg_speed", "mean"), avg_vehicles=("avg_vehicles", "mean"))
+        .sort_values("day_of_week")
+    )
+    daily["day_label"] = daily["day_of_week"].map(DAY_LABELS_TR)
+    daily_rev = daily.iloc[::-1]
 
-    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(15.5, 9.2), sharex=True)
+    fig, axes = plt.subplots(2, 2, figsize=(15.8, 8.8), gridspec_kw={"width_ratios": [1.55, 1.0]})
 
-    sns.heatmap(
-        piv_spd,
-        ax=ax1,
-        cmap="RdYlGn",
-        annot=True,
-        fmt=".1f",
-        annot_kws={"size": 7.6},
-        linewidths=0.4,
-        linecolor="#F1F5F9",
-        cbar_kws={"label": "Ortalama Hız (km/s)", "pad": 0.015},
+    # --- Ust Sol: 24 Saatlik Ortalama Hiz ---
+    ax = axes[0, 0]
+    ax.axvspan(6, 9, color="#FEF3C7", alpha=0.65, label="Sabah Pik (06–09)")
+    ax.axvspan(16, 20, color="#FEE2E2", alpha=0.65, label="Akşam Pik (16–20)")
+    ax.plot(wk["hour"], wk["avg_speed"], color="#0F766E", lw=2.6, marker="o", ms=4.5, label="Hafta İçi")
+    ax.plot(we["hour"], we["avg_speed"], color="#D97706", lw=2.2, ls="--", marker="s", ms=3.8, label="Hafta Sonu")
+    min_wk = wk.loc[wk["avg_speed"].idxmin()]
+    ax.annotate(
+        f"En Yavaş: {int(min_wk['hour']):02d}:00\n({min_wk['avg_speed']:.1f} km/s)",
+        xy=(min_wk["hour"], min_wk["avg_speed"]),
+        xytext=(min_wk["hour"] - 4.2, min_wk["avg_speed"] - 1.5),
+        fontsize=8.6,
+        fontweight="bold",
+        color="#B91C1C",
+        arrowprops=dict(arrowstyle="->", color="#B91C1C", lw=1.1),
     )
-    slowest = m1["day_hour_highlights"]["slowest_cell"]
-    slow_day_tr = DAY_LABELS_TR[slowest["day_of_week"]]
-    ax1.set_title(
-        f"7×24 Gün × Saat Ortalama Hız Isı Haritası — En Yavaş: {slow_day_tr} {slowest['hour']:02d}:00 ({slowest['avg_speed']:.2f} km/s)",
-        pad=10,
-    )
-    ax1.set_ylabel("Haftanın Günü")
-    ax1.set_xlabel("")
-    ax1.tick_params(axis="y", rotation=0)
+    ax.set_title("24 Saatlik Ortalama Hız Profili (Hafta İçi vs. Hafta Sonu)", pad=8)
+    ax.set_ylabel("Ortalama Hız (km/s)")
+    ax.set_xticks(range(0, 24, 2))
+    ax.set_xticklabels([f"{h:02d}:00" for h in range(0, 24, 2)])
+    ax.set_ylim(50, 64)
+    ax.grid(True, linestyle="--", alpha=0.35)
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+    ax.legend(loc="lower left", ncol=2, fontsize=8.3, frameon=True, facecolor="white")
 
-    sns.heatmap(
-        piv_veh,
-        ax=ax2,
-        cmap="YlOrRd",
-        annot=True,
-        fmt=".0f",
-        annot_kws={"size": 7.6},
-        linewidths=0.4,
-        linecolor="#F1F5F9",
-        cbar_kws={"label": "Ort. Araç Sayısı / Hücre", "pad": 0.015},
+    # --- Ust Sag: Haftanin 7 Gunu Ortalama Hiz ---
+    ax = axes[0, 1]
+    spd_colors = [
+        "#059669" if d == 7 else ("#DC2626" if d in (4, 5) else "#0F766E")
+        for d in daily_rev["day_of_week"]
+    ]
+    bars = ax.barh(daily_rev["day_label"], daily_rev["avg_speed"], color=spd_colors, height=0.62)
+    ax.set_title("Haftanın 7 Günü — Ortalama Hız", pad=8)
+    ax.set_xlabel("Ortalama Hız (km/s)")
+    ax.set_xlim(50, 62.5)
+    ax.grid(axis="x", linestyle="--", alpha=0.35)
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+    for bar, (_, r) in zip(bars, daily_rev.iterrows()):
+        ax.text(bar.get_width() + 0.18, bar.get_y() + bar.get_height() / 2, f"{r['avg_speed']:.2f} km/s",
+                va="center", fontsize=8.6, fontweight="bold", color="#1E293B")
+
+    # --- Alt Sol: 24 Saatlik Ort. Arac Sayisi ---
+    ax = axes[1, 0]
+    ax.axvspan(6, 9, color="#FEF3C7", alpha=0.65)
+    ax.axvspan(16, 20, color="#FEE2E2", alpha=0.65)
+    ax.plot(wk["hour"], wk["avg_vehicles"], color="#DC2626", lw=2.6, marker="o", ms=4.5, label="Hafta İçi")
+    ax.plot(we["hour"], we["avg_vehicles"], color="#2563EB", lw=2.2, ls="--", marker="s", ms=3.8, label="Hafta Sonu")
+    max_wk = wk.loc[wk["avg_vehicles"].idxmax()]
+    ax.annotate(
+        f"Zirve Akış: {int(max_wk['hour']):02d}:00\n({max_wk['avg_vehicles']:.1f} araç)",
+        xy=(max_wk["hour"], max_wk["avg_vehicles"]),
+        xytext=(max_wk["hour"] + 2.0, max_wk["avg_vehicles"] - 22),
+        fontsize=8.6,
+        fontweight="bold",
+        color="#B91C1C",
+        arrowprops=dict(arrowstyle="->", color="#B91C1C", lw=1.1),
     )
-    busiest = m1["day_hour_highlights"]["busiest_cell"]
-    busy_day_tr = DAY_LABELS_TR[busiest["day_of_week"]]
-    ax2.set_title(
-        f"7×24 Gün × Saat Ortalama Araç Yoğunluğu Isı Haritası — En Yoğun: {busy_day_tr} {busiest['hour']:02d}:00 ({busiest['avg_vehicles']:.1f} araç/hücre)",
-        pad=10,
-    )
-    ax2.set_ylabel("Haftanın Günü")
-    ax2.set_xlabel("Günün Saati (00–23)")
-    ax2.set_xticklabels([f"{h:02d}" for h in range(24)], rotation=0)
-    ax2.tick_params(axis="y", rotation=0)
+    ax.set_title("24 Saatlik Ortalama Araç Yoğunluğu Profili", pad=8)
+    ax.set_xlabel("Günün Saati (00–23)")
+    ax.set_ylabel("Ort. Araç Sayısı / Hücre")
+    ax.set_xticks(range(0, 24, 2))
+    ax.set_xticklabels([f"{h:02d}:00" for h in range(0, 24, 2)])
+    ax.set_ylim(0, 205)
+    ax.grid(True, linestyle="--", alpha=0.35)
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+    ax.legend(loc="upper right", fontsize=8.5, frameon=True, facecolor="white")
+
+    # --- Alt Sag: Haftanin 7 Gunu Ort. Arac ---
+    ax = axes[1, 1]
+    veh_colors = [
+        "#059669" if d == 7 else ("#D97706" if d in (4, 5) else "#2563EB")
+        for d in daily_rev["day_of_week"]
+    ]
+    bars = ax.barh(daily_rev["day_label"], daily_rev["avg_vehicles"], color=veh_colors, height=0.62)
+    ax.set_title("Haftanın 7 Günü — Ort. Araç / Hücre", pad=8)
+    ax.set_xlabel("Ort. Araç Sayısı / Hücre")
+    ax.set_xlim(0, 148)
+    ax.grid(axis="x", linestyle="--", alpha=0.35)
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+    for bar, (_, r) in zip(bars, daily_rev.iterrows()):
+        ax.text(bar.get_width() + 2.0, bar.get_y() + bar.get_height() / 2, f"{r['avg_vehicles']:.1f} araç",
+                va="center", fontsize=8.6, fontweight="bold", color="#1E293B")
 
     fig.suptitle(
-        "İstanbul Trafiği 7×24 Zamansal Örüntüsü (Haz–Kas 2024 · Kısmi Kesinti Saatleri Hariç, 10,03 M Satır)",
-        fontsize=14,
+        "İstanbul Trafiği Günlük ve Saatlik Yoğunluk Profili (Haz–Kas 2024 · Kısmi Kesinti Saatleri Hariç, 10,03 M Satır)",
+        fontsize=13.8,
         fontweight="bold",
         y=0.995,
     )
-    plt.tight_layout(rect=[0, 0, 1, 0.975])
-    return save_fig(fig, "03_heatmap_day_hour.png")
+    plt.tight_layout(rect=[0, 0, 1, 0.97])
+    return save_fig(fig, "03_hourly_daily_profile.png")
 
 
 def plot_2_top10_districts_bottlenecks(m1: dict, m2: dict) -> Path:
@@ -408,7 +457,7 @@ def main():
     m2 = json.loads(STEP2_JSON.read_text(encoding="utf-8"))
 
     figs = [
-        plot_1_heatmap_day_hour(m1),
+        plot_1_hourly_daily_profile(m1),
         plot_2_top10_districts_bottlenecks(m1, m2),
         plot_3_rolling7d_anomalies(m2),
         plot_4_side_holiday_school_compare(m1),
