@@ -22,8 +22,8 @@ import pandas as pd
 from lightgbm import LGBMRegressor, early_stopping
 from sklearn.metrics import mean_absolute_error
 
-OZ = ["hour", "day_of_week", "is_weekend", "is_holiday", "is_school_open",
-      "lag_1h", "lag_2h", "lag_3h", "lag_24h", "lag_168h", "roll_mean_3h", "roll_mean_24h", "profile_veh"]
+# 8 girdi (2026-12-06 kararı): lag_2h, lag_3h, roll_mean_3h, roll_mean_24h, is_weekend atıldı (katkısı ≈0)
+OZ = ["hour", "day_of_week", "is_holiday", "is_school_open", "lag_1h", "lag_24h", "lag_168h", "profile_veh"]
 LAGS = (1, 2, 3, 24, 168)
 AYLAR = ["2024-06", "2024-07", "2024-08", "2024-09", "2024-10", "2024-11"]
 PARAM = dict(n_estimators=800, learning_rate=0.1, num_leaves=127, min_child_samples=200, subsample=0.8,

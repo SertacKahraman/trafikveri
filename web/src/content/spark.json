@@ -1,0 +1,50 @@
+{
+  "deneme": "Haziran–Ekim ile eğit, Kasım'ı test et",
+  "girdiler": [
+    "hour",
+    "day_of_week",
+    "is_holiday",
+    "is_school_open",
+    "lag_1h",
+    "lag_24h",
+    "lag_168h",
+    "profile_veh"
+  ],
+  "train_rows": 1189997,
+  "test_rows": 1651749,
+  "tek_makine": {
+    "ornek_orani": 0.15,
+    "egitim_satir": 1189997,
+    "test_satir": 1651749,
+    "XGBoost (tek makine)": {
+      "mae": 12.883,
+      "egitim_sn": 4.3,
+      "agac": 78
+    },
+    "LightGBM (tek makine)": {
+      "mae": 12.986,
+      "egitim_sn": 2.5,
+      "agac": 173
+    }
+  },
+  "spark": {
+    "Spark MLlib GBT": {
+      "mae": 13.82,
+      "wape_pct": 13.41,
+      "egitim_sn": 88.9,
+      "params": {
+        "maxIter": 80,
+        "maxDepth": 7,
+        "maxBins": 64,
+        "stepSize": 0.1
+      }
+    },
+    "XGBoost (Spark)": {
+      "mae": 12.952,
+      "wape_pct": 12.57,
+      "egitim_sn": 15.1,
+      "agac": 78
+    }
+  },
+  "total_sec": 127.9
+}

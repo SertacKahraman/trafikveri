@@ -4,6 +4,8 @@
   report/04_deney_ileriye_kayan.json -> web/src/content/ileriye_kayan.json
   report/04_deney_komsu.json         -> web/src/content/komsu.json
   report/04_deney_ozellik.json       -> web/src/content/ozellik.json (+ korelasyon matrisi)
+  report/04_deney_model_kiyasi.json  -> web/src/content/model_kiyasi.json (Soru 1–2)
+  report/04_step3_spark_gbt_metrics.json -> web/src/content/spark.json (Soru 3)
 
 Korelasyon: model_panel'in gözlenen satırlarından 1 milyon satırlık örnek (tohum 42), Pearson.
 Önce deney_ileriye_kayan.py, deney_komsu.py, deney_ozellik.py çalıştırılmış olmalı.
@@ -39,6 +41,10 @@ def main():
     (CONTENT / "ileriye_kayan.json").write_text(json.dumps(ileri, indent=2, ensure_ascii=False), encoding="utf-8")
     (CONTENT / "komsu.json").write_text(json.dumps(oku("komsu"), indent=2, ensure_ascii=False), encoding="utf-8")
 
+    (CONTENT / "model_kiyasi.json").write_text(json.dumps(oku("model_kiyasi"), indent=2, ensure_ascii=False), encoding="utf-8")
+    spark = json.load(open("report/04_step3_spark_gbt_metrics.json", encoding="utf-8"))
+    (CONTENT / "spark.json").write_text(json.dumps(spark, indent=2, ensure_ascii=False), encoding="utf-8")
+
     ozellik = oku("ozellik")
     df = pd.read_parquet("data/processed/model_panel.parquet", columns=SUTUNLAR + ["is_missing"])
     df = df[~df["is_missing"]].drop(columns="is_missing").sample(n=1_000_000, random_state=42).astype("float64")
@@ -49,7 +55,7 @@ def main():
         "not": "Pearson, model_panel gözlenen satırlardan 1 milyon örnek",
     }
     (CONTENT / "ozellik.json").write_text(json.dumps(ozellik, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    print("site içeriği yazıldı:", [p.name for p in CONTENT.glob("*.json") if p.stem in ("ileriye_kayan", "komsu", "ozellik")])
+    print("site içeriği yazıldı:", [p.name for p in CONTENT.glob("*.json") if p.stem in ("ileriye_kayan", "komsu", "ozellik", "model_kiyasi", "spark")])
 
 
 if __name__ == "__main__":

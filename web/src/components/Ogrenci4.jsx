@@ -2,6 +2,8 @@ import { Atif, GeohashKarti, KomsuHaritasi } from './GeohashGorsel.jsx'
 import ileri from '../content/ileriye_kayan.json'
 import komsu from '../content/komsu.json'
 import ozellik from '../content/ozellik.json'
+import modelKiyasi from '../content/model_kiyasi.json'
+import sparkKiyasi from '../content/spark.json'
 import ModeliCalistir from './ModeliCalistir.jsx'
 
 // Öğrenci 4 paneli: kendi içeriğimiz (şablondaki yer tutucuların yerine).
@@ -583,25 +585,26 @@ function NeyleEgitmiyoruz() {
 }
 
 
-// ---- Üç sorunun ÖN sonuçları. Kaynak: report/04_model_karsilastirma.csv (model.py) ve report/04_step3_spark_gbt_metrics.json.
-// ESKİ ölçüm: her ayın 1–21'i eğitim, 22+ test; 13 girdi. İleriye kayan + 8 girdiyle yeniden ölçülecek.
-const ESKI = [
-  // [ad, MAE, eğitim sn, tür]
-  ['Basit: 1 saat önceki değer', 21.707, 0, 'basit'],
-  ['Basit: olağan ortalama', 16.768, 0, 'basit'],
-  ['Doğrusal regresyon', 14.770, 0.9, 'dogrusal'],
-  ['Tek karar ağacı', 11.640, 33.3, 'agac'],
-  ['LightGBM', 11.171, 18.9, 'agac'],
-  ['XGBoost', 10.972, 61.3, 'agac'],
-  ['Rastgele orman (%20)', 11.096, 30.8, 'agac'],
-]
-const SPARK = { mae: 12.119, sn: 99.5, satir: 995767, oran: 15 }
-const LGBM_ESKI = { mae: 11.171, sn: 18.9, satir: 6634900 }
+// ---- Üç sorunun sonuçları. Kaynak: content/model_kiyasi.json (deney_model_kiyasi.py) ve content/spark.json (03_spark_gbt.py).
+// İleriye kayan değerlendirme (5 deneme, Temmuz→Kasım), 8 girdi; sayılar 5 ayın ortalaması.
+const MK = modelKiyasi.ortalama
+const MODELLER = [
+  // [json anahtarı, ekranda ad, tür]
+  ['Basit: 1 saat önceki değer', 'Basit: 1 saat önceki değer', 'basit'],
+  ['Basit: hücrenin olağan ortalaması', 'Basit: olağan ortalama', 'basit'],
+  ['Doğrusal regresyon', 'Doğrusal regresyon', 'dogrusal'],
+  ['Tek karar ağacı', 'Tek karar ağacı', 'agac'],
+  ['Rastgele orman (%20 örnek)', 'Rastgele orman (%20)', 'agac'],
+  ['XGBoost', 'XGBoost', 'agac'],
+  ['LightGBM', 'LightGBM', 'agac'],
+].map(([k, ad, tur]) => [ad, MK[k].mae, MK[k].egitim_sn, tur, MK[k]])
+const model = (ad) => MODELLER.find((r) => r[0] === ad)
+const ayMae = (ay, k) => modelKiyasi.denemeler[ay].modeller[k].mae
 
-function OnSonuc({ girdi = ' ve 13 girdiyle', ek = '' }) {
+function OlcumNotu({ children }) {
   return (
-    <div className="rounded-xl border border-dashed border-warn/60 px-4 py-2 text-[clamp(0.85rem,2.1vh,0.95rem)] text-ink-muted">
-      <strong className="text-warn">ÖN SONUÇ.</strong> Eski bölmeyle (her ayın 1–21'i eğitim, 22'si ve sonrası test){girdi} ölçüldü.{ek && ` ${ek}`} İleriye kayan değerlendirme ve 8 girdiyle yeniden ölçülecek.
+    <div className="rounded-xl border border-night-700 px-4 py-2 text-[clamp(0.85rem,2.1vh,0.95rem)] text-ink-muted">
+      {children ?? <>İleriye kayan değerlendirme: 5 deneme (Temmuz → Kasım), her ay yalnız önceki aylarla eğitildi. 8 girdi. Sayılar 5 ayın ortalaması.</>}
     </div>
   )
 }
@@ -623,21 +626,25 @@ function MaeCubuk({ satirlar, renk, max = 22, sureGoster = false }) {
 }
 
 function Soru1() {
-  const lgbm = ESKI[4][1], gecen = ESKI[0][1], olagan = ESKI[1][1]
+  const xgb = model('XGBoost'), gecen = model('Basit: 1 saat önceki değer'), olagan = model('Basit: olağan ortalama')
   return (
     <article>
       <div className="text-sm font-semibold tracking-[0.2em] text-taxi-ink">PANEL 4 · SORU 1</div>
       <h2 className="mt-2 mb-[clamp(0.5rem,1.6vh,0.9rem)] text-[clamp(1.6rem,4.6vh,2.25rem)] font-extrabold leading-tight">Makine öğrenmesi gerçekten gerekli mi?</h2>
-      <OnSonuc />
+      <OlcumNotu />
       <div className="mt-[clamp(0.6rem,2vh,1rem)] grid gap-4 lg:grid-cols-[1.4fr_1fr]">
         <div className="rounded-2xl border border-night-700 bg-night-850 p-[clamp(0.8rem,2.4vh,1.25rem)]">
-          <MaeCubuk satirlar={[...ESKI.slice(0, 3), ESKI[4]]} renk={(t) => (t === 'agac' ? 'bg-ok' : t === 'dogrusal' ? 'bg-taxi' : 'bg-night-600')} />
+          <MaeCubuk max={24} satirlar={[...MODELLER.slice(0, 3), xgb]} renk={(t) => (t === 'agac' ? 'bg-ok' : t === 'dogrusal' ? 'bg-taxi' : 'bg-night-600')} />
           <p className="mt-3 text-sm text-ink-muted">Hata: tahminle gerçek arasındaki ortalama fark (MAE). Küçük olan iyi.</p>
         </div>
         <div className="grid content-start gap-3">
           <Kart baslik="Evet, gerekli" ton="text-ok">
-            Model, "1 saat önceki değer" tahmininin hatasını <strong>yarıya</strong> indiriyor ({f1(gecen)} → {f1(lgbm)} araç).
-            Olağan ortalamaya göre <strong>%{Math.round((1 - lgbm / olagan) * 100)}</strong> daha az hata.
+            Model, "1 saat önceki değer" tahmininin hatasını <strong>yarıya</strong> indiriyor ({f1(gecen[1])} → {f1(xgb[1])} araç).
+            Olağan ortalamaya göre <strong>%{Math.round((1 - xgb[1] / olagan[1]) * 100)}</strong> daha az hata.
+          </Kart>
+          <Kart baslik="Büyük yanılgılar da azalıyor" ton="text-ok">
+            50 araçtan fazla yanıldığı saatler: olağan ortalamada <strong>%{f1(olagan[4].hata_50_ustu_pct)}</strong>, modelde <strong>%{f1(xgb[4].hata_50_ustu_pct)}</strong>.
+            En kötü %10'luk saatlerde ortalama hata {Math.round(olagan[4].en_kotu_yuzde10_ort)} → {Math.round(xgb[4].en_kotu_yuzde10_ort)} araç.
           </Kart>
           <Kart baslik="Neden doğrusal yetmiyor?" ton="text-taxi-ink">
             Doğrusal model her girdiye tek bir çarpan veriyor. Trafik ise saate ve güne göre bambaşka davranıyor; ağaç bunu "saat 8 mi, hafta içi mi?" diye bölerek yakalıyor.
@@ -681,39 +688,42 @@ function BuyukSirketKarti() {
 }
 
 function Soru2() {
-  const agac = ESKI.filter((r) => r[3] === 'agac')
-  const fark = Math.max(...agac.map((r) => r[1])) - Math.min(...agac.map((r) => r[1]))
+  const agac = MODELLER.filter((r) => r[3] === 'agac')
+  const ilk3 = agac.slice(1)
+  const fark = Math.max(...ilk3.map((r) => r[1])) - Math.min(...ilk3.map((r) => r[1]))
+  const sonDort = (k) => ['2024-08', '2024-09', '2024-10', '2024-11'].reduce((t, a) => t + ayMae(a, k), 0) / 4
   const maxSn = Math.max(...agac.map((r) => r[2]))
   return (
     <article>
       <div className="text-sm font-semibold tracking-[0.2em] text-taxi-ink">PANEL 4 · SORU 2</div>
       <h2 className="mt-2 mb-[clamp(0.5rem,1.6vh,0.9rem)] text-[clamp(1.6rem,4.6vh,2.25rem)] font-extrabold leading-tight">Hangi karar ağacı modeli?</h2>
-      <OnSonuc />
+      <OlcumNotu />
       <div className="mt-[clamp(0.6rem,2vh,1rem)] grid gap-4 lg:grid-cols-[1.4fr_1fr]">
         <div className="rounded-2xl border border-night-700 bg-night-850 p-[clamp(0.8rem,2.4vh,1.25rem)]">
           <div className="mb-2 flex flex-wrap gap-x-5 text-sm text-ink-muted">
-            <span className="flex items-center gap-1.5"><i className="h-3 w-3 rounded bg-ok" />hata (araç, 0–13)</span>
+            <span className="flex items-center gap-1.5"><i className="h-3 w-3 rounded bg-ok" />hata (araç, 0–14)</span>
             <span className="flex items-center gap-1.5"><i className="h-3 w-3 rounded bg-taxi" />eğitim süresi (sn)</span>
           </div>
           <div className="grid gap-[clamp(0.5rem,1.8vh,1rem)]">
             {agac.map(([ad, mae, sn]) => (
               <div key={ad} className="grid grid-cols-[8.5rem_1fr_5.5rem] items-center gap-x-3 gap-y-1">
                 <div className="row-span-2 text-[clamp(0.95rem,2.4vh,1.1rem)] font-semibold leading-tight">{ad}</div>
-                <div className="h-[clamp(0.6rem,1.6vh,0.85rem)] rounded bg-night-800"><div className="h-full rounded bg-ok" style={{ width: `${(mae / 13) * 100}%` }} /></div>
+                <div className="h-[clamp(0.6rem,1.6vh,0.85rem)] rounded bg-night-800"><div className="h-full rounded bg-ok" style={{ width: `${(mae / 14) * 100}%` }} /></div>
                 <span className="text-sm num"><strong>{f2(mae)}</strong> araç</span>
                 <div className="h-[clamp(0.6rem,1.6vh,0.85rem)] rounded bg-night-800"><div className="h-full rounded bg-taxi" style={{ width: `${(sn / maxSn) * 100}%` }} /></div>
                 <span className="text-sm text-ink-muted num">{f1(sn)} sn</span>
               </div>
             ))}
           </div>
-          <p className="mt-3 text-sm text-ink-muted">Rastgele orman bellek yüzünden verinin %20'siyle eğitildi.</p>
+          <p className="mt-3 text-sm text-ink-muted">Rastgele orman bellek yüzünden verinin %20'siyle eğitildi. Süreler <strong>eğitim</strong> süresi: model ayda bir eğitiliyor, 20 saniye sorun değil; seçimi doğruluğa göre yapıyoruz.</p>
         </div>
         <div className="grid content-start gap-3">
-          <Kart baslik="Hata: hepsi neredeyse aynı" ton="text-ok">
-            En iyi ile en kötü arasında <strong>{f2(fark)} araç</strong>; gürültü ±0,2–0,3. XGBoost LightGBM'den {f2(ESKI[4][1] - ESKI[5][1])} iyi; kesin seçim birkaç tekrarla.
+          <Kart baslik="Hata: üçü aynı" ton="text-ok">
+            Orman, XGBoost ve LightGBM arasında <strong>{f2(fark)} araç</strong> fark var; ölçüm gürültüsü ±0,2–0,3. Tek ağaç belirgin geride.
           </Kart>
-          <Kart baslik="Süre: bizim için sorun değil" ton="text-taxi-ink">
-            Bunlar <strong>eğitim</strong> süresi. Model ayda bir eğitiliyor; 1 dakika beklemek sorun değil. Seçimi doğruluğa göre yapıyoruz.
+          <Kart baslik="Veri az: orman, veri çok: boosting" ton="text-signal">
+            Yalnız Haziran'la eğitilen Temmuz denemesinde orman {f1(ayMae('2024-07', 'Rastgele orman (%20 örnek)'))}, boosting {f1(ayMae('2024-07', 'XGBoost'))} araç.
+            2+ ayla eğitilen Ağustos–Kasım'da boosting önde: XGBoost {f2(sonDort('XGBoost'))}, LightGBM {f2(sonDort('LightGBM'))}, orman {f2(sonDort('Rastgele orman (%20 örnek)'))}.
           </Kart>
           <Kart baslik="Literatür" ton="text-signal">
             XGBoost en sık "en iyi" çıkan ağaç modeli. <Atif kart={<BuyukSirketKarti />} genislik={860} simge="ⓘ">Google ve Uber neden kullanmıyor?</Atif>
@@ -725,35 +735,46 @@ function Soru2() {
 }
 
 function Soru3() {
-  const yavas = Math.round(SPARK.sn / LGBM_ESKI.sn)
+  const tek = sparkKiyasi.tek_makine, sp = sparkKiyasi.spark
+  const kutular = [
+    ['XGBoost', 'tek bilgisayar', tek['XGBoost (tek makine)'], 'bg-ok'],
+    ['XGBoost', 'Spark', sp['XGBoost (Spark)'], 'bg-taxi'],
+    ['LightGBM', 'tek bilgisayar', tek['LightGBM (tek makine)'], 'bg-ok'],
+    ['Spark MLlib GBT', 'Spark', sp['Spark MLlib GBT'], 'bg-taxi'],
+  ]
+  const maxSn = Math.max(...kutular.map((k) => k[2].egitim_sn))
+  const hiz = (r) => Math.round(r.egitim_sn / tek['XGBoost (tek makine)'].egitim_sn)
   return (
     <article>
       <div className="text-sm font-semibold tracking-[0.2em] text-taxi-ink">PANEL 4 · SORU 3</div>
       <h2 className="mt-2 mb-[clamp(0.5rem,1.6vh,0.9rem)] text-[clamp(1.6rem,4.6vh,2.25rem)] font-extrabold leading-tight">Büyük veriye ölçeklenir mi? Spark</h2>
-      <OnSonuc girdi="" ek="Girdiler de aynı değildi (Spark 21 girdi: ilçe, yön ve doldurma bayrakları dahil; LightGBM 13 girdi), hata farkı bu yüzden kesin değil." />
-      <div className="mt-[clamp(0.6rem,2vh,1rem)] grid gap-4 lg:grid-cols-2">
-        {[
-          ['Spark MLlib (GBT)', SPARK, 'bg-taxi', `verinin %${SPARK.oran}'i`],
-          ['LightGBM', LGBM_ESKI, 'bg-ok', 'verinin tamamı'],
-        ].map(([ad, r, renk, not]) => (
-          <div key={ad} className="rounded-2xl border border-night-700 bg-night-850 p-[clamp(0.8rem,2.4vh,1.25rem)]">
-            <div className="text-xl font-bold">{ad}</div>
-            <div className="mt-3 grid grid-cols-3 gap-3 text-center">
-              <div><div className="text-3xl font-extrabold num">{f2(r.mae)}</div><div className="text-sm text-ink-muted">araç hata</div></div>
-              <div><div className="text-3xl font-extrabold num">{f1(r.sn)}</div><div className="text-sm text-ink-muted">sn eğitim</div></div>
-              <div><div className="text-3xl font-extrabold num">{(r.satir / 1e6).toFixed(1).replace('.', ',')} M</div><div className="text-sm text-ink-muted">satır ({not})</div></div>
+      <OlcumNotu>
+        Hepsi aynı koşulda: Haziran–Ekim ile eğit, Kasım'ı test et; aynı 8 girdi, aynı eğitim örneği (%{Math.round(tek.ornek_orani * 100)}, {(sparkKiyasi.train_rows / 1e6).toFixed(1).replace('.', ',')} M satır), test {(sparkKiyasi.test_rows / 1e6).toFixed(2).replace('.', ',')} M satır. Aynı bilgisayar (Spark yerel modda).
+      </OlcumNotu>
+      <div className="mt-[clamp(0.6rem,2vh,1rem)] grid gap-3 lg:grid-cols-2">
+        {kutular.map(([ad, nerede, r, renk]) => (
+          <div key={ad + nerede} className="rounded-2xl border border-night-700 bg-night-850 p-[clamp(0.6rem,1.8vh,1rem)]">
+            <div className="flex items-baseline justify-between">
+              <div className="text-lg font-bold">{ad}</div>
+              <div className={`text-sm font-semibold ${nerede === 'Spark' ? 'text-taxi-ink' : 'text-ok'}`}>{nerede}</div>
             </div>
-            <div className="mt-3 h-3 rounded bg-night-800"><div className={`h-full rounded ${renk}`} style={{ width: `${(r.sn / SPARK.sn) * 100}%` }} /></div>
-            <div className="mt-1 text-xs text-ink-faint">eğitim süresi</div>
+            <div className="mt-2 grid grid-cols-2 gap-3 text-center">
+              <div><div className="text-2xl font-extrabold num">{f2(r.mae)}</div><div className="text-sm text-ink-muted">araç hata</div></div>
+              <div><div className="text-2xl font-extrabold num">{f1(r.egitim_sn)}</div><div className="text-sm text-ink-muted">sn eğitim</div></div>
+            </div>
+            <div className="mt-2 h-2.5 rounded bg-night-800"><div className={`h-full rounded ${renk}`} style={{ width: `${(r.egitim_sn / maxSn) * 100}%` }} /></div>
           </div>
         ))}
       </div>
-      <div className="mt-4 grid gap-4 lg:grid-cols-2">
+      <div className="mt-3 grid gap-3 lg:grid-cols-3">
+        <Kart baslik="Aynı algoritma, aynı sonuç" ton="text-ok">
+          XGBoost Spark'ta <strong>{f2(sp['XGBoost (Spark)'].mae)}</strong>, tek bilgisayarda <strong>{f2(tek['XGBoost (tek makine)'].mae)}</strong> araç hata. Spark'a taşımak doğruluğu bozmuyor.
+        </Kart>
         <Kart baslik="Tek bilgisayarda Spark yavaş" ton="text-warn">
-          Aynı bilgisayarda (Spark yerel modda, 20 çekirdek) Spark, verinin yalnız %{SPARK.oran}'iyle <strong>~{yavas} kat</strong> daha uzun sürdü ve hatası biraz daha yüksek.
+          Spark'taki XGBoost ~{hiz(sp['XGBoost (Spark)'])} kat, Spark'ın kendi GBT'si ~{hiz(sp['Spark MLlib GBT'])} kat daha uzun sürdü; GBT'nin hatası da yüksek.
         </Kart>
         <Kart baslik="Spark ne zaman kazanır?" ton="text-taxi-ink">
-          Veri tek bilgisayarın belleğine sığmadığında, işi birçok makineye dağıtarak. Bizim 6 aylık veri tek makineye sığıyor. <strong>Karar bekliyor:</strong> ana model Spark mı, LightGBM mi?
+          Veri tek bilgisayarın belleğine sığmadığında, işi birçok makineye dağıtarak. Bizim 6 aylık veri tek bilgisayara sığıyor.
         </Kart>
       </div>
     </article>
@@ -769,9 +790,7 @@ function Sonuclar() {
     <article>
       <div className="text-sm font-semibold tracking-[0.2em] text-taxi-ink">PANEL 4 · SONUÇLAR</div>
       <h2 className="mt-2 mb-[clamp(0.5rem,1.6vh,0.9rem)] text-[clamp(1.6rem,4.6vh,2.25rem)] font-extrabold leading-tight">Modelimiz testte ne kadar tutturdu?</h2>
-      <div className="rounded-xl border border-dashed border-warn/60 px-4 py-2 text-[clamp(0.85rem,2.1vh,0.95rem)] text-ink-muted">
-        <strong className="text-warn">ÖN SONUÇ.</strong> İleriye kayan değerlendirme, LightGBM, 13 girdi. Model (XGBoost / LightGBM) ve 8 girdi kesinleşince güncellenecek.
-      </div>
+      <OlcumNotu>İleriye kayan değerlendirme, LightGBM, 8 girdi. Her ay yalnız önceki aylarla eğitilen modelle tahmin edildi.</OlcumNotu>
       <div className="mt-[clamp(0.6rem,2vh,1rem)] grid gap-4 lg:grid-cols-[1.5fr_1fr]">
         <div className="rounded-2xl border border-night-700 bg-night-850 p-[clamp(0.8rem,2.4vh,1.25rem)]">
           <table className="w-full text-left">
@@ -784,7 +803,7 @@ function Sonuclar() {
                 <th className="pb-2 pl-6 font-semibold">Basit tahmin hata payı</th>
               </tr>
             </thead>
-            <tbody className="text-[clamp(1rem,2.6vh,1.2rem)]">
+            <tbody className="text-[clamp(1rem,2.6vh,1.2rem)] [&_td]:whitespace-nowrap">
               {ay.map(([k, v]) => {
                 const ad = AYLAR.find((a) => a[1] === k)?.[0] ?? k
                 const t = v.tum_ay
@@ -792,7 +811,7 @@ function Sonuclar() {
                 const pwape = t.profil_wape_pct ?? (t.profil_mae / t.gercek_ort) * 100
                 return (
                   <tr key={k} className="border-b border-night-700/50 last:border-0">
-                    <td className="py-[clamp(0.35rem,1.2vh,0.6rem)] font-bold">{ad}</td>
+                    <td className="py-[clamp(0.35rem,1.2vh,0.6rem)] pr-4 font-bold">{ad}</td>
                     <td className="text-right num">{Math.round(t.gercek_ort)} araç</td>
                     <td className="pl-6 text-right num">{t.model_tahmin_ort != null ? <strong className="text-ok">{Math.round(t.model_tahmin_ort)} araç</strong> : <span className="text-ink-faint">…</span>}</td>
                     <td className="pl-6 num"><strong className="text-ok">±{Math.round(t.lightgbm_mae)} araç</strong> <span className="text-ink-muted">(±%{Math.round(wape)})</span></td>
@@ -811,8 +830,8 @@ function Sonuclar() {
           <Kart baslik="Her ay geçiyor" ton="text-taxi-ink">
             5 denemenin hepsinde model basit tahminden %{f1(Math.min(...ay.map(([, v]) => v.tum_ay.iyilesme_pct)))}–{f1(Math.max(...ay.map(([, v]) => v.tum_ay.iyilesme_pct)))} daha az hata yapıyor.
           </Kart>
-          <Kart baslik="Ekim ve Kasım daha zor" ton="text-signal">
-            Hata bu aylarda artıyor, ama basit tahminin hatası da artıyor: aylar zorlaşıyor, modelin farkı korunuyor.
+          <Kart baslik="Temmuz ve Kasım daha zor" ton="text-signal">
+            Temmuz'u yalnız Haziran'la (bayram ayı) eğitilen model tahmin etti. Kasım'da 18'inden sonra bütün hücrelerde ~%20 düşüş var. Basit tahminin hatası da bu aylarda artıyor; modelin farkı korunuyor.
           </Kart>
         </div>
       </div>
