@@ -5,6 +5,7 @@ import Ogrenci1, { SAYFALAR as OGRENCI1_SAYFALAR } from './Ogrenci1.jsx'
 import Ogrenci2, { SAYFALAR as OGRENCI2_SAYFALAR } from './Ogrenci2.jsx'
 import Ogrenci3, { SAYFALAR as OGRENCI3_SAYFALAR } from './Ogrenci3.jsx'
 import Ogrenci4, { SAYFALAR as OGRENCI4_SAYFALAR } from './Ogrenci4.jsx'
+import Ogrenci5, { SAYFALAR as OGRENCI5_SAYFALAR } from './Ogrenci5.jsx'
 
 const TYPE = {
   table: { label: 'TABLO', icon: '▦' },
@@ -41,6 +42,7 @@ export function slideCount(panel) {
   if (panel.id === 'ogrenci-2') return OGRENCI2_SAYFALAR.length
   if (panel.id === 'ogrenci-3') return OGRENCI3_SAYFALAR.length
   if (panel.id === 'ogrenci-4') return OGRENCI4_SAYFALAR.length
+  if (panel.id === 'ogrenci-5') return OGRENCI5_SAYFALAR.length
   if (panel.kind === 'student') return 1 + panel.items.length + (panel.answer ? 1 : 0)
   return 1
 }
@@ -216,6 +218,7 @@ export function StudentPanel({ panel, slide = 0 }) {
   if (panel.id === 'ogrenci-2') return <Ogrenci2 slide={slide} />
   if (panel.id === 'ogrenci-3') return <Ogrenci3 slide={slide} />
   if (panel.id === 'ogrenci-4') return <Ogrenci4 slide={slide} />
+  if (panel.id === 'ogrenci-5') return <Ogrenci5 slide={slide} />
   const s = STUDENTS[panel.n - 1]
   const itemSlide = slide - 1
   if (slide === 0) {

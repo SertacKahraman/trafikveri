@@ -155,7 +155,7 @@ export const PANELS = [
     ],
   },
   {
-    id: 'ogrenci-5', kind: 'student', n: 5, short: 'Performans karşılaştırması',
+    id: 'ogrenci-5', kind: 'student', n: 5, short: 'Isı haritası & performans',
     contribution: 'Aynı üç işlemi (groupby, join, window) pandas ve PySpark ile CSV ve Parquet üzerinde farklı veri boyutlarında (ölçeklenmiş sentetik veri dahil) ölçüp süre ve belleği karşılaştırdı; sunum dashboard\'unu hazırladı.',
     items: [
       { type: 'code', title: 'Süre ve bellek ölçüm döngüsü',

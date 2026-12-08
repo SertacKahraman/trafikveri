@@ -10,3 +10,4 @@ shapely==2.2.0
 lightgbm==4.7.0
 scikit-learn==1.9.1
 xgboost==3.4.1
+psutil==7.2.2
