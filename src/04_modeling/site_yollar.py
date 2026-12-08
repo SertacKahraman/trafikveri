@@ -14,7 +14,11 @@ from pathlib import Path
 
 from shapely.geometry import LineString
 
-URL = "https://overpass.private.coffee/api/interpreter"  # ana sunucu (overpass-api.de) meşgulse genel ayna
+# Aynalar sırayla denenir (hangisi ayakta ise; önce <ayna>/api/status ile bakılabilir). Başarılı ilk yanıt kullanılır.
+URLLER = ["https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+          "https://overpass.openstreetmap.fr/api/interpreter",
+          "https://overpass-api.de/api/interpreter",
+          "https://overpass.private.coffee/api/interpreter"]
 HAM = Path("data/processed/osm_yollar_istanbul.json")
 CIKTI = Path("web/public/data/yollar.json")
 BBOX = (40.80, 27.95, 41.60, 29.95)  # güney, batı, kuzey, doğu
@@ -25,13 +29,23 @@ if not HAM.exists():
     HAM.parent.mkdir(parents=True, exist_ok=True)
     s, w, n, e = BBOX
     sorgu = f'[out:json][timeout:180];way["highway"~"^(motorway|motorway_link|trunk|trunk_link|primary|primary_link|secondary)$"]({s},{w},{n},{e});out geom;'
-    istek = urllib.request.Request(URL,
-                                   data=urllib.parse.urlencode({"data": sorgu}).encode(),
-                                   headers={"User-Agent": "trafikveri-ders-projesi/1.0"})
-    with urllib.request.urlopen(istek, timeout=300) as r:
-        govde = r.read()
-    if not govde.lstrip().startswith(b"{"):  # sunucu meşgulse HTML hata sayfası döner: kaydetme
-        raise SystemExit("Overpass JSON yerine hata sayfası döndü; biraz sonra tekrar dene:\n" + govde[:300].decode(errors="replace"))
+    veri_istek = urllib.parse.urlencode({"data": sorgu}).encode()
+    govde = None
+    for url in URLLER:
+        try:
+            istek = urllib.request.Request(url, data=veri_istek, headers={"User-Agent": "trafikveri-ders-projesi/1.0"})
+            with urllib.request.urlopen(istek, timeout=300) as r:
+                aday = r.read()
+        except Exception as hata:
+            print("ayna olmadı:", url, hata)
+            continue
+        if aday.lstrip().startswith(b"{"):  # sunucu meşgulse HTML hata sayfası döner: kaydetme, sıradakini dene
+            govde = aday
+            print("indirildi:", url, f"{len(aday) / 1e6:.1f} MB")
+            break
+        print("JSON yerine hata sayfası:", url, aday[:120].decode(errors="replace").replace(chr(10), " "))
+    if govde is None:
+        raise SystemExit("Hiçbir Overpass aynası yanıt vermedi; biraz sonra tekrar dene.")
     HAM.write_bytes(govde)
 
 veri = json.loads(HAM.read_text(encoding="utf-8"))

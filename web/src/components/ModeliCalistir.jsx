@@ -508,9 +508,10 @@ export default function ModeliCalistir() {
             )}
             {hesap && aktif?.id === 'sonuc' && (
               <div className="space-y-1.5">
-                <div className="grid grid-cols-2 gap-2">
-                  <div><div className="text-xs font-bold uppercase tracking-[0.12em] text-ok">Model dedi</div><div className="text-3xl font-extrabold num">{sayi(hesap.tahmin)}</div></div>
-                  <div><div className="text-xs font-bold uppercase tracking-[0.12em] text-ink-muted">Gerçekte</div><div className="text-3xl font-extrabold num">{hesap.gercek == null ? '–' : hesap.gercek}</div></div>
+                <div className="grid grid-cols-3 gap-2">
+                  <div><div className="text-xs font-bold uppercase tracking-[0.12em] text-ok">Model</div><div className="text-3xl font-extrabold num">{sayi(hesap.tahmin)}</div></div>
+                  <div><div className="text-xs font-bold uppercase tracking-[0.12em] text-taxi-ink" title="Olağan ortalama">O.O.</div><div className="text-3xl font-extrabold num">{sayi(hesap.olagan)}</div></div>
+                  <div><div className="text-xs font-bold uppercase tracking-[0.12em] text-ink-muted">Gerçek</div><div className="text-3xl font-extrabold num">{hesap.gercek == null ? '–' : hesap.gercek}</div></div>
                 </div>
                 {hataAraci != null ? (
                   <div className="text-ink-muted">Fark <strong className="text-ink num">{sayi(hataAraci)} araç</strong>{hesap.gercek > 0 && <> (gerçeğin %<span className="num">{Math.round(hataAraci / hesap.gercek * 100)}</span>'i)</>} · model {hesap.tahmin > hesap.gercek ? 'fazla' : 'az'} söyledi.</div>
