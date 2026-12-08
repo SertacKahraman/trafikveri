@@ -40,7 +40,7 @@ function Amac() {
 }
 
 const TERIMLER = [
-  ['Geohash', 'Haritayı eşit karelere bölen kısa kod; her kare bir hücre. Bizde 2.420 hücre, her biri yaklaşık 0,6 × 0,9 km.',
+  ['Geohash', 'Haritayı eşit karelere bölen kısa kod; her kare bir hücre. Bizde 2.359 hücre, her biri yaklaşık 0,6 × 0,9 km.',
     "Hücre = mahalle büyüklüğünde alan. Üstüne gel: hücreleri gör."],
   ['Hedef', 'Tahmin etmeye çalıştığımız değer: bir hücrede o saat içinde geçen araç sayısı (NUMBER_OF_VEHICLES).',
     'Her satır: bir hücre + bir saat + o saatte geçen araç sayısı.'],
@@ -416,7 +416,7 @@ const OZ_AD = {
 }
 const GURULTU = 0.2
 const GEREKSIZ = ['lag_2h', 'lag_3h', 'roll_mean_3h', 'roll_mean_24h', 'is_weekend']
-const ASIL = ['lag_1h', 'hour', 'lag_24h', 'lag_168h']
+const ASIL = ['lag_24h', 'is_holiday', 'profile_veh', 'lag_168h'] // gürültü bandının (±0,2) üstünde
 
 function KorelasyonKarti() {
   const { sutunlar, degerler } = ozellik.korelasyon
@@ -457,7 +457,7 @@ function KorelasyonKarti() {
 function GirdiKatkisi() {
   const o = ozellik.ortalama
   const sira = Object.keys(o.cikarinca_fark).sort((a, b) => o.cikarinca_fark[b] - o.cikarinca_fark[a])
-  const min = -0.25, max = 0.35
+  const min = -0.45, max = 0.65
   const X = (v) => ((v - min) / (max - min)) * 100
   const renk = (c) => (ASIL.includes(c) ? 'bg-ok' : GEREKSIZ.includes(c) ? 'bg-warn' : 'bg-taxi')
   return (
@@ -465,7 +465,7 @@ function GirdiKatkisi() {
       <div className="text-sm font-semibold tracking-[0.2em] text-taxi-ink">PANEL 4 · GİRDİLERİN KATKISI</div>
       <h2 className="mt-2 text-[clamp(1.6rem,4.6vh,2.25rem)] font-extrabold leading-tight">Hangi girdi ne kadar işe yarıyor?</h2>
       <p className="mt-1 mb-[clamp(0.5rem,1.6vh,0.9rem)] text-[clamp(0.95rem,2.4vh,1.1rem)] text-ink-muted">
-        Her girdiyi tek tek çıkarıp modeli yeniden eğittik (ileriye kayan, 5 deneme ortalaması). Çubuk: o girdi olmadan hata <strong className="text-ink">kaç araç arttı</strong>.
+        Her girdiyi tek tek çıkarıp modeli yeniden eğittik: <strong className="text-ink">Haziran–Eylül ile eğitip Ekim'i test ettik</strong> (canlı denemedeki ayrımla aynı). Çubuk: o girdi olmadan hata <strong className="text-ink">kaç araç arttı</strong>.
       </p>
       <div className="grid gap-4 lg:grid-cols-[1.35fr_1fr]">
         <div className="rounded-2xl border border-night-700 bg-night-850 p-[clamp(0.7rem,2vh,1rem)]">
@@ -487,21 +487,21 @@ function GirdiKatkisi() {
             })}
           </div>
           <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink-muted">
-            <span className="flex items-center gap-1.5"><i className="h-3 w-3 rounded bg-ok" />asıl işi yapan</span>
-            <span className="flex items-center gap-1.5"><i className="h-3 w-3 rounded bg-taxi" />ağaçta kullanılan, kalıyor</span>
+            <span className="flex items-center gap-1.5"><i className="h-3 w-3 rounded bg-ok" />gürültü bandının üstünde</span>
+            <span className="flex items-center gap-1.5"><i className="h-3 w-3 rounded bg-taxi" />bantta, ama kalıyor</span>
             <span className="flex items-center gap-1.5"><i className="h-3 w-3 rounded bg-warn" />gereksiz, atıyoruz</span>
             <span className="flex items-center gap-1.5"><i className="h-3 w-3 rounded bg-night-700" />gri bant: ±{f1(GURULTU)} ölçüm gürültüsü</span>
           </div>
         </div>
         <div className="grid content-start gap-3">
-          <Kart baslik="Asıl işi yapan dört girdi" ton="text-ok">
-            <strong>1 saat önce, saat, dün aynı saat, geçen hafta aynı saat.</strong> Her biri çıkarılınca hata 0,1–0,4 araç artıyor.
+          <Kart baslik="Bandın üstündeki dört girdi" ton="text-ok">
+            <strong>Dün aynı saat, tatil, olağan ortalama, geçen hafta aynı saat.</strong> Her biri çıkarılınca hata 0,2–0,6 araç artıyor.
           </Kart>
-          <Kart baslik="Gereksiz: atıyoruz" ton="text-warn">
-            2 ve 3 saat önce, son 3 / 24 saat ort., hafta sonu: <Atif kart={<KorelasyonKarti />} genislik={760} simge="ⓘ">1 saat önce ile aynı bilgiyi taşıyorlar</Atif>.
+          <Kart baslik="Benzer girdiler birbirinin yerini tutuyor" ton="text-warn">
+            1 saat önce yalnız <strong>+{f2(o.cikarinca_fark.lag_1h)}</strong>: <Atif kart={<KorelasyonKarti />} genislik={760} simge="ⓘ">2, 3 saat önce ve son 3 saat ort. aynı bilgiyi taşıyor</Atif>, biri çıkınca diğeri dolduruyor. Asıl kanıt: <strong>5 girdiyi birden atınca</strong> hata {f2(o.tam_mae)} → {f2(o.sekiz_girdi_mae)} (gürültü bandında).
           </Kart>
-          <Kart baslik="Ağaçta kullanılanlar: kalıyor" ton="text-taxi-ink">
-            Haftanın günü, olağan ortalama, tatil, okul. Ağaçlar bunları sık soruyor (haftanın günü bölmelerin <strong>%{f1(o.split_pct.day_of_week)}</strong>'inde); eksi farklar Temmuz (yalnız Haziran'la eğitim) ve Kasım'dan geliyor, diğer aylarda gürültü bandında.
+          <Kart baslik="Bantta ama kalıyor" ton="text-taxi-ink">
+            Saat, okul, haftanın günü: fark gürültü bandında. Bayrakları lag'lerin yanıldığı günler (bayram, okul açılışı) için tutuyoruz; veri azken (Temmuz) yanlış öğrenebiliyorlar.
           </Kart>
         </div>
       </div>
@@ -676,7 +676,7 @@ function BuyukSirketKarti() {
       <table className="w-full text-left">
         <thead><tr className="text-xs uppercase tracking-[0.12em] text-ink-faint"><th className="py-1" /><th>Onlarda</th><th>Bizde</th></tr></thead>
         <tbody className="[&_td]:border-t [&_td]:border-night-700 [&_td]:py-1.5 [&_td]:pr-3">
-          <tr><td className="text-ink-muted">Veri</td><td>milyarlarca yolculuk, canlı akış</td><td>6 ay, 2.364 hücre, saatlik</td></tr>
+          <tr><td className="text-ink-muted">Veri</td><td>milyarlarca yolculuk, canlı akış</td><td>6 ay, 2.359 hücre, saatlik</td></tr>
           <tr><td className="text-ink-muted">Yol ağı</td><td>çok değerli</td><td>komşu bilgisi işe yaramadı</td></tr>
           <tr><td className="text-ink-muted">Hız ihtiyacı</td><td>milisaniyede milyonlarca istek</td><td>ayda bir eğitim</td></tr>
         </tbody>
