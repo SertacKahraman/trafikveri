@@ -719,6 +719,7 @@ def main():
     for sira, g in enumerate(gorevler):
         ad = gorev_adi(g)
         gorev_dosyasi, cikti = SONUC_DIR / f"{ad}.gorev.json", SONUC_DIR / f"{ad}.json"
+        isci_ciktisi = SONUC_DIR / f"{ad}.json.tmp"
         if a.devam and cikti.exists():  # onceki oturumda tamamlanmis (sira ve bosta bilgisi dosyada)
             r = json.loads(cikti.read_text(encoding="utf-8"))
             onceki += 1
@@ -727,14 +728,15 @@ def main():
             yuk, bekleme = bosta_bekle()
             gorev_dosyasi.write_text(json.dumps(g), encoding="utf-8")
             try:
-                alt_surec("--isci", "olc", "--gorev", str(gorev_dosyasi), "--cikti", str(cikti))
+                alt_surec("--isci", "olc", "--gorev", str(gorev_dosyasi), "--cikti", str(isci_ciktisi))
             except subprocess.CalledProcessError as e:  # bir olcumun hatasi oturumu durdurmaz; raporda listelenir
                 hatalar.append({"olcum": ad, "cikis_kodu": e.returncode})
                 print(f"  [{sira + 1:2d}/{len(gorevler)}] {ad:40s} HATA (cikis kodu {e.returncode}); devam ediliyor")
                 continue
-            r = json.loads(cikti.read_text(encoding="utf-8"))
+            r = json.loads(isci_ciktisi.read_text(encoding="utf-8"))
             r.update(sira=sira, sistem_cpu_once_pct=yuk, bosta_bekleme_sn=bekleme)
             cikti.write_text(json.dumps(r, ensure_ascii=False), encoding="utf-8")
+            isci_ciktisi.unlink()
             durum = f"kalibrasyon {r['kalibrasyon_sn']:.3f} sn"
         (ab if g["grup"] == "ab_shuffle" else ana).append(r)
         print(f"  [{sira + 1:2d}/{len(gorevler)}] {ad:40s} medyan {r['medyan_sn']:8.3f} sn  "
