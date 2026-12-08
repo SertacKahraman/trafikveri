@@ -1,7 +1,7 @@
 {
   "rows": {
-    "train": 6668344,
-    "test": 3081081
+    "train": 6634900,
+    "test": 3068237
   },
   "split": "ayın 1-21'i eğitim, 22+ test, Tem-Kas ayın 1'i boşluk",
   "dense_definition": "y > hücrenin eğitim dönemi p90'ı",
@@ -32,78 +32,78 @@
       ],
       "baselines": {
         "1 saat önceki değer": {
-          "mae": 21.892,
-          "rmse": 45.011,
-          "wape_pct": 20.71,
-          "r2": 0.8832,
+          "mae": 21.707,
+          "rmse": 44.516,
+          "wape_pct": 20.5,
+          "r2": 0.886,
           "dense": {
-            "tp": 99692,
-            "fp": 145301,
-            "fn": 145505,
-            "tn": 2690583,
-            "precision": 0.4069,
-            "recall": 0.4066,
-            "f1": 0.4067
+            "tp": 98840,
+            "fp": 144531,
+            "fn": 144673,
+            "tn": 2680193,
+            "precision": 0.4061,
+            "recall": 0.4059,
+            "f1": 0.406
           }
         },
         "geçen hafta aynı saat": {
-          "mae": 16.909,
-          "rmse": 35.772,
-          "wape_pct": 15.99,
-          "r2": 0.9262,
+          "mae": 16.772,
+          "rmse": 35.368,
+          "wape_pct": 15.84,
+          "r2": 0.928,
           "dense": {
-            "tp": 130409,
-            "fp": 125847,
-            "fn": 114788,
-            "tn": 2710037,
-            "precision": 0.5089,
-            "recall": 0.5319,
-            "f1": 0.5201
+            "tp": 129496,
+            "fp": 125423,
+            "fn": 114017,
+            "tn": 2699301,
+            "precision": 0.508,
+            "recall": 0.5318,
+            "f1": 0.5196
           }
         },
         "hücre-saat profili": {
-          "mae": 16.853,
-          "rmse": 32.06,
-          "wape_pct": 15.94,
-          "r2": 0.9408,
+          "mae": 16.768,
+          "rmse": 31.767,
+          "wape_pct": 15.84,
+          "r2": 0.942,
           "dense": {
-            "tp": 100198,
-            "fp": 71456,
-            "fn": 144999,
-            "tn": 2764428,
-            "precision": 0.5837,
-            "recall": 0.4086,
-            "f1": 0.4807
+            "tp": 101263,
+            "fp": 73715,
+            "fn": 142250,
+            "tn": 2751009,
+            "precision": 0.5787,
+            "recall": 0.4158,
+            "f1": 0.4839
           }
         }
       },
       "models": {
         "LightGBM": {
-          "mae": 11.417,
-          "rmse": 21.276,
-          "wape_pct": 10.8,
-          "r2": 0.9739,
-          "best_iteration": 59,
-          "final_rounds": 64,
+          "mae": 10.68,
+          "rmse": 19.177,
+          "wape_pct": 10.09,
+          "r2": 0.9788,
+          "best_iteration": 770,
+          "final_rounds": 847,
           "dense": {
-            "tp": 103329,
-            "fp": 30914,
-            "fn": 141868,
-            "tn": 2804970,
-            "precision": 0.7697,
-            "recall": 0.4214,
-            "f1": 0.5446
+            "tp": 115670,
+            "fp": 36252,
+            "fn": 127843,
+            "tn": 2788472,
+            "precision": 0.7614,
+            "recall": 0.475,
+            "f1": 0.585
           },
-          "train_sec": 29.4
+          "train_sec": 119.1
         }
       },
       "best_baseline": "hücre-saat profili",
-      "mae_improvement_vs_best_baseline_pct": 32.3,
+      "mae_improvement_vs_best_baseline_pct": 36.3,
       "feature_importance_gain_pct": {
-        "profile_veh": 89.4,
-        "lag_1h": 7.1,
+        "profile_veh": 89.2,
+        "lag_1h": 7.0,
+        "lag_168h": 1.3,
         "lag_24h": 1.3,
-        "lag_168h": 1.2,
         "is_holiday": 0.3,
         "day_of_week": 0.2,
         "hour": 0.2,
@@ -125,114 +125,114 @@
       "slices": {
         "zaman dilimi": {
           "Gece 00-05": {
-            "n": 751375,
-            "lgbm_mae": 6.076,
-            "baseline_mae": 7.226,
-            "y_mean": 46.4
+            "n": 748010,
+            "lgbm_mae": 5.804,
+            "baseline_mae": 7.148,
+            "y_mean": 46.5
           },
           "Sabah pik 06-09": {
-            "n": 517256,
-            "lgbm_mae": 15.186,
-            "baseline_mae": 25.282,
-            "y_mean": 137.5
+            "n": 516156,
+            "lgbm_mae": 14.059,
+            "baseline_mae": 25.321,
+            "y_mean": 137.6
           },
           "Gündüz 10-15": {
-            "n": 778006,
-            "lgbm_mae": 12.577,
-            "baseline_mae": 20.725,
+            "n": 776356,
+            "lgbm_mae": 12.066,
+            "baseline_mae": 20.77,
             "y_mean": 130.8
           },
           "Akşam pik 16-20": {
-            "n": 647614,
-            "lgbm_mae": 13.839,
-            "baseline_mae": 20.018,
-            "y_mean": 128.6
+            "n": 643921,
+            "lgbm_mae": 12.915,
+            "baseline_mae": 19.82,
+            "y_mean": 128.9
           },
           "Akşam 21-23": {
-            "n": 386830,
-            "lgbm_mae": 10.359,
-            "baseline_mae": 11.192,
-            "y_mean": 89.7
+            "n": 383794,
+            "lgbm_mae": 9.086,
+            "baseline_mae": 10.801,
+            "y_mean": 90.0
           }
         },
         "ay": {
           "6": {
-            "n": 392328,
-            "lgbm_mae": 13.648,
-            "baseline_mae": 16.919,
+            "n": 391488,
+            "lgbm_mae": 12.133,
+            "baseline_mae": 16.847,
             "y_mean": 101.3
           },
           "7": {
-            "n": 561056,
-            "lgbm_mae": 10.005,
-            "baseline_mae": 13.449,
+            "n": 559856,
+            "lgbm_mae": 9.341,
+            "baseline_mae": 13.567,
             "y_mean": 109.3
           },
           "8": {
-            "n": 561111,
-            "lgbm_mae": 10.126,
-            "baseline_mae": 14.936,
+            "n": 559911,
+            "lgbm_mae": 9.747,
+            "baseline_mae": 14.997,
             "y_mean": 105.9
           },
           "9": {
-            "n": 504152,
-            "lgbm_mae": 10.63,
-            "baseline_mae": 14.031,
-            "y_mean": 107.6
+            "n": 503073,
+            "lgbm_mae": 10.114,
+            "baseline_mae": 14.008,
+            "y_mean": 107.7
           },
           "10": {
-            "n": 559925,
-            "lgbm_mae": 12.89,
-            "baseline_mae": 19.891,
-            "y_mean": 113.7
+            "n": 556407,
+            "lgbm_mae": 11.901,
+            "baseline_mae": 19.465,
+            "y_mean": 113.9
           },
           "11": {
-            "n": 502509,
-            "lgbm_mae": 11.841,
-            "baseline_mae": 22.187,
-            "y_mean": 94.1
+            "n": 497502,
+            "lgbm_mae": 11.301,
+            "baseline_mae": 22.075,
+            "y_mean": 94.8
           }
         },
         "tatil": {
-          "tatil": {
-            "n": 224084,
-            "lgbm_mae": 10.819,
-            "baseline_mae": 26.058,
-            "y_mean": 82.2
-          },
           "normal gün": {
-            "n": 2856997,
-            "lgbm_mae": 11.464,
-            "baseline_mae": 16.131,
-            "y_mean": 107.6
+            "n": 2844633,
+            "lgbm_mae": 10.68,
+            "baseline_mae": 16.023,
+            "y_mean": 107.7
+          },
+          "tatil": {
+            "n": 223604,
+            "lgbm_mae": 10.68,
+            "baseline_mae": 26.25,
+            "y_mean": 82.1
           }
         },
         "hücre hacmi": {
           "düşük hacimli hücre": {
-            "n": 1027416,
-            "lgbm_mae": 3.936,
-            "baseline_mae": 4.87,
+            "n": 1023041,
+            "lgbm_mae": 3.849,
+            "baseline_mae": 4.852,
             "y_mean": 20.6
           },
           "orta": {
-            "n": 1026718,
-            "lgbm_mae": 8.726,
-            "baseline_mae": 12.404,
-            "y_mean": 69.9
+            "n": 1023204,
+            "lgbm_mae": 8.366,
+            "baseline_mae": 12.36,
+            "y_mean": 70.0
           },
           "yüksek": {
-            "n": 1026947,
-            "lgbm_mae": 21.591,
-            "baseline_mae": 33.289,
-            "y_mean": 226.7
+            "n": 1021992,
+            "lgbm_mae": 19.835,
+            "baseline_mae": 33.109,
+            "y_mean": 227.2
           }
         },
         "kasım 22-30 (18 Kas düşüşü sonrası)": {
-          "lgbm_mae": 11.841,
-          "baseline_mae": 22.187,
-          "y_mean": 94.1,
+          "lgbm_mae": 11.301,
+          "baseline_mae": 22.075,
+          "y_mean": 94.8,
           "diğer aylar y_mean": 108.0,
-          "diğer aylar lgbm_mae": 11.334
+          "diğer aylar lgbm_mae": 10.56
         }
       }
     },
@@ -254,78 +254,78 @@
       ],
       "baselines": {
         "dün aynı saat": {
-          "mae": 24.782,
-          "rmse": 52.741,
-          "wape_pct": 23.44,
-          "r2": 0.8397,
+          "mae": 24.474,
+          "rmse": 52.02,
+          "wape_pct": 23.11,
+          "r2": 0.8443,
           "dense": {
-            "tp": 113458,
-            "fp": 129983,
-            "fn": 131739,
-            "tn": 2705901,
-            "precision": 0.4661,
-            "recall": 0.4627,
-            "f1": 0.4644
+            "tp": 113537,
+            "fp": 128235,
+            "fn": 129976,
+            "tn": 2696489,
+            "precision": 0.4696,
+            "recall": 0.4662,
+            "f1": 0.4679
           }
         },
         "geçen hafta aynı saat": {
-          "mae": 16.909,
-          "rmse": 35.772,
-          "wape_pct": 15.99,
-          "r2": 0.9262,
+          "mae": 16.772,
+          "rmse": 35.368,
+          "wape_pct": 15.84,
+          "r2": 0.928,
           "dense": {
-            "tp": 130409,
-            "fp": 125847,
-            "fn": 114788,
-            "tn": 2710037,
-            "precision": 0.5089,
-            "recall": 0.5319,
-            "f1": 0.5201
+            "tp": 129496,
+            "fp": 125423,
+            "fn": 114017,
+            "tn": 2699301,
+            "precision": 0.508,
+            "recall": 0.5318,
+            "f1": 0.5196
           }
         },
         "hücre-saat profili": {
-          "mae": 16.853,
-          "rmse": 32.06,
-          "wape_pct": 15.94,
-          "r2": 0.9408,
+          "mae": 16.768,
+          "rmse": 31.767,
+          "wape_pct": 15.84,
+          "r2": 0.942,
           "dense": {
-            "tp": 100198,
-            "fp": 71456,
-            "fn": 144999,
-            "tn": 2764428,
-            "precision": 0.5837,
-            "recall": 0.4086,
-            "f1": 0.4807
+            "tp": 101263,
+            "fp": 73715,
+            "fn": 142250,
+            "tn": 2751009,
+            "precision": 0.5787,
+            "recall": 0.4158,
+            "f1": 0.4839
           }
         }
       },
       "models": {
         "LightGBM": {
-          "mae": 12.787,
-          "rmse": 24.61,
-          "wape_pct": 12.1,
-          "r2": 0.9651,
+          "mae": 12.614,
+          "rmse": 24.187,
+          "wape_pct": 11.91,
+          "r2": 0.9663,
           "best_iteration": 39,
           "final_rounds": 42,
           "dense": {
-            "tp": 91594,
-            "fp": 26697,
-            "fn": 153603,
-            "tn": 2809187,
-            "precision": 0.7743,
-            "recall": 0.3736,
-            "f1": 0.504
+            "tp": 95519,
+            "fp": 29863,
+            "fn": 147994,
+            "tn": 2794861,
+            "precision": 0.7618,
+            "recall": 0.3923,
+            "f1": 0.5179
           },
-          "train_sec": 16.8
+          "train_sec": 16.2
         }
       },
       "best_baseline": "hücre-saat profili",
-      "mae_improvement_vs_best_baseline_pct": 24.1,
+      "mae_improvement_vs_best_baseline_pct": 24.8,
       "feature_importance_gain_pct": {
         "profile_veh": 57.2,
         "lag_24h": 32.4,
-        "lag_168h": 9.1,
-        "is_holiday": 0.5,
+        "lag_168h": 9.2,
+        "is_holiday": 0.4,
         "day_of_week": 0.4,
         "DISTRICT": 0.1,
         "roll_mean_24h_d1": 0.1,
@@ -339,117 +339,117 @@
       "slices": {
         "zaman dilimi": {
           "Gece 00-05": {
-            "n": 751375,
-            "lgbm_mae": 6.365,
-            "baseline_mae": 7.226,
-            "y_mean": 46.4
+            "n": 748010,
+            "lgbm_mae": 6.269,
+            "baseline_mae": 7.148,
+            "y_mean": 46.5
           },
           "Sabah pik 06-09": {
-            "n": 517256,
-            "lgbm_mae": 16.676,
-            "baseline_mae": 25.282,
-            "y_mean": 137.5
+            "n": 516156,
+            "lgbm_mae": 16.793,
+            "baseline_mae": 25.321,
+            "y_mean": 137.6
           },
           "Gündüz 10-15": {
-            "n": 778006,
-            "lgbm_mae": 14.766,
-            "baseline_mae": 20.725,
+            "n": 776356,
+            "lgbm_mae": 14.69,
+            "baseline_mae": 20.77,
             "y_mean": 130.8
           },
           "Akşam pik 16-20": {
-            "n": 647614,
-            "lgbm_mae": 15.873,
-            "baseline_mae": 20.018,
-            "y_mean": 128.6
+            "n": 643921,
+            "lgbm_mae": 15.57,
+            "baseline_mae": 19.82,
+            "y_mean": 128.9
           },
           "Akşam 21-23": {
-            "n": 386830,
-            "lgbm_mae": 10.911,
-            "baseline_mae": 11.192,
-            "y_mean": 89.7
+            "n": 383794,
+            "lgbm_mae": 10.204,
+            "baseline_mae": 10.801,
+            "y_mean": 90.0
           }
         },
         "ay": {
           "6": {
-            "n": 392328,
-            "lgbm_mae": 18.286,
-            "baseline_mae": 16.919,
+            "n": 391488,
+            "lgbm_mae": 18.452,
+            "baseline_mae": 16.847,
             "y_mean": 101.3
           },
           "7": {
-            "n": 561056,
-            "lgbm_mae": 10.617,
-            "baseline_mae": 13.449,
+            "n": 559856,
+            "lgbm_mae": 10.52,
+            "baseline_mae": 13.567,
             "y_mean": 109.3
           },
           "8": {
-            "n": 561111,
-            "lgbm_mae": 11.045,
-            "baseline_mae": 14.936,
+            "n": 559911,
+            "lgbm_mae": 10.992,
+            "baseline_mae": 14.997,
             "y_mean": 105.9
           },
           "9": {
-            "n": 504152,
-            "lgbm_mae": 11.243,
-            "baseline_mae": 14.031,
-            "y_mean": 107.6
+            "n": 503073,
+            "lgbm_mae": 10.967,
+            "baseline_mae": 14.008,
+            "y_mean": 107.7
           },
           "10": {
-            "n": 559925,
-            "lgbm_mae": 14.537,
-            "baseline_mae": 19.891,
-            "y_mean": 113.7
+            "n": 556407,
+            "lgbm_mae": 14.027,
+            "baseline_mae": 19.465,
+            "y_mean": 113.9
           },
           "11": {
-            "n": 502509,
-            "lgbm_mae": 12.459,
-            "baseline_mae": 22.187,
-            "y_mean": 94.1
+            "n": 497502,
+            "lgbm_mae": 12.29,
+            "baseline_mae": 22.075,
+            "y_mean": 94.8
           }
         },
         "tatil": {
-          "tatil": {
-            "n": 224084,
-            "lgbm_mae": 14.39,
-            "baseline_mae": 26.058,
-            "y_mean": 82.2
-          },
           "normal gün": {
-            "n": 2856997,
-            "lgbm_mae": 12.661,
-            "baseline_mae": 16.131,
-            "y_mean": 107.6
+            "n": 2844633,
+            "lgbm_mae": 12.458,
+            "baseline_mae": 16.023,
+            "y_mean": 107.7
+          },
+          "tatil": {
+            "n": 223604,
+            "lgbm_mae": 14.602,
+            "baseline_mae": 26.25,
+            "y_mean": 82.1
           }
         },
         "hücre hacmi": {
           "düşük hacimli hücre": {
-            "n": 1027416,
-            "lgbm_mae": 4.134,
-            "baseline_mae": 4.87,
+            "n": 1023041,
+            "lgbm_mae": 4.116,
+            "baseline_mae": 4.852,
             "y_mean": 20.6
           },
           "orta": {
-            "n": 1026718,
-            "lgbm_mae": 9.538,
-            "baseline_mae": 12.404,
-            "y_mean": 69.9
+            "n": 1023204,
+            "lgbm_mae": 9.458,
+            "baseline_mae": 12.36,
+            "y_mean": 70.0
           },
           "yüksek": {
-            "n": 1026947,
-            "lgbm_mae": 24.691,
-            "baseline_mae": 33.289,
-            "y_mean": 226.7
+            "n": 1021992,
+            "lgbm_mae": 24.282,
+            "baseline_mae": 33.109,
+            "y_mean": 227.2
           }
         },
         "kasım 22-30 (18 Kas düşüşü sonrası)": {
-          "lgbm_mae": 12.459,
-          "baseline_mae": 22.187,
-          "y_mean": 94.1,
+          "lgbm_mae": 12.29,
+          "baseline_mae": 22.075,
+          "y_mean": 94.8,
           "diğer aylar y_mean": 108.0,
-          "diğer aylar lgbm_mae": 12.85
+          "diğer aylar lgbm_mae": 12.677
         }
       }
     }
   },
-  "total_sec": 60.5
+  "total_sec": 146.1
 }

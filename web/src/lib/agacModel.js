@@ -36,6 +36,19 @@ export function agacTopla(agaclar, x) {
   return top
 }
 
+// Her ağacın bu satıra katkısı (yaprak değeri). Toplamı agacTopla ile aynı; animasyon için ağaç ağaç gösterilir.
+export function agacKatkilari(agaclar, x) {
+  return agaclar.map((a) => {
+    if (a.f.length === 0) return a.v[0]
+    let n = 0
+    while (n >= 0) {
+      const v = x[a.f[n]]
+      n = Number.isNaN(v) ? (a.d[n] ? a.l[n] : a.r[n]) : v <= a.t[n] ? a.l[n] : a.r[n]
+    }
+    return a.v[-n - 1]
+  })
+}
+
 // Hücre c, saat k için girdiler (Python'daki sırayla). Ölçülmemiş saat: olağan ortalamayla doldurulur.
 export function girdiler(m, c, k) {
   const n = m.saat_sayisi

@@ -282,27 +282,28 @@ function BolumSeritleri() {
 // Gerçek satırlar (ham CSV data/raw/2024-06_ibb_trafik.csv, 3 Haziran 2024, yerel saat)
 const SATIRLAR = [['2024-06-03 11:00', 'sx7fvc', 77], ['2024-06-03 11:00', 'sx7fvb', 76], ['2024-06-03 12:00', 'sx7fvc', 65], ['2024-06-03 12:00', 'sx7fvb', 60]]
 function SnappyKarti() {
-  const cubuk = (mb, renk, ad) => (
+  // Renkler Öğrenci 1'in disk/okuma slaytlarıyla aynı: CSV = warn (turuncu), Parquet = ok (yeşil)
+  const cubuk = (mb, renk, yazi, ad) => (
     <div className="flex items-center gap-3">
-      <div className="w-40 shrink-0 text-sm font-semibold text-ink-muted">{ad}</div>
-      <div className="h-6 flex-1 rounded bg-night-800"><div className={`h-6 rounded ${renk}`} style={{ width: `${(mb / 775.1) * 100}%` }} /></div>
-      <div className="w-20 shrink-0 text-right font-bold num">{mb.toLocaleString('tr-TR')} MB</div>
+      <div className={`w-40 shrink-0 text-sm font-semibold ${yazi}`}>{ad}</div>
+      <div className="h-6 flex-1 overflow-hidden rounded-lg bg-night-800"><div className={`h-6 rounded-lg ${renk}`} style={{ width: `${(mb / 775.1) * 100}%` }} /></div>
+      <div className={`w-20 shrink-0 text-right font-extrabold num ${yazi}`}>{mb.toLocaleString('tr-TR')} MB</div>
     </div>
   )
   return (
     <div className="space-y-4">
       <div className="text-xl font-bold">Snappy: hızlı sıkıştırma</div>
       <div className="space-y-2">
-        {cubuk(775.1, 'bg-night-600', 'Ham CSV (6 ay)')}
-        {cubuk(67.87, 'bg-taxi', 'Parquet + Snappy')}
+        {cubuk(775.1, 'bg-warn', 'text-warn', 'Ham CSV (6 ay)')}
+        {cubuk(67.87, 'bg-ok', 'text-ok', 'Parquet + Snappy')}
       </div>
       <div className="grid grid-cols-[auto_1fr] gap-3 text-sm">
-        <div className="rounded-xl border border-night-700 p-3">
-          <div className="mb-2 font-semibold text-ink-muted">CSV: satır satır</div>
+        <div className="rounded-xl border border-warn/50 bg-night-850 p-3">
+          <div className="mb-2 font-semibold text-warn">CSV: satır satır</div>
           {SATIRLAR.map((r, i) => <div key={i} className="whitespace-nowrap font-mono text-xs leading-relaxed">{r.join(',')}</div>)}
         </div>
-        <div className="rounded-xl border border-taxi/50 p-3">
-          <div className="mb-2 font-semibold text-taxi-ink">Parquet: sütun sütun</div>
+        <div className="rounded-xl border border-ok/50 bg-night-850 p-3">
+          <div className="mb-2 font-semibold text-ok">Parquet: sütun sütun</div>
           {[['saat', SATIRLAR.map((r) => r[0].slice(11))], ['geohash', SATIRLAR.map((r) => r[1])], ['araç', SATIRLAR.map((r) => r[2])]].map(([ad, d]) => (
             <div key={ad} className="whitespace-nowrap font-mono text-xs leading-relaxed"><span className="text-ink-faint">{ad}:</span> {d.join(' ')}</div>
           ))}
@@ -492,13 +493,13 @@ function GirdiKatkisi() {
         </div>
         <div className="grid content-start gap-3">
           <Kart baslik="Asıl işi yapan dört girdi" ton="text-ok">
-            <strong>1 saat önce, saat, dün aynı saat, geçen hafta aynı saat.</strong> Her biri çıkarılınca hata yaklaşık 0,3 araç artıyor.
+            <strong>1 saat önce, saat, dün aynı saat, geçen hafta aynı saat.</strong> Her biri çıkarılınca hata 0,1–0,4 araç artıyor.
           </Kart>
           <Kart baslik="Gereksiz: atıyoruz" ton="text-warn">
             2 ve 3 saat önce, son 3 / 24 saat ort., hafta sonu: <Atif kart={<KorelasyonKarti />} genislik={760} simge="ⓘ">1 saat önce ile aynı bilgiyi taşıyorlar</Atif>.
           </Kart>
           <Kart baslik="Ağaçta kullanılanlar: kalıyor" ton="text-taxi-ink">
-            Haftanın günü, olağan ortalama, tatil, okul. Ağaçlar bunları sık soruyor (haftanın günü bölmelerin <strong>%{f1(o.split_pct.day_of_week)}</strong>'inde); eksi farklar gürültü bandında.
+            Haftanın günü, olağan ortalama, tatil, okul. Ağaçlar bunları sık soruyor (haftanın günü bölmelerin <strong>%{f1(o.split_pct.day_of_week)}</strong>'inde); eksi farklar Temmuz (yalnız Haziran'la eğitim) ve Kasım'dan geliyor, diğer aylarda gürültü bandında.
           </Kart>
         </div>
       </div>
@@ -542,7 +543,7 @@ function NeyleEgitmiyoruz() {
     ['Karıştırılmış komşu', o.kontrol_mae, 'bg-warn', <Atif key="a" kart={<KaristirmaKarti />} genislik={720} simge="ⓘ">Karıştırılmış komşu</Atif>],
     ['Gerçek komşu', o.komsulu_mae, 'bg-ok', null],
   ]
-  const min = 11.4, max = 11.95
+  const min = 11.8, max = 12.1
   const cekilis = o.komsusuz_mae - o.kontrol_mae
   const bilgi = o.kontrol_mae - o.komsulu_mae
   return (
@@ -575,7 +576,7 @@ function NeyleEgitmiyoruz() {
         </Kart>
       </div>
       <p className="mt-[clamp(0.6rem,2vh,1rem)] text-[clamp(0.95rem,2.4vh,1.1rem)] text-ink-muted">
-        Çubuklar 11,4'ten başlıyor; farklar küçük. Sonuç: komşu bilgisi bu veride neredeyse hiçbir şey katmıyor, modele <strong className="text-ink">eklemedik</strong>.
+        Çubuklar 11,8'den başlıyor; farklar küçük. Sonuç: komşu bilgisi bu veride hiçbir şey katmıyor (gerçek komşu karıştırılmıştan bile ayırt edilemiyor), modele <strong className="text-ink">eklemedik</strong>.
       </p>
     </article>
   )
@@ -586,16 +587,16 @@ function NeyleEgitmiyoruz() {
 // ESKİ ölçüm: her ayın 1–21'i eğitim, 22+ test; 13 girdi. İleriye kayan + 8 girdiyle yeniden ölçülecek.
 const ESKI = [
   // [ad, MAE, eğitim sn, tür]
-  ['Basit: 1 saat önceki değer', 21.892, 0, 'basit'],
-  ['Basit: olağan ortalama', 16.853, 0, 'basit'],
-  ['Doğrusal regresyon', 14.771, 1.8, 'dogrusal'],
-  ['Tek karar ağacı', 11.837, 52.3, 'agac'],
-  ['LightGBM', 11.676, 8.3, 'agac'],
-  ['XGBoost', 11.381, 62.4, 'agac'],
-  ['Rastgele orman (%20)', 11.281, 31.5, 'agac'],
+  ['Basit: 1 saat önceki değer', 21.707, 0, 'basit'],
+  ['Basit: olağan ortalama', 16.768, 0, 'basit'],
+  ['Doğrusal regresyon', 14.770, 0.9, 'dogrusal'],
+  ['Tek karar ağacı', 11.640, 33.3, 'agac'],
+  ['LightGBM', 11.171, 18.9, 'agac'],
+  ['XGBoost', 10.972, 61.3, 'agac'],
+  ['Rastgele orman (%20)', 11.096, 30.8, 'agac'],
 ]
-const SPARK = { mae: 12.269, sn: 164.1, satir: 1001554, oran: 15 }
-const LGBM_ESKI = { mae: 11.676, sn: 8.3, satir: 6668344 }
+const SPARK = { mae: 12.119, sn: 99.5, satir: 995767, oran: 15 }
+const LGBM_ESKI = { mae: 11.171, sn: 18.9, satir: 6634900 }
 
 function OnSonuc({ girdi = ' ve 13 girdiyle', ek = '' }) {
   return (
@@ -764,7 +765,6 @@ function Soru3() {
 function Sonuclar() {
   const ay = Object.entries(ileri.ileriye_kayan)
   const ort = (k) => ay.reduce((t, [, v]) => t + v.tum_ay[k], 0) / ay.length
-  const max = 21
   return (
     <article>
       <div className="text-sm font-semibold tracking-[0.2em] text-taxi-ink">PANEL 4 · SONUÇLAR</div>
@@ -774,30 +774,39 @@ function Sonuclar() {
       </div>
       <div className="mt-[clamp(0.6rem,2vh,1rem)] grid gap-4 lg:grid-cols-[1.5fr_1fr]">
         <div className="rounded-2xl border border-night-700 bg-night-850 p-[clamp(0.8rem,2.4vh,1.25rem)]">
-          <div className="mb-2 flex flex-wrap gap-x-5 gap-y-1 text-sm text-ink-muted">
-            <span className="flex items-center gap-1.5"><i className="h-3 w-3 rounded bg-ok" />modelimiz</span>
-            <span className="flex items-center gap-1.5"><i className="h-3 w-3 rounded bg-night-600" />basit tahmin (olağan ortalama)</span>
-          </div>
-          <div className="grid gap-[clamp(0.4rem,1.3vh,0.7rem)]">
-            {ay.map(([k, v]) => {
-              const ad = AYLAR.find((a) => a[1] === k)?.[0] ?? k
-              return (
-                <div key={k} className="grid grid-cols-[5.5rem_1fr_6.5rem] items-center gap-3">
-                  <div><div className="font-bold">{ad}</div><div className="text-xs text-ink-faint">{v.egitim_aylari.length} ay eğitim</div></div>
-                  <div className="grid gap-1">
-                    <div className="flex items-center gap-2"><div className="h-[clamp(0.6rem,1.6vh,0.85rem)] rounded bg-ok" style={{ width: `${(v.tum_ay.lightgbm_mae / max) * 100}%` }} /><span className="text-sm num"><strong>{f2(v.tum_ay.lightgbm_mae)}</strong></span></div>
-                    <div className="flex items-center gap-2"><div className="h-[clamp(0.6rem,1.6vh,0.85rem)] rounded bg-night-600" style={{ width: `${(v.tum_ay.profil_mae / max) * 100}%` }} /><span className="text-sm text-ink-muted num">{f2(v.tum_ay.profil_mae)}</span></div>
-                  </div>
-                  <div className="text-right"><strong className="text-xl text-ok num">%{f1(v.tum_ay.iyilesme_pct)}</strong><div className="text-xs text-ink-faint">daha az hata</div></div>
-                </div>
-              )
-            })}
-          </div>
-          <p className="mt-3 text-sm text-ink-muted">Ortalama hata (araç), ayın bütün ölçülmüş saatleri (~1,7 milyon satır).</p>
+          <table className="w-full text-left">
+            <thead>
+              <tr className="border-b border-night-700 text-sm text-ink-muted">
+                <th className="pb-2 font-semibold">Ay</th>
+                <th className="pb-2 text-right font-semibold">Gerçekte</th>
+                <th className="pb-2 pl-6 text-right font-semibold text-ok">Model dedi</th>
+                <th className="pb-2 pl-6 font-semibold text-ok">Model hata payı</th>
+                <th className="pb-2 pl-6 font-semibold">Basit tahmin hata payı</th>
+              </tr>
+            </thead>
+            <tbody className="text-[clamp(1rem,2.6vh,1.2rem)]">
+              {ay.map(([k, v]) => {
+                const ad = AYLAR.find((a) => a[1] === k)?.[0] ?? k
+                const t = v.tum_ay
+                const wape = t.model_wape_pct ?? (t.lightgbm_mae / t.gercek_ort) * 100
+                const pwape = t.profil_wape_pct ?? (t.profil_mae / t.gercek_ort) * 100
+                return (
+                  <tr key={k} className="border-b border-night-700/50 last:border-0">
+                    <td className="py-[clamp(0.35rem,1.2vh,0.6rem)] font-bold">{ad}</td>
+                    <td className="text-right num">{Math.round(t.gercek_ort)} araç</td>
+                    <td className="pl-6 text-right num">{t.model_tahmin_ort != null ? <strong className="text-ok">{Math.round(t.model_tahmin_ort)} araç</strong> : <span className="text-ink-faint">…</span>}</td>
+                    <td className="pl-6 num"><strong className="text-ok">±{Math.round(t.lightgbm_mae)} araç</strong> <span className="text-ink-muted">(±%{Math.round(wape)})</span></td>
+                    <td className="pl-6 text-ink-muted num">±{Math.round(t.profil_mae)} araç (±%{Math.round(pwape)})</td>
+                  </tr>
+                )
+              })}
+            </tbody>
+          </table>
+          <p className="mt-3 text-sm text-ink-muted">Bir hücreden bir saatte geçen araç; ayın bütün ölçülmüş saatlerinin ortalaması (~1,7 milyon satır). Hata payı: her saatte tahmin ile gerçek arasındaki farkın ortalaması; yüzde, bu farkların toplamının gerçek araç toplamına oranı (WAPE). Her ay, yalnız önceki aylarla eğitilen modelle tahmin edildi.</p>
         </div>
         <div className="grid content-start gap-3">
           <Kart baslik="Ortalama" ton="text-ok">
-            Bir saat sonrasını ortalama <strong>{f1(ort('lightgbm_mae'))} araç</strong> hatayla tahmin ediyoruz. Basit tahmin {f1(ort('profil_mae'))} araç yanılıyor.
+            Saatte ortalama <strong>{Math.round(ort('gercek_ort'))} araç</strong> geçen bir hücrede bir saat sonrasını <strong>±{f1(ort('lightgbm_mae'))} araç</strong> hatayla tahmin ediyoruz. Basit tahmin ±{f1(ort('profil_mae'))} araç yanılıyor.
           </Kart>
           <Kart baslik="Her ay geçiyor" ton="text-taxi-ink">
             5 denemenin hepsinde model basit tahminden %{f1(Math.min(...ay.map(([, v]) => v.tum_ay.iyilesme_pct)))}–{f1(Math.max(...ay.map(([, v]) => v.tum_ay.iyilesme_pct)))} daha az hata yapıyor.

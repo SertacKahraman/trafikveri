@@ -1,22 +1,45 @@
 {
   "timings_sec": {
-    "build_and_write": 99.0,
-    "verification": 24.64
+    "build_and_write": 181.36,
+    "verification": 46.14
   },
-  "output_parquet_size_mb": 200.95,
+  "output_parquet_size_mb": 209.27,
   "target": "NUMBER_OF_VEHICLES (t saati); ozellikler t-1 ve oncesi; modelde log1p",
   "grid": {
     "hours": 4392,
     "outage_hours": 95,
     "published_hours": 4297,
-    "cells_in_cleaned": 2420,
-    "cells_kept": 2364,
+    "partial_hours": 9,
+    "partial_rows_dropped": 16160,
+    "dip_rule": "tatil disi; hucre basi ort. < %55 x min(onceki, sonraki saat)",
+    "dip_hours": [
+      {
+        "date_time": "2024-06-09 22:00",
+        "ratio_to_neighbors": 0.376
+      },
+      {
+        "date_time": "2024-10-21 18:00",
+        "ratio_to_neighbors": 0.461
+      },
+      {
+        "date_time": "2024-10-24 16:00",
+        "ratio_to_neighbors": 0.462
+      },
+      {
+        "date_time": "2024-11-12 14:00",
+        "ratio_to_neighbors": 0.545
+      }
+    ],
+    "dip_rows_dropped": 9297,
+    "usable_hours_for_coverage": 4284,
+    "cells_in_cleaned": 2415,
+    "cells_kept": 2359,
     "cells_dropped_low_coverage": 56,
     "min_coverage": 0.5,
-    "observed_rows_dropped_with_cells": 39839,
-    "panel_rows": 10382688,
-    "observed_rows": 10029673,
-    "missing_rows": 353015
+    "observed_rows_dropped_with_cells": 39799,
+    "panel_rows": 10360728,
+    "observed_rows": 9982785,
+    "missing_rows": 377943
   },
   "split": {
     "train": "ayin 1-21'i",
@@ -26,20 +49,20 @@
   "by_split": [
     {
       "split": "train",
-      "rows": 7148736,
-      "observed_rows": 6948592,
-      "missing_pct": 2.8,
-      "y_mean": 108.48,
+      "rows": 7133616,
+      "observed_rows": 6914548,
+      "missing_pct": 3.07,
+      "y_mean": 108.67,
       "y_median": 60.0,
       "from": "2024-06-01 00:00:00",
       "to": "2024-11-21 23:00:00"
     },
     {
       "split": "test",
-      "rows": 3233952,
-      "observed_rows": 3081081,
-      "missing_pct": 4.73,
-      "y_mean": 105.72,
+      "rows": 3227112,
+      "observed_rows": 3068237,
+      "missing_pct": 4.92,
+      "y_mean": 105.88,
       "y_median": 59.0,
       "from": "2024-06-22 00:00:00",
       "to": "2024-11-30 23:00:00"
@@ -48,20 +71,20 @@
   "feature_imputation": {
     "policy": "Yalnizca gecmis ozellikler doldurulur; profil = train, tatil disi, gozlenen satirlarin (GEOHASH, is_weekend, hour) ortalamasi; yoksa GEOHASH train ortalamasi. Hedef doldurulmaz.",
     "imputed_lag_pct_on_observed_rows": {
-      "lag_1h": 0.97,
-      "lag_2h": 1.19,
-      "lag_3h": 1.4,
-      "lag_24h": 2.12,
-      "lag_168h": 3.06
+      "lag_1h": 1.15,
+      "lag_2h": 1.43,
+      "lag_3h": 1.63,
+      "lag_24h": 2.36,
+      "lag_168h": 3.29
     },
     "remaining_nulls": {
-      "lag_1h": 2364,
-      "lag_2h": 4728,
-      "lag_3h": 7092,
-      "lag_24h": 56736,
-      "lag_168h": 397152,
-      "roll_mean_3h": 2364,
-      "roll_mean_24h": 2364,
+      "lag_1h": 2359,
+      "lag_2h": 4718,
+      "lag_3h": 7077,
+      "lag_24h": 56616,
+      "lag_168h": 396312,
+      "roll_mean_3h": 2359,
+      "roll_mean_24h": 2359,
       "profile_veh": 0
     }
   },
@@ -69,21 +92,29 @@
     "grid_complete": true,
     "observed_rows_match_source": true,
     "lag_1h_exact": {
-      "n": 10027345,
+      "n": 9980462,
       "mismatch": 0
     },
     "lag_168h_exact": {
-      "n": 9639147,
+      "n": 9597026,
       "mismatch": 0
-    }
+    },
+    "time_flags_match_cleaned": {
+      "n": 9982785,
+      "is_holiday_mismatch": 0,
+      "holiday_name_mismatch": 0,
+      "is_school_open_mismatch": 0
+    },
+    "partial_hour_targets_left": 0,
+    "dip_hour_targets_left": 0
   },
   "problem_evidence": {
     "hourly_mean_vehicles": {
-      "min_hourly_mean": 29.5,
-      "max_hourly_mean": 155.9
+      "min_hourly_mean": 29.4,
+      "max_hourly_mean": 156.0
     },
     "target_distribution": {
-      "median": 59.0,
+      "median": 60.0,
       "max": 1684.0,
       "skewness": 2.59,
       "skewness_log1p": -0.36

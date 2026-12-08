@@ -70,10 +70,20 @@ def egit(ogret, dogrula):
 
 
 def olc(t, p):
-    mae = mean_absolute_error(t["y"], p)
-    prof = mean_absolute_error(t["y"], t["profile_veh"])
+    y = t["y"].to_numpy()
+    pr = t["profile_veh"].to_numpy()
+    mae = mean_absolute_error(y, p)
+    prof = mean_absolute_error(y, pr)
     return {"satir": len(t), "lightgbm_mae": round(float(mae), 3), "profil_mae": round(float(prof), 3),
-            "iyilesme_pct": round((1 - mae / prof) * 100, 1)}
+            "iyilesme_pct": round((1 - mae / prof) * 100, 1),
+            # Site için: gerçek ve tahmin ortalaması, yön (sapma = tahmin - gerçek; eksi = az söylüyor),
+            # hata payı yüzdesi (WAPE = toplam |hata| / toplam gerçek) ve fazla/az söylenen saat oranı
+            "gercek_ort": round(float(y.mean()), 2),
+            "model_tahmin_ort": round(float(p.mean()), 2), "model_sapma": round(float((p - y).mean()), 3),
+            "model_wape_pct": round(float(np.abs(p - y).sum() / y.sum() * 100), 2),
+            "model_fazla_pct": round(float((p > y).mean() * 100), 1), "model_az_pct": round(float((p < y).mean() * 100), 1),
+            "profil_tahmin_ort": round(float(pr.mean()), 2), "profil_sapma": round(float((pr - y).mean()), 3),
+            "profil_wape_pct": round(float(np.abs(pr - y).sum() / y.sum() * 100), 2)}
 
 
 sonuc = {"ileriye_kayan": {}, "bizim_bolme": {}}
