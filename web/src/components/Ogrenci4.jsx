@@ -156,15 +156,53 @@ const YONTEMLER = [
 ]
 const SEMA_RENK = { E: 'bg-taxi', T: 'bg-signal', D: 'bg-taxi/40', Y: 'bg-night-800 border border-night-600' }
 
+// Rastgele gün bölmesinde sızıntı örneği. Gerçek değerler: sxk9n2 (Kadıköy), yerel saat 08:00, model_panel (y ve lag_24h).
+// 11 Haziran satırının lag_24h değeri (724) = 10 Haziran'ın gerçek değeri. E/T dağılımı örnek amaçlı.
+const SIZINTI = [['8 Haz', 'Cmt', 'E', 477], ['9 Haz', 'Paz', 'E', 245], ['10 Haz', 'Pzt', 'T', 724],
+  ['11 Haz', 'Sal', 'E', 718], ['12 Haz', 'Çar', 'T', 716], ['13 Haz', 'Per', 'E', 519]]
+
+function SizintiGorsel() {
+  return (
+    <div className="rounded-2xl border border-night-700 bg-night-850 px-4 py-[clamp(0.5rem,1.5vh,0.8rem)]">
+      <div className="mb-2 flex flex-wrap items-baseline justify-between gap-x-4">
+        <div className="text-[clamp(1.05rem,2.7vh,1.25rem)] font-bold">Rastgele gün bölmesi (%70 / %30): <span className="text-warn">testin cevabı eğitime sızar</span></div>
+        <div className="text-sm text-ink-muted">Kadıköy (sxk9n2), saat 08:00 · gerçek değerler</div>
+      </div>
+      <div className="grid grid-cols-6 gap-2.5">
+        {SIZINTI.map(([g, ad, t, y]) => (
+          <div key={g} className={`rounded-xl px-3 py-1.5 text-on-taxi ${t === 'T' ? 'bg-signal' : 'bg-taxi'}`}>
+            <div className="flex items-baseline justify-between gap-2 text-sm font-bold">
+              <span>{g} {ad}</span><span className="text-xs tracking-[0.12em] opacity-85">{t === 'T' ? 'TEST' : 'EĞİTİM'}</span>
+            </div>
+            <div className="text-[clamp(1.05rem,2.8vh,1.3rem)] font-extrabold num">
+              {g === '10 Haz' ? <span className="rounded-md bg-night-850 px-1.5 text-warn">{y}</span> : y} <span className="text-sm font-semibold">araç</span>
+            </div>
+            {g === '11 Haz' && (
+              <div className="mt-0.5 rounded-md bg-night-850 px-1.5 text-xs text-ink">
+                <span className="text-warn">←</span> girdi "dün 08:00": <strong className="text-warn num">724</strong>
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+      <p className="mt-2 text-[clamp(0.9rem,2.3vh,1.05rem)] leading-snug">
+        Model 10 Haziran'ı tahmin edecek, ama eğitimdeki 11 Haziran satırının "dün aynı saat" girdisi tam da bu cevap: <strong className="text-warn num">724</strong>. Gerçek hayatta yarını bilemezsiniz: bu tahmin değil, <strong>boşluk doldurma</strong>.
+      </p>
+    </div>
+  )
+}
+
 function NedenBuYontem() {
   return (
     <article>
       <div className="text-sm font-semibold tracking-[0.2em] text-taxi-ink">PANEL 4 · LİTERATÜRDEKİ BÖLME YÖNTEMLERİ</div>
       <h2 className="mt-2 text-[clamp(1.6rem,4.6vh,2.25rem)] font-extrabold leading-tight">Neden bu yöntem?</h2>
-      <p className="mt-1 mb-[clamp(0.6rem,2vh,1rem)] text-[clamp(1.05rem,2.8vh,1.35rem)] text-ink-muted">
+      <p className="mt-1 mb-[clamp(0.4rem,1.2vh,0.7rem)] text-[clamp(1.05rem,2.8vh,1.35rem)] text-ink-muted">
         Trafik düzeni zamanla değişiyor (bayram, okul). Literatür bu durumda <strong className="text-ink">ileriye kayan değerlendirmeyi</strong> öneriyor.
       </p>
-      <div className="rounded-2xl border border-night-700 bg-night-850 px-5 py-[clamp(0.4rem,1.5vh,0.75rem)]">
+      <SizintiGorsel />
+      <div className="mt-[clamp(0.4rem,1.2vh,0.7rem)]" />
+      <div className="rounded-2xl border border-night-700 bg-night-850 px-5 py-[clamp(0.2rem,0.8vh,0.5rem)]">
         <table className="w-full text-left">
           <thead className="text-sm uppercase tracking-[0.12em] text-ink-muted">
             <tr className="whitespace-nowrap"><th className="py-1.5">Yöntem</th><th className="w-[12rem] pr-6">6 ay (örnek)</th><th className="pr-6">Gelecek görülür mü?</th><th>Sınanan dönem</th></tr>
@@ -172,9 +210,9 @@ function NedenBuYontem() {
           <tbody>
             {YONTEMLER.map(([ad, sema, acik, gelecek, donem, , biz]) => (
               <tr key={ad} className="border-t border-night-700 align-middle">
-                <td className="py-[clamp(0.35rem,1.3vh,0.7rem)] pr-6">
+                <td className="py-[clamp(0.2rem,0.8vh,0.45rem)] pr-6">
                   <div className={`text-[clamp(1.1rem,2.9vh,1.35rem)] font-bold ${biz ? 'text-ok' : ''}`}>{ad}</div>
-                  <div className="text-[clamp(0.9rem,2.3vh,1.05rem)] leading-snug text-ink-muted">{acik}</div>
+                  <div className="text-[clamp(0.85rem,2.1vh,0.98rem)] leading-snug text-ink-muted">{acik}</div>
                 </td>
                 <td className="pr-6">
                   <div className="flex gap-1">{[...sema].map((c, i) => <i key={i} className={`h-6 flex-1 rounded ${SEMA_RENK[c]}`} />)}</div>
@@ -186,10 +224,6 @@ function NedenBuYontem() {
           </tbody>
         </table>
       </div>
-      <p className="mt-[clamp(0.6rem,2vh,1rem)] rounded-2xl border-l-4 border-ok bg-night-850 px-5 py-3 text-[clamp(1rem,2.6vh,1.2rem)] leading-snug">
-        Tek kronolojik bölme yalnız <strong>bir ayı</strong> sınıyor; bloklu çapraz doğrulama model test ayından <strong>sonrasını</strong> da görüyor.
-        İleriye kayan ikisinin iyi yanını birleştiriyor: <strong className="text-ok">geleceği görmez, 5 dönemi sınar.</strong> 
-      </p>
       <p className="mt-3 text-sm text-ink-faint">Kaynaklar: Li vd. 2018 (DCRNN; METR-LA, PEMS-BAY) · Bergmeir &amp; Benítez 2012 · Cerqueira, Torgo &amp; Mozetič 2020, Machine Learning 109.</p>
     </article>
   )
