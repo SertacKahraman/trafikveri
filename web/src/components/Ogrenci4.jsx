@@ -247,8 +247,8 @@ function ProfilKarti() {
         </div>
         <div className="mt-2 text-base text-ink-muted">
           y: <strong className="text-ink">aynı hücre</strong> · <strong className="text-ink">aynı saat</strong> · <strong className="text-ink">aynı gün türü</strong> (hafta içi / sonu)
-          · yalnız <strong className="text-taxi-ink">eğitim ayları</strong> · tatil hariç
         </div>
+        <div className="text-base text-ink-muted">yalnız <strong className="text-taxi-ink">eğitim ayları</strong> · tatil hariç</div>
       </div>
       <div className="rounded-xl border border-night-700 p-3">
         <div className="mb-2 text-sm font-semibold text-taxi-ink">Örnek: sx7fvb, hafta içi, 11:00</div>
