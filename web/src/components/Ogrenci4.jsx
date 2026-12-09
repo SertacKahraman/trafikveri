@@ -238,22 +238,23 @@ const PROFIL_ORNEK = [['Temmuz', 'Haziran', 12, 71.9], ['Ağustos', 'Haz–Tem',
 function ProfilKarti() {
   return (
     <div className="space-y-3">
-      <div className="text-xl font-bold">Olağan ortalama nedir?</div>
-      <p className="leading-snug">Bir yerin, belli bir saatteki <strong>normal trafiği</strong>. Üç adımda hesaplanıyor:</p>
-      <ol className="list-decimal space-y-1 pl-6 leading-snug">
-        <li><strong>Üç şeyi sabitle:</strong> hücre, saat, gün türü. Örnek: sx7fvb hücresi, saat 11:00, hafta içi.</li>
-        <li><strong>Eğitim aylarında bu üçüne uyan bütün ölçümleri topla.</strong> Tatil günleri alınmaz, çünkü normal günü temsil etmezler.</li>
-        <li><strong>Ortalamasını al.</strong> Çıkan sayı: "sx7fvb'de hafta içi 11:00'de genelde 70 araç geçer."</li>
-      </ol>
-      <p className="leading-snug">
-        <strong>Hangi günler giriyor?</strong> Yalnız <strong>eğitim ayları</strong>. Test ayının hiçbir günü girmez: Ekim'i tahmin ederken ortalama
-        Haziran–Eylül'den gelir; 31 Ekim'i tahmin ederken bile 1–30 Ekim içine alınmaz. Sayı test ayı boyunca sabit kalır.
-      </p>
+      <div className="text-xl font-bold">Olağan ortalama</div>
+      <div className="rounded-xl border border-night-700 px-4 py-3 text-center">
+        <div className="text-2xl font-bold num">
+          O.O. = <span className="inline-flex flex-col items-center align-middle leading-tight">
+            <span className="border-b-2 border-ink px-2">y<sub>1</sub> + y<sub>2</sub> + … + y<sub>n</sub></span><span>n</span>
+          </span>
+        </div>
+        <div className="mt-2 text-base text-ink-muted">
+          y: <strong className="text-ink">aynı hücre</strong> · <strong className="text-ink">aynı saat</strong> · <strong className="text-ink">aynı gün türü</strong> (hafta içi / sonu)
+          · yalnız <strong className="text-taxi-ink">eğitim ayları</strong> · tatil hariç
+        </div>
+      </div>
       <div className="rounded-xl border border-night-700 p-3">
-        <div className="mb-2 text-sm font-semibold text-taxi-ink">sx7fvb, hafta içi, saat 11:00: her denemede yeniden hesaplanıyor</div>
+        <div className="mb-2 text-sm font-semibold text-taxi-ink">Örnek: sx7fvb, hafta içi, 11:00</div>
         <table className="w-full text-left text-base">
           <thead className="text-sm text-ink-muted">
-            <tr><th className="py-1">Tahmin edilen ay</th><th>Ortalamaya giren aylar</th><th>Kaç ölçüm</th><th>Olağan ortalama</th></tr>
+            <tr><th className="py-1">Tahmin edilen ay</th><th>Giren aylar</th><th>n</th><th>O.O.</th></tr>
           </thead>
           <tbody className="num">
             {PROFIL_ORNEK.map(([ay, egitim, n, v]) => (
@@ -264,9 +265,6 @@ function ProfilKarti() {
           </tbody>
         </table>
       </div>
-      <p className="leading-snug">
-        <strong className="text-warn">Neden test ayı girmiyor?</strong> Girseydi, tahmin ettiğimiz günün gerçek değeri ortalamanın içinde olurdu: cevap modele sızardı.
-      </p>
     </div>
   )
 }
