@@ -149,11 +149,30 @@ function IleriyeKayanSema() {
 
 // Literatürdeki bölme yöntemleri (hover kartı). Kaynaklar: Li vd. 2018 (DCRNN, METR-LA/PEMS-BAY 70/10/20),
 // Bergmeir & Benítez 2012 (bloklu çapraz doğrulama), Cerqueira vd. 2020 (Machine Learning; durağan olmayan seride tekrarlı ileriye dönük test)
+const AY6 = ['Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas']
 const YONTEMLER = [
-  ['Tek kronolojik bölme', 'EEEEDT', "Trafik kıyas setlerinde standart: %70 eğitim, %10 doğrulama, %20 test.", 'Hayır', '1', '1', false],
-  ['Bloklu çapraz doğrulama', 'ETEEEE', 'Her ay sırayla test; önceki ve sonraki aylar eğitim.', 'Evet', '6', '6', false],
+  ['2. yol: Tek kronolojik bölme', 'EEEETT', 'İlk aylar eğitim, son aylar test. Literatürde standart.',
+    'Geleceği görmez ama yalnız bir kez sınar: tek sonuç. Test ayları tuhafsa sonuç yanıltır.', false],
+  ['3. yol: Bloklu çapraz doğrulama', 'ETEEEE', 'Her ay sırayla test olur, geri kalan aylar eğitim.',
+    "Temmuz'u test ederken Ağustos–Kasım'la eğitilmiş olur: model geleceği görür.", true],
 ]
-const SEMA_RENK = { E: 'bg-taxi', T: 'bg-signal', D: 'bg-taxi/40', Y: 'bg-night-800 border border-night-600' }
+
+function AySeridi({ sema, gelecekVurgu }) {
+  const t = sema.indexOf('T')
+  return (
+    <div className="grid grid-cols-6 gap-1.5">
+      {[...sema].map((c, i) => {
+        const gelecek = gelecekVurgu && c === 'E' && i > t
+        return (
+          <div key={i} className={`relative rounded-lg px-2 pt-1 pb-4 text-on-taxi ${c === 'T' ? 'bg-signal' : 'bg-taxi'} ${gelecek ? 'ring-[3px] ring-warn ring-offset-2 ring-offset-night-850' : ''}`}>
+            <div className="text-sm font-bold">{AY6[i]}</div>
+            <span className="absolute bottom-0.5 right-1.5 text-sm font-extrabold opacity-90">{c}</span>
+          </div>
+        )
+      })}
+    </div>
+  )
+}
 
 // Rastgele gün bölmesinde sızıntı örneği. Gerçek değerler: sxk9n2 (Kadıköy), yerel saat 08:00, model_panel (y ve lag_24h).
 // 11 Haziran satırının lag_24h değeri (724) = 10 Haziran'ın gerçek değeri. E/T dağılımı örnek amaçlı.
@@ -164,7 +183,7 @@ function SizintiGorsel() {
   return (
     <div className="rounded-2xl border border-night-700 bg-night-850 px-4 py-[clamp(0.5rem,1.5vh,0.8rem)]">
       <div className="mb-2 flex flex-wrap items-baseline justify-between gap-x-4">
-        <div className="text-[clamp(1.05rem,2.7vh,1.25rem)] font-bold">Rastgele gün bölmesi (%70 / %30): <span className="text-warn">testin cevabı eğitime sızar</span></div>
+        <div className="text-[clamp(1.05rem,2.7vh,1.25rem)] font-bold">1. yol: Rastgele gün bölmesi (%70 / %30). <span className="text-warn">Sorun: testin cevabı eğitime sızar</span></div>
         <div className="text-sm text-ink-muted">Kadıköy (sxk9n2) saat 08:00'de araç sayısı kaçtır?</div>
       </div>
       <div className="grid grid-cols-6 gap-2.5">
@@ -197,27 +216,15 @@ function NedenBuYontem() {
       </p>
       <SizintiGorsel />
       <div className="mt-[clamp(0.4rem,1.2vh,0.7rem)]" />
-      <div className="rounded-2xl border border-night-700 bg-night-850 px-5 py-[clamp(0.2rem,0.8vh,0.5rem)]">
-        <table className="w-full text-left">
-          <thead className="text-sm uppercase tracking-[0.12em] text-ink-muted">
-            <tr className="whitespace-nowrap"><th className="py-1.5">Yöntem</th><th className="w-[12rem] pr-6">6 ay (örnek)</th><th className="pr-6">Gelecek görülür mü?</th><th>Sınanan dönem</th></tr>
-          </thead>
-          <tbody>
-            {YONTEMLER.map(([ad, sema, acik, gelecek, donem, , biz]) => (
-              <tr key={ad} className="border-t border-night-700 align-middle">
-                <td className="py-[clamp(0.2rem,0.8vh,0.45rem)] pr-6">
-                  <div className={`text-[clamp(1.1rem,2.9vh,1.35rem)] font-bold ${biz ? 'text-ok' : ''}`}>{ad}</div>
-                  <div className="text-[clamp(0.85rem,2.1vh,0.98rem)] leading-snug text-ink-muted">{acik}</div>
-                </td>
-                <td className="pr-6">
-                  <div className="flex gap-1">{[...sema].map((c, i) => <i key={i} className={`h-6 flex-1 rounded ${SEMA_RENK[c]}`} />)}</div>
-                </td>
-                <td className={`pr-6 text-[clamp(1.05rem,2.7vh,1.25rem)] font-bold ${gelecek === 'Hayır' ? 'text-ok' : 'text-warn'}`}>{gelecek}</td>
-                <td className="text-[clamp(1.05rem,2.7vh,1.25rem)] font-bold num">{donem}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+      <div className="grid gap-4 lg:grid-cols-2">
+        {YONTEMLER.map(([ad, sema, nasil, sorun, gv]) => (
+          <div key={ad} className="rounded-2xl border border-night-700 bg-night-850 px-4 py-[clamp(0.5rem,1.5vh,0.8rem)]">
+            <div className="text-[clamp(1.05rem,2.7vh,1.25rem)] font-bold">{ad}</div>
+            <div className="mb-2 text-[clamp(0.9rem,2.2vh,1.02rem)] text-ink-muted">{nasil}</div>
+            <AySeridi sema={sema} gelecekVurgu={gv} />
+            <div className="mt-2 text-[clamp(0.95rem,2.4vh,1.08rem)] leading-snug"><strong className="text-warn">Sorun: </strong>{sorun}</div>
+          </div>
+        ))}
       </div>
       <p className="mt-3 text-sm text-ink-faint">Kaynaklar: Li vd. 2018 (DCRNN; METR-LA, PEMS-BAY) · Bergmeir &amp; Benítez 2012 · Cerqueira, Torgo &amp; Mozetič 2020, Machine Learning 109.</p>
     </article>
