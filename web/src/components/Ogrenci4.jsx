@@ -165,7 +165,7 @@ function SizintiGorsel() {
     <div className="rounded-2xl border border-night-700 bg-night-850 px-4 py-[clamp(0.5rem,1.5vh,0.8rem)]">
       <div className="mb-2 flex flex-wrap items-baseline justify-between gap-x-4">
         <div className="text-[clamp(1.05rem,2.7vh,1.25rem)] font-bold">Rastgele gün bölmesi (%70 / %30): <span className="text-warn">testin cevabı eğitime sızar</span></div>
-        <div className="text-sm text-ink-muted"><strong>E</strong> eğitim · <strong>T</strong> test · Kadıköy (sxk9n2), saat 08:00, araç sayısı</div>
+        <div className="text-sm text-ink-muted">Kadıköy (sxk9n2) saat 08:00'de araç sayısı kaçtır?</div>
       </div>
       <div className="grid grid-cols-6 gap-2.5">
         {SIZINTI.map(([g, ad, t, y]) => (
