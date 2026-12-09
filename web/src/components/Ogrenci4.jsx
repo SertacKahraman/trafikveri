@@ -239,15 +239,21 @@ function ProfilKarti() {
   return (
     <div className="space-y-3">
       <div className="text-xl font-bold">Olağan ortalama nedir?</div>
+      <p className="leading-snug">Bir yerin, belli bir saatteki <strong>normal trafiği</strong>. Üç adımda hesaplanıyor:</p>
+      <ol className="list-decimal space-y-1 pl-6 leading-snug">
+        <li><strong>Üç şeyi sabitle:</strong> hücre, saat, gün türü. Örnek: sx7fvb hücresi, saat 11:00, hafta içi.</li>
+        <li><strong>Eğitim aylarında bu üçüne uyan bütün ölçümleri topla.</strong> Tatil günleri alınmaz, çünkü normal günü temsil etmezler.</li>
+        <li><strong>Ortalamasını al.</strong> Çıkan sayı: "sx7fvb'de hafta içi 11:00'de genelde 70 araç geçer."</li>
+      </ol>
       <p className="leading-snug">
-        Bir hücrede, <strong>aynı saatte</strong> ve <strong>aynı gün türünde</strong> (hafta içi / hafta sonu) genelde kaç araç geçtiği.
-        Eğitim aylarındaki ölçümlerin ortalaması; tatil günleri hariç. Model bunu ipucu olarak kullanır: <em>"burada bu saatte genelde şu kadar araç olur."</em>
+        <strong>Hangi günler giriyor?</strong> Yalnız <strong>eğitim ayları</strong>. Test ayının hiçbir günü girmez: Ekim'i tahmin ederken ortalama
+        Haziran–Eylül'den gelir; 31 Ekim'i tahmin ederken bile 1–30 Ekim içine alınmaz. Sayı test ayı boyunca sabit kalır.
       </p>
       <div className="rounded-xl border border-night-700 p-3">
-        <div className="mb-2 text-sm font-semibold text-taxi-ink">Örnek: sx7fvb hücresi, hafta içi, saat 11:00</div>
+        <div className="mb-2 text-sm font-semibold text-taxi-ink">sx7fvb, hafta içi, saat 11:00: her denemede yeniden hesaplanıyor</div>
         <table className="w-full text-left text-base">
           <thead className="text-sm text-ink-muted">
-            <tr><th className="py-1">Tahmin edilen ay</th><th>Ortalama alınan aylar</th><th>Ölçüm sayısı</th><th>Olağan ortalama</th></tr>
+            <tr><th className="py-1">Tahmin edilen ay</th><th>Ortalamaya giren aylar</th><th>Kaç ölçüm</th><th>Olağan ortalama</th></tr>
           </thead>
           <tbody className="num">
             {PROFIL_ORNEK.map(([ay, egitim, n, v]) => (
@@ -259,7 +265,7 @@ function ProfilKarti() {
         </table>
       </div>
       <p className="leading-snug">
-        <strong className="text-warn">Neden her denemede yeniden?</strong> Ekim'i tahmin ederken ortalamaya Kasım da girseydi, model geleceğin trafiğinden bilgi almış olurdu. Bu yüzden her deneme yalnız <strong>önceki aylarla</strong> hesaplıyor.
+        <strong className="text-warn">Neden test ayı girmiyor?</strong> Girseydi, tahmin ettiğimiz günün gerçek değeri ortalamanın içinde olurdu: cevap modele sızardı.
       </p>
     </div>
   )
