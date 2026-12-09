@@ -684,55 +684,74 @@ function Soru3() {
 
 
 // ---- Modelimizin sonuçları (ileriye kayan, 5 deneme). Kaynak: content/ileriye_kayan.json (deney_ileriye_kayan.py)
+const HACIM_ETIKET = { '0-10': '0–10', '10-50': '10–50', '50-200': '50–200', '200-500': '200–500', '500-': '500+' }
+
 function Sonuclar() {
   const ay = Object.entries(ileri.ileriye_kayan)
   const ort = (k) => ay.reduce((t, [, v]) => t + v.tum_ay[k], 0) / ay.length
+  const maks = Math.max(...ay.map(([, v]) => v.tum_ay.profil_mae))
+  const ortModel = ort('lightgbm_mae'), ortBasit = ort('profil_mae')
+  const m = modelKiyasi.denemeler['2024-10'].modeller
+  const basit = m['Basit: hücrenin olağan ortalaması'].hacim, model = m.LightGBM.hacim
   return (
     <article>
       <div className="text-sm font-semibold tracking-[0.2em] text-taxi-ink">PANEL 4 · SONUÇLAR</div>
-      <h2 className="mt-2 mb-[clamp(0.5rem,1.6vh,0.9rem)] text-[clamp(1.6rem,4.6vh,2.25rem)] font-extrabold leading-tight">Modelimiz testte ne kadar tutturdu?</h2>
-      <OlcumNotu>İleriye kayan değerlendirme, LightGBM, 8 girdi. Her ay yalnız önceki aylarla eğitilen modelle tahmin edildi.</OlcumNotu>
-      <div className="mt-[clamp(0.6rem,2vh,1rem)] grid gap-4 lg:grid-cols-[1.5fr_1fr]">
+      <h2 className="mt-2 mb-[clamp(0.5rem,1.6vh,0.9rem)] text-[clamp(1.6rem,4.6vh,2.25rem)] font-extrabold leading-tight">
+        Model her ayda basit tahminden <span className="text-ok">daha az yanılıyor</span>
+      </h2>
+      <div className="grid gap-4 lg:grid-cols-[1.35fr_1fr]">
         <div className="rounded-2xl border border-night-700 bg-night-850 p-[clamp(0.8rem,2.4vh,1.25rem)]">
-          <table className="w-full text-left">
-            <thead>
-              <tr className="border-b border-night-700 text-sm text-ink-muted">
-                <th className="pb-2 font-semibold">Ay</th>
-                <th className="pb-2 text-right font-semibold">Gerçekte</th>
-                <th className="pb-2 pl-6 text-right font-semibold text-ok">Model dedi</th>
-                <th className="pb-2 pl-6 font-semibold text-ok">Model hata payı</th>
-                <th className="pb-2 pl-6 font-semibold">Basit tahmin hata payı</th>
-              </tr>
-            </thead>
-            <tbody className="text-[clamp(1rem,2.6vh,1.2rem)] [&_td]:whitespace-nowrap">
-              {ay.map(([k, v]) => {
-                const ad = AYLAR.find((a) => a[1] === k)?.[0] ?? k
-                const t = v.tum_ay
-                const wape = t.model_wape_pct ?? (t.lightgbm_mae / t.gercek_ort) * 100
-                const pwape = t.profil_wape_pct ?? (t.profil_mae / t.gercek_ort) * 100
-                return (
-                  <tr key={k} className="border-b border-night-700/50 last:border-0">
-                    <td className="py-[clamp(0.35rem,1.2vh,0.6rem)] pr-4 font-bold">{ad}</td>
-                    <td className="text-right num">{Math.round(t.gercek_ort)} araç</td>
-                    <td className="pl-6 text-right num">{t.model_tahmin_ort != null ? <strong className="text-ok">{Math.round(t.model_tahmin_ort)} araç</strong> : <span className="text-ink-faint">…</span>}</td>
-                    <td className="pl-6 num"><strong className="text-ok">±{Math.round(t.lightgbm_mae)} araç</strong> <span className="text-ink-muted">(±%{Math.round(wape)})</span></td>
-                    <td className="pl-6 text-ink-muted num">±{Math.round(t.profil_mae)} araç (±%{Math.round(pwape)})</td>
-                  </tr>
-                )
-              })}
-            </tbody>
-          </table>
-          <p className="mt-3 text-sm text-ink-muted">Bir hücreden bir saatte geçen araç; ayın bütün ölçülmüş saatlerinin ortalaması (~1,7 milyon satır). Hata payı: her saatte tahmin ile gerçek arasındaki farkın ortalaması; yüzde, bu farkların toplamının gerçek araç toplamına oranı (WAPE). Her ay, yalnız önceki aylarla eğitilen modelle tahmin edildi.</p>
+          <div className="mb-3 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-ink-muted">
+            <span className="font-semibold text-ink">Ortalama hata (araç, düşük iyi)</span>
+            <span className="flex items-center gap-1.5"><i className="h-3 w-3 rounded bg-night-600" />Basit tahmin (olağan ortalama)</span>
+            <span className="flex items-center gap-1.5"><i className="h-3 w-3 rounded bg-ok" />Modelimiz</span>
+          </div>
+          <div className="space-y-[clamp(0.5rem,1.6vh,0.9rem)]">
+            {ay.map(([k, v]) => {
+              const ad = AYLAR.find((a) => a[1] === k)?.[0] ?? k
+              const t = v.tum_ay
+              return (
+                <div key={k} className="grid grid-cols-[5.5rem_1fr_7rem] items-center gap-3">
+                  <div className="text-[clamp(1rem,2.6vh,1.2rem)] font-bold">{ad}</div>
+                  <div className="space-y-1">
+                    <div className="flex items-center gap-2">
+                      <div className="h-[clamp(0.9rem,2.4vh,1.2rem)] rounded bg-night-600" style={{ width: `${(t.profil_mae / maks) * 85}%` }} />
+                      <span className="text-sm num text-ink-muted">{f1(t.profil_mae)}</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <div className="h-[clamp(0.9rem,2.4vh,1.2rem)] rounded bg-ok" style={{ width: `${(t.lightgbm_mae / maks) * 85}%` }} />
+                      <span className="text-sm font-bold num text-ok">{f1(t.lightgbm_mae)}</span>
+                    </div>
+                  </div>
+                  <div className="rounded-lg bg-ok/10 px-2 py-1 text-center text-sm font-bold text-ok">%{Math.round(t.iyilesme_pct)} daha az hata</div>
+                </div>
+              )
+            })}
+          </div>
+          <div className="mt-3 text-sm text-ink-muted">Hata: tahminle gerçek arasındaki ortalama fark. Her ay yalnız önceki aylarla eğitilen modelle tahmin edildi (ileriye kayan, 8 girdi).</div>
         </div>
         <div className="grid content-start gap-3">
-          <Kart baslik="Ortalama" ton="text-ok">
-            Saatte ortalama <strong>{Math.round(ort('gercek_ort'))} araç</strong> geçen bir hücrede bir saat sonrasını <strong>±{f1(ort('lightgbm_mae'))} araç</strong> hatayla tahmin ediyoruz. Basit tahmin ±{f1(ort('profil_mae'))} araç yanılıyor.
+          <Kart baslik="Beş ayın ortalaması" ton="text-ok">
+            Model <strong className="num">±{f1(ortModel)}</strong> araç yanılıyor, basit tahmin <strong className="num">±{f1(ortBasit)}</strong>.
+            Hata <strong>%{Math.round((1 - ortModel / ortBasit) * 100)}</strong> azalıyor.
           </Kart>
-          <Kart baslik="Her ay geçiyor" ton="text-taxi-ink">
-            5 denemenin hepsinde model basit tahminden %{f1(Math.min(...ay.map(([, v]) => v.tum_ay.iyilesme_pct)))}–{f1(Math.max(...ay.map(([, v]) => v.tum_ay.iyilesme_pct)))} daha az hata yapıyor.
-          </Kart>
+          <div className="rounded-2xl border border-night-700 bg-night-850 p-[clamp(0.7rem,2vh,1rem)]">
+            <div className="mb-2 text-sm font-bold uppercase tracking-[0.15em] text-taxi-ink">Trafik yoğunluğuna göre (Ekim)</div>
+            <table className="w-full text-left text-[clamp(0.9rem,2.3vh,1.05rem)]">
+              <thead className="text-sm text-ink-muted"><tr><th className="pb-1 font-semibold">Saatte geçen araç</th><th className="pb-1 text-right font-semibold">Basit</th><th className="pb-1 text-right font-semibold text-ok">Model</th></tr></thead>
+              <tbody className="num">
+                {Object.keys(model).map((b) => (
+                  <tr key={b} className="border-t border-night-700/60">
+                    <td className="py-0.5">{HACIM_ETIKET[b]} <span className="text-sm text-ink-faint">(%{Math.round(model[b].satir_pct)} satır)</span></td>
+                    <td className="text-right text-ink-muted">±{f1(basit[b].mae)}</td>
+                    <td className="text-right font-bold text-ok">±{f1(model[b].mae)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
           <Kart baslik="Temmuz ve Kasım daha zor" ton="text-signal">
-            Temmuz'u yalnız Haziran'la (bayram ayı) eğitilen model tahmin etti. Kasım'da 18'inden sonra bütün hücrelerde ~%20 düşüş var. Basit tahminin hatası da bu aylarda artıyor; modelin farkı korunuyor.
+            Temmuz'da model yalnız Haziran'ı (bayram ayı) görmüştü. Kasım'da 18'inden sonra trafik ~%20 düştü. İkisinde de basit tahminin hatası da artıyor, aradaki fark korunuyor.
           </Kart>
         </div>
       </div>
