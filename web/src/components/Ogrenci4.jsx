@@ -152,7 +152,6 @@ function IleriyeKayanSema() {
 const YONTEMLER = [
   ['Tek kronolojik bölme', 'EEEEDT', "Trafik kıyas setlerinde standart: %70 eğitim, %10 doğrulama, %20 test.", 'Hayır', '1', '1', false],
   ['Bloklu çapraz doğrulama', 'ETEEEE', 'Her ay sırayla test; önceki ve sonraki aylar eğitim.', 'Evet', '6', '6', false],
-  ['İleriye kayan (bizim)', 'EEETYY', 'Önceki aylarla eğit, sonraki ayı test et, bir ay kay.', 'Hayır', '5', '5', true],
 ]
 const SEMA_RENK = { E: 'bg-taxi', T: 'bg-signal', D: 'bg-taxi/40', Y: 'bg-night-800 border border-night-600' }
 
