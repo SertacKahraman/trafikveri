@@ -5,6 +5,7 @@ import ozellik from '../content/ozellik.json'
 import modelKiyasi from '../content/model_kiyasi.json'
 import sparkKiyasi from '../content/spark.json'
 import ModeliCalistir from './ModeliCalistir.jsx'
+import { MEMBERS } from '../content/team.js'
 
 // Öğrenci 4 paneli: kendi içeriğimiz (şablondaki yer tutucuların yerine).
 // Sayfalar SAYFALAR dizisinde; yeni sayfa eklemek için diziye bir bileşen ekle.
@@ -19,7 +20,12 @@ const Kart = ({ baslik, ton = 'text-signal', children, className = '' }) => (
 function Amac() {
   return (
     <article>
-      <div className="text-sm font-semibold tracking-[0.2em] text-taxi-ink">PANEL 4 · MAKİNE ÖĞRENMESİ</div>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="text-sm font-semibold tracking-[0.2em] text-taxi-ink">PANEL 4 · MAKİNE ÖĞRENMESİ</div>
+        <span className="rounded-full border border-taxi/40 bg-taxi/10 px-3 py-0.5 text-xs font-bold text-taxi-ink">
+          {MEMBERS[3].name} · <span className="num">{MEMBERS[3].no}</span>
+        </span>
+      </div>
       <h1 className="mt-2 text-[clamp(1.8rem,5.4vh,3rem)] font-extrabold leading-tight">Bir saat sonra trafik ne olacak?</h1>
 
       <p className="mt-[clamp(0.6rem,2.4vh,1.5rem)] max-w-5xl rounded-2xl border-l-4 border-taxi bg-night-850 px-6 py-[clamp(0.8rem,2.4vh,1.25rem)] text-[clamp(1.05rem,2.8vh,1.5rem)] leading-relaxed">
