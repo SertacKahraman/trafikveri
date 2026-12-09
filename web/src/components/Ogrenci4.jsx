@@ -235,16 +235,12 @@ function Bolme() {
       <div className="text-sm font-semibold tracking-[0.2em] text-taxi-ink">PANEL 4 · MODELİ NASIL SINIYORUZ</div>
       <h2 className="mt-2 mb-[clamp(0.6rem,2vh,1.25rem)] text-[clamp(1.6rem,4.6vh,2.25rem)] font-extrabold leading-tight">İleriye kayan değerlendirme: model geleceği hiç görmüyor</h2>
       <IleriyeKayanSema />
-      <div className="mt-[clamp(0.6rem,2vh,1.25rem)] grid gap-4 lg:grid-cols-3">
+      <div className="mt-[clamp(0.6rem,2vh,1.25rem)] grid gap-4 lg:grid-cols-2">
         <Kart baslik="Gelecek yok">
           Her deneme yalnız <strong>test ayından öncesiyle</strong> eğitiliyor, gerçek hayattaki gibi.
         </Kart>
         <Kart baslik="Her denemede sıfırdan" ton="text-taxi-ink">
           <Atif kart={<ProfilKarti />} genislik={800} simge="ⓘ">Olağan ortalama</Atif> da <strong>yalnız o denemenin eğitim aylarından</strong> hesaplanıyor.
-        </Kart>
-        <Kart baslik="Ay geçişlerinde sorun yok" ton="text-ok">
-          Veri ay ay Parquet bölümlerinde, test ayımız da bir bölüm. Ay değişince "1 saat önce" ve "geçen hafta" bilgisi kopmuyor: ~10 milyon satırda <strong>tek hata yok</strong>.{' '}
-          <a href="#ogrenci-1/4" title="Bölümleme ve okuma süresi: Öğrenci 1'in paneli" className="whitespace-nowrap text-sm font-semibold text-taxi-ink underline decoration-dotted underline-offset-4 hover:text-taxi">[Öğrenci 1 ↗]</a>
         </Kart>
       </div>
     </article>
