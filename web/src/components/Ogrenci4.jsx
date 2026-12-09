@@ -17,11 +17,7 @@ const Kart = ({ baslik, ton = 'text-signal', children, className = '' }) => (
   </div>
 )
 
-const AMAC_GIRDILERI = [
-  ['Geçmiş trafik', ['1 saat önce', 'Dün aynı saat', 'Geçen hafta aynı saat']],
-  ['Takvim', ['Saat', 'Gün', 'Tatil', 'Okul']],
-  ['Olağan ortalama', ['Bu hücrenin bu saatteki normal trafiği']],
-]
+const AMAC_GIRDILERI = ['Geçmiş trafik', 'Takvim', 'Olağan ortalama']
 
 function Amac() {
   return (
@@ -34,39 +30,30 @@ function Amac() {
       </div>
       <h1 className="mt-2 text-[clamp(1.8rem,5.4vh,3rem)] font-extrabold leading-tight">Bir saat sonra trafik ne olacak?</h1>
 
-      <p className="mt-[clamp(0.6rem,2.4vh,1.5rem)] max-w-5xl rounded-2xl border-l-4 border-taxi bg-night-850 px-6 py-[clamp(0.8rem,2.4vh,1.25rem)] text-[clamp(1.05rem,2.8vh,1.5rem)] leading-relaxed">
+      <p className="mt-[clamp(0.6rem,2.4vh,1.5rem)] rounded-2xl border-l-4 border-taxi bg-night-850 px-6 py-[clamp(0.8rem,2.4vh,1.25rem)] text-[clamp(1.05rem,2.8vh,1.5rem)] leading-relaxed">
         İstanbul'u <strong>~0,6 × 0,9 km'lik <Atif kart={<GeohashKarti />}>geohash hücrelerine</Atif></strong> böldük. Her hücre için <strong>1 saat sonra kaç aracın geçeceğini</strong> tahmin eden bir model kuruyoruz.
       </p>
 
-      <div className="mt-[clamp(0.6rem,2.4vh,1.5rem)] rounded-2xl border border-night-700 bg-night-850 p-[clamp(0.7rem,2vh,1.1rem)]">
-        <div className="flex items-stretch gap-3">
-          <div className="flex flex-1 flex-col gap-2">
-            {AMAC_GIRDILERI.map(([baslik, satirlar]) => (
-              <div key={baslik} className="rounded-xl border border-night-700 px-3 py-[clamp(0.3rem,1vh,0.5rem)]">
-                <div className="mb-1 text-xs font-bold uppercase tracking-[0.15em] text-taxi-ink">{baslik}</div>
-                <div className="flex flex-wrap gap-x-5 gap-y-0.5">
-                  {satirlar.map((ad) => (
-                    <span key={ad} className="text-[clamp(1rem,2.6vh,1.2rem)] font-semibold">{ad}</span>
-                  ))}
-                </div>
-              </div>
+      <div className="mt-[clamp(0.6rem,2.4vh,1.5rem)] grid gap-4 lg:grid-cols-[1.6fr_1fr]">
+        <div className="flex items-stretch gap-2 rounded-2xl border border-night-700 bg-night-850 p-[clamp(0.7rem,2vh,1.1rem)]">
+          <div className="flex flex-1 flex-col justify-center gap-2">
+            {AMAC_GIRDILERI.map((ad) => (
+              <div key={ad} className="rounded-xl border border-night-700 px-3 py-[clamp(0.35rem,1.2vh,0.6rem)] text-[clamp(0.95rem,2.4vh,1.1rem)] font-bold text-taxi-ink">{ad}</div>
             ))}
           </div>
-          <span className="self-center text-4xl text-taxi-ink" aria-hidden>→</span>
-          <div className="flex w-[clamp(9rem,16vw,12rem)] flex-col justify-center rounded-2xl border-2 border-taxi bg-taxi/10 p-4 text-center">
-            <div className="text-4xl font-extrabold num text-taxi-ink">f( )</div>
-            <div className="mt-1 text-sm font-bold uppercase tracking-[0.15em] text-taxi-ink">Model</div>
+          <span className="self-center text-3xl text-taxi-ink" aria-hidden>→</span>
+          <div className="flex w-[clamp(5.5rem,9vw,7rem)] flex-col justify-center rounded-2xl border-2 border-taxi bg-taxi/10 p-3 text-center">
+            <div className="text-3xl font-extrabold num text-taxi-ink">f( )</div>
+            <div className="mt-1 text-xs font-bold uppercase tracking-[0.15em] text-taxi-ink">Model</div>
           </div>
-          <span className="self-center text-4xl text-taxi-ink" aria-hidden>→</span>
-          <div className="flex w-[clamp(10rem,18vw,13rem)] flex-col justify-center rounded-2xl border-2 border-signal/70 p-4 text-center">
-            <div className="text-sm font-bold uppercase tracking-[0.15em] text-signal">Tahmin</div>
-            <div className="mt-1 text-ink-muted">1 saat sonra</div>
-            <div className="text-5xl font-extrabold num">?</div>
-            <div className="text-ink-muted">araç geçecek</div>
+          <span className="self-center text-3xl text-taxi-ink" aria-hidden>→</span>
+          <div className="flex w-[clamp(6rem,10vw,8rem)] flex-col justify-center rounded-2xl border-2 border-signal/70 p-3 text-center">
+            <div className="text-xs font-bold uppercase tracking-[0.15em] text-signal">Tahmin</div>
+            <div className="text-sm text-ink-muted">1 saat sonra</div>
+            <div className="text-4xl font-extrabold num">?</div>
+            <div className="text-sm text-ink-muted">araç</div>
           </div>
         </div>
-      </div>
-      <div className="mt-[clamp(0.6rem,2vh,1rem)]">
         <Kart baslik="Neden?" ton="text-taxi-ink">
           Yoğunluğu önceden bilmek trafik yönetimi ve yönlendirme gibi kararlara girdi olabilir.
         </Kart>
