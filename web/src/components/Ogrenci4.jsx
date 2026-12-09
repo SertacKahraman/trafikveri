@@ -447,7 +447,7 @@ function NeyleEgitmiyoruz() {
     ['Gerçek komşu', o.komsulu_mae, 'bg-ok', null],
   ]
   const min = 11.8, max = 12.1
-  const cekilis = o.komsusuz_mae - o.kontrol_mae
+  const cekilis = o.kontrol_mae - o.komsusuz_mae
   const bilgi = o.kontrol_mae - o.komsulu_mae
   return (
     <article>
@@ -473,8 +473,8 @@ function NeyleEgitmiyoruz() {
             ))}
           </div>
           <p className="mt-3 text-base text-ink-muted">
-            Anlamsız sütun eklemek bile hatayı <strong className="text-warn num">{f2(cekilis)}</strong> düşürdü (ağaçların rastgele sütun çekilişi değişti).
-            Komşu bilgisinin gerçek katkısı yalnız <strong className="text-ok num">{f2(bilgi)}</strong> araç.
+            Anlamsız bir sütun eklemek bile hatayı <strong className="text-warn num">{f2(cekilis)}</strong> araç <strong>artırdı</strong> (ağaçların rastgele sütun çekilişi değişti).
+            Gerçek komşu ile karıştırılmış komşu arasındaki fark yalnız <strong className="text-ok num">{f2(bilgi)}</strong> araç.
           </p>
         </Kart>
       </div>
