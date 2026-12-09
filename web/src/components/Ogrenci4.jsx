@@ -229,127 +229,21 @@ function Bolme() {
       <div className="text-sm font-semibold tracking-[0.2em] text-taxi-ink">PANEL 4 · MODELİ NASIL SINIYORUZ</div>
       <h2 className="mt-2 mb-[clamp(0.6rem,2vh,1.25rem)] text-[clamp(1.6rem,4.6vh,2.25rem)] font-extrabold leading-tight">İleriye kayan değerlendirme: model geleceği hiç görmüyor</h2>
       <IleriyeKayanSema />
-      <div className="mt-[clamp(0.6rem,2vh,1.25rem)] grid gap-4 lg:grid-cols-2">
+      <div className="mt-[clamp(0.6rem,2vh,1.25rem)] grid gap-4 lg:grid-cols-3">
         <Kart baslik="Gelecek yok">
           Her deneme yalnız <strong>test ayından öncesiyle</strong> eğitiliyor, gerçek hayattaki gibi.
         </Kart>
         <Kart baslik="Her denemede sıfırdan" ton="text-taxi-ink">
           <Atif kart={<ProfilKarti />} genislik={800} simge="ⓘ">Olağan ortalama</Atif> da <strong>yalnız o denemenin eğitim aylarından</strong> hesaplanıyor.
         </Kart>
-      </div>
-    </article>
-  )
-}
-
-// ---- Veri nasıl bölünmüştü? (Öğrenci 1'in Parquet bölümleri) ve bizim bölmemizle etkileşimi
-// Kaynak: VERI_GUNLUGU.md (6 CSV, 775,10 MB → 6 bölüm year_month=…, 67,87 MB) ve report/04_step1_panel_metrics.json (lag kontrolü)
-const OK = ({ children }) => <span className="mr-2 rounded-md bg-ok/15 px-2 py-0.5 text-sm font-bold text-ok">{children}</span>
-
-function Kutu({ ust, baslik, alt, vurgu }) {
-  return (
-    <div className={`flex-1 rounded-2xl border p-[clamp(0.7rem,2vh,1rem)] ${vurgu ? 'border-taxi/60' : 'border-night-700'} bg-night-850`}>
-      <div className="text-xs font-semibold tracking-[0.15em] text-taxi-ink">{ust}</div>
-      <div className="mt-1 text-[clamp(1rem,2.6vh,1.25rem)] font-bold leading-tight">{baslik}</div>
-      <div className="mt-1 text-[clamp(0.85rem,2.1vh,1rem)] leading-snug text-ink-muted">{alt}</div>
-    </div>
-  )
-}
-
-function BolumSeritleri() {
-  const ornek = 3 // 3. deneme: Haziran-Ağustos eğitim, Eylül test
-  return (
-    <div className="mt-[clamp(0.6rem,2vh,1rem)] rounded-2xl border border-night-700 bg-night-850 p-[clamp(0.7rem,2vh,1rem)]">
-      <div className="mb-2 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-ink-muted">
-        <span className="font-semibold text-ink">Her bölüm bir ay. Örnek, 3. deneme (Eylül'ü tahmin et):</span>
-        <span className="flex items-center gap-1.5"><i className={`h-3 w-3 rounded ${RENK.egitim}`} />eğitim</span>
-        <span className="flex items-center gap-1.5"><i className={`h-3 w-3 rounded ${RENK.test}`} />test</span>
-        <span className="flex items-center gap-1.5"><i className={`h-3 w-3 rounded ${RENK.yok} border border-night-600`} />okunmuyor</span>
-      </div>
-      <div className="grid grid-cols-3 gap-2 xl:grid-cols-6">
-        {AYLAR.map(([ad, k], ayNo) => {
-          const t = hucreTuru(ornek, ayNo)
-          return (
-            <div key={k} className={`rounded-lg px-3 py-2 ${RENK[t]} ${t === 'yok' ? 'border border-night-600 text-ink-faint' : 'text-on-taxi'}`}>
-              <div className="whitespace-nowrap text-[0.7rem] font-semibold opacity-80 num">year_month={k}</div>
-              <div className="text-base font-bold">{ad}</div>
-            </div>
-          )
-        })}
-      </div>
-    </div>
-  )
-}
-
-// Snappy hover kartı. Kaynak: VERI_GUNLUGU.md (775,10 MB CSV → 67,87 MB Parquet+Snappy), 01_csv_to_parquet.py (compression="snappy")
-// Gerçek satırlar (ham CSV data/raw/2024-06_ibb_trafik.csv, 3 Haziran 2024, yerel saat)
-const SATIRLAR = [['2024-06-03 11:00', 'sx7fvc', 77], ['2024-06-03 11:00', 'sx7fvb', 76], ['2024-06-03 12:00', 'sx7fvc', 65], ['2024-06-03 12:00', 'sx7fvb', 60]]
-function SnappyKarti() {
-  // Renkler Öğrenci 1'in disk/okuma slaytlarıyla aynı: CSV = warn (turuncu), Parquet = ok (yeşil)
-  const cubuk = (mb, renk, yazi, ad) => (
-    <div className="flex items-center gap-3">
-      <div className={`w-40 shrink-0 text-sm font-semibold ${yazi}`}>{ad}</div>
-      <div className="h-6 flex-1 overflow-hidden rounded-lg bg-night-800"><div className={`h-6 rounded-lg ${renk}`} style={{ width: `${(mb / 775.1) * 100}%` }} /></div>
-      <div className={`w-20 shrink-0 text-right font-extrabold num ${yazi}`}>{mb.toLocaleString('tr-TR')} MB</div>
-    </div>
-  )
-  return (
-    <div className="space-y-4">
-      <div className="text-xl font-bold">Snappy: hızlı sıkıştırma</div>
-      <div className="space-y-2">
-        {cubuk(775.1, 'bg-warn', 'text-warn', 'Ham CSV (6 ay)')}
-        {cubuk(67.87, 'bg-ok', 'text-ok', 'Parquet + Snappy')}
-      </div>
-      <div className="grid grid-cols-[auto_1fr] gap-3 text-sm">
-        <div className="rounded-xl border border-warn/50 bg-night-850 p-3">
-          <div className="mb-2 font-semibold text-warn">CSV: satır satır</div>
-          {SATIRLAR.map((r, i) => <div key={i} className="whitespace-nowrap font-mono text-xs leading-relaxed">{r.join(',')}</div>)}
-        </div>
-        <div className="rounded-xl border border-ok/50 bg-night-850 p-3">
-          <div className="mb-2 font-semibold text-ok">Parquet: sütun sütun</div>
-          {[['saat', SATIRLAR.map((r) => r[0].slice(11))], ['geohash', SATIRLAR.map((r) => r[1])], ['araç', SATIRLAR.map((r) => r[2])]].map(([ad, d]) => (
-            <div key={ad} className="whitespace-nowrap font-mono text-xs leading-relaxed"><span className="text-ink-faint">{ad}:</span> {d.join(' ')}</div>
-          ))}
-        </div>
-      </div>
-      <ul className="list-disc space-y-1.5 pl-5 text-base leading-snug">
-        <li><strong>Snappy</strong>, Google'ın geliştirdiği bir sıkıştırma yöntemi. Amacı en küçük dosya değil, <strong>hızlı sıkıştırıp hızlı açmak</strong>; okurken işlemciyi az yorar.</li>
-        <li>Spark'ın Parquet dosyaları için <strong>varsayılan</strong> sıkıştırması.</li>
-        <li>11 katın hepsi Snappy'den gelmiyor: Parquet aynı sütunun değerlerini yan yana saklar. Tekrar eden tarih ve geohash kodları böylece çok iyi sıkışır, Snappy bunun üstüne eklenir.</li>
-      </ul>
-    </div>
-  )
-}
-
-function VeriBolunmesi() {
-  return (
-    <article>
-      <div className="text-sm font-semibold tracking-[0.2em] text-taxi-ink">PANEL 4 · VERİ BÖLÜMLEME</div>
-      <h2 className="mt-2 mb-[clamp(0.6rem,2vh,1rem)] text-[clamp(1.6rem,4.6vh,2.25rem)] font-extrabold leading-tight">Veri ay ay saklanıyor, biz de ay ay sınıyoruz</h2>
-
-      <div className="flex items-stretch gap-2">
-        <Kutu ust="HAM VERİ" baslik="6 aylık CSV (775 MB)" alt="Her ay ayrı bir dosya." />
-        <span className="self-center text-2xl text-taxi-ink" aria-hidden>→</span>
-        <Kutu vurgu ust="VERİ BÖLÜMLEME" baslik="6 Parquet bölümü (68 MB)" alt={<>Ay bazlı bölümleme (year_month), <Atif kart={<SnappyKarti />} simge="ⓘ">Snappy sıkıştırma</Atif>: yaklaşık 11 kat küçüldü.</>} />
-        <span className="self-center text-2xl text-taxi-ink" aria-hidden>→</span>
-        <Kutu vurgu ust="BİZİM BÖLME" baslik="Ay ay, ileriye kayan" alt="Önceki aylarla eğit, sonraki ayı test et: bölüm sınırı ile bölme sınırı aynı." />
-      </div>
-
-      <BolumSeritleri />
-
-      <h3 className="mt-[clamp(0.4rem,1.2vh,0.75rem)] mb-2 text-[clamp(1.05rem,2.8vh,1.25rem)] font-bold">Bölümleme modeli etkiliyor mu?</h3>
-      <div className="grid gap-4 lg:grid-cols-2">
-        <Kart baslik="Ay geçişleri" ton="text-ok">
-          <OK>SORUN YOK</OK>Ay değişince "dün" bilgisi kopmuyor. 10 milyon satırda <strong>tek hata yok</strong>.
-        </Kart>
-        <Kart baslik="Süre kazancı" ton="text-ok">
-          <OK>KAZANÇ</OK>Veri ay ay klasörlendiği için yalnız lazım olan ay okunuyor: <strong>7 kat hızlı</strong>.{' '}
+        <Kart baslik="Ay geçişlerinde sorun yok" ton="text-ok">
+          Veri ay ay Parquet bölümlerinde, test ayımız da bir bölüm. Ay değişince "1 saat önce" ve "geçen hafta" bilgisi kopmuyor: ~10 milyon satırda <strong>tek hata yok</strong>.{' '}
           <a href="#ogrenci-1/4" title="Bölümleme ve okuma süresi: Öğrenci 1'in paneli" className="whitespace-nowrap text-sm font-semibold text-taxi-ink underline decoration-dotted underline-offset-4 hover:text-taxi">[Öğrenci 1 ↗]</a>
         </Kart>
       </div>
     </article>
   )
 }
-
 
 // ---- Modeli neyle eğitiyoruz? Gerçek bir satır: sx7fvb, 15 Ekim 2024 Salı 11:00 (model_panel)
 const GIRDI_GRUPLARI = [
@@ -839,7 +733,7 @@ function Sonuclar() {
   )
 }
 
-export const SAYFALAR = [Amac, VeriBolunmesi, Bolme, NedenBuYontem, GirdiKatkisi, NeyleEgitiyoruz, NeyleEgitmiyoruz, Sonuclar, ModeliCalistir, Sorular, Soru1, Soru2, Soru3, Terimler]
+export const SAYFALAR = [Amac, Bolme, NedenBuYontem, GirdiKatkisi, NeyleEgitiyoruz, NeyleEgitmiyoruz, Sonuclar, ModeliCalistir, Sorular, Soru1, Soru2, Soru3, Terimler]
 
 export default function Ogrenci4({ slide = 0 }) {
   const Sayfa = SAYFALAR[slide] ?? SAYFALAR[0]
