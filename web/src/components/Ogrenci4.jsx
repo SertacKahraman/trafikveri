@@ -166,28 +166,24 @@ function SizintiGorsel() {
     <div className="rounded-2xl border border-night-700 bg-night-850 px-4 py-[clamp(0.5rem,1.5vh,0.8rem)]">
       <div className="mb-2 flex flex-wrap items-baseline justify-between gap-x-4">
         <div className="text-[clamp(1.05rem,2.7vh,1.25rem)] font-bold">Rastgele gün bölmesi (%70 / %30): <span className="text-warn">testin cevabı eğitime sızar</span></div>
-        <div className="text-sm text-ink-muted">Kadıköy (sxk9n2), saat 08:00 · gerçek değerler</div>
+        <div className="text-sm text-ink-muted"><strong>E</strong> eğitim · <strong>T</strong> test · Kadıköy (sxk9n2), saat 08:00, araç sayısı</div>
       </div>
       <div className="grid grid-cols-6 gap-2.5">
         {SIZINTI.map(([g, ad, t, y]) => (
-          <div key={g} className={`rounded-xl px-3 py-1.5 text-on-taxi ${t === 'T' ? 'bg-signal' : 'bg-taxi'}`}>
-            <div className="flex items-baseline justify-between gap-2 text-sm font-bold">
-              <span>{g} {ad}</span><span className="text-xs tracking-[0.12em] opacity-85">{t === 'T' ? 'TEST' : 'EĞİTİM'}</span>
-            </div>
+          <div key={g} className={`relative rounded-xl px-3 pt-1.5 pb-6 text-on-taxi ${t === 'T' ? 'bg-signal' : 'bg-taxi'}`}>
+            <div className="text-sm font-bold">{g} {ad}</div>
             <div className="text-[clamp(1.05rem,2.8vh,1.3rem)] font-extrabold num">
-              {g === '10 Haz' ? <span className="rounded-md bg-night-850 px-1.5 text-warn">{y}</span> : y} <span className="text-sm font-semibold">araç</span>
+              {g === '10 Haz' ? <span className="rounded-md bg-night-850 px-1.5 text-warn">{y}</span> : y}
             </div>
+            <span className="absolute bottom-1 right-2.5 text-lg font-extrabold opacity-90">{t}</span>
             {g === '11 Haz' && (
-              <div className="mt-0.5 rounded-md bg-night-850 px-1.5 text-xs text-ink">
-                <span className="text-warn">←</span> girdi "dün 08:00": <strong className="text-warn num">724</strong>
+              <div className="mt-0.5 mr-5 inline-block whitespace-nowrap rounded-md bg-night-850 px-1.5 text-xs text-ink">
+                <span className="text-warn">←</span> dün 08:00: <strong className="text-warn num">724</strong>
               </div>
             )}
           </div>
         ))}
       </div>
-      <p className="mt-2 text-[clamp(0.9rem,2.3vh,1.05rem)] leading-snug">
-        Model 10 Haziran'ı tahmin edecek, ama eğitimdeki 11 Haziran satırının "dün aynı saat" girdisi tam da bu cevap: <strong className="text-warn num">724</strong>. Gerçek hayatta yarını bilemezsiniz: bu tahmin değil, <strong>boşluk doldurma</strong>.
-      </p>
     </div>
   )
 }
