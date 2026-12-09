@@ -1,0 +1,162 @@
+{
+  "bayraklar": [
+    "dun_hafta_sonu",
+    "dun_tatil",
+    "yarin_tatil"
+  ],
+  "denemeler": {
+    "2024-07": {
+      "satir": 1736273,
+      "tatil_yakin_satir": 111966,
+      "pazartesi_satir": 279800,
+      "modeller": {
+        "A: 8 girdi": {
+          "mae": 13.87,
+          "mae_tatil_yakin": 13.946,
+          "mae_pazartesi": 23.082
+        },
+        "B: + 3 bayrak": {
+          "mae": 12.786,
+          "mae_tatil_yakin": 13.668,
+          "mae_pazartesi": 18.342
+        },
+        "C: + dun_tatil + yarin_tatil": {
+          "mae": 13.076,
+          "mae_tatil_yakin": 13.767,
+          "mae_pazartesi": 18.905
+        },
+        "K: kontrol (karıştırılmış 3 bayrak)": {
+          "mae": 13.838,
+          "mae_tatil_yakin": 13.957,
+          "mae_pazartesi": 23.344
+        }
+      }
+    },
+    "2024-08": {
+      "satir": 1679001,
+      "tatil_yakin_satir": 112000,
+      "pazartesi_satir": 223729,
+      "modeller": {
+        "A: 8 girdi": {
+          "mae": 10.65,
+          "mae_tatil_yakin": 9.704,
+          "mae_pazartesi": 12.521
+        },
+        "B: + 3 bayrak": {
+          "mae": 10.629,
+          "mae_tatil_yakin": 9.778,
+          "mae_pazartesi": 12.293
+        },
+        "C: + dun_tatil + yarin_tatil": {
+          "mae": 10.676,
+          "mae_tatil_yakin": 9.899,
+          "mae_pazartesi": 12.324
+        },
+        "K: kontrol (karıştırılmış 3 bayrak)": {
+          "mae": 10.65,
+          "mae_tatil_yakin": 9.704,
+          "mae_pazartesi": 12.521
+        }
+      }
+    },
+    "2024-09": {
+      "satir": 1677980,
+      "tatil_yakin_satir": 0,
+      "pazartesi_satir": 279370,
+      "modeller": {
+        "A: 8 girdi": {
+          "mae": 11.106,
+          "mae_tatil_yakin": null,
+          "mae_pazartesi": 13.467
+        },
+        "B: + 3 bayrak": {
+          "mae": 11.102,
+          "mae_tatil_yakin": null,
+          "mae_pazartesi": 13.461
+        },
+        "C: + dun_tatil + yarin_tatil": {
+          "mae": 11.053,
+          "mae_tatil_yakin": null,
+          "mae_pazartesi": 13.429
+        },
+        "K: kontrol (karıştırılmış 3 bayrak)": {
+          "mae": 11.106,
+          "mae_tatil_yakin": null,
+          "mae_pazartesi": 13.467
+        }
+      }
+    },
+    "2024-10": {
+      "satir": 1722677,
+      "tatil_yakin_satir": 111539,
+      "pazartesi_satir": 220794,
+      "modeller": {
+        "A: 8 girdi": {
+          "mae": 11.648,
+          "mae_tatil_yakin": 17.381,
+          "mae_pazartesi": 15.153
+        },
+        "B: + 3 bayrak": {
+          "mae": 11.65,
+          "mae_tatil_yakin": 15.571,
+          "mae_pazartesi": 14.429
+        },
+        "C: + dun_tatil + yarin_tatil": {
+          "mae": 11.509,
+          "mae_tatil_yakin": 15.609,
+          "mae_pazartesi": 14.165
+        },
+        "K: kontrol (karıştırılmış 3 bayrak)": {
+          "mae": 11.636,
+          "mae_tatil_yakin": 17.349,
+          "mae_pazartesi": 15.134
+        }
+      }
+    },
+    "2024-11": {
+      "satir": 1658534,
+      "tatil_yakin_satir": 0,
+      "pazartesi_satir": 220565,
+      "modeller": {
+        "A: 8 girdi": {
+          "mae": 13.091,
+          "mae_tatil_yakin": null,
+          "mae_pazartesi": 16.544
+        },
+        "B: + 3 bayrak": {
+          "mae": 13.058,
+          "mae_tatil_yakin": null,
+          "mae_pazartesi": 16.714
+        },
+        "C: + dun_tatil + yarin_tatil": {
+          "mae": 13.13,
+          "mae_tatil_yakin": null,
+          "mae_pazartesi": 16.595
+        },
+        "K: kontrol (karıştırılmış 3 bayrak)": {
+          "mae": 13.091,
+          "mae_tatil_yakin": null,
+          "mae_pazartesi": 16.544
+        }
+      }
+    }
+  },
+  "ortalama": {
+    "A: 8 girdi": {
+      "mae": 12.073,
+      "mae_ago_kas": 11.624
+    },
+    "B: + 3 bayrak": {
+      "mae": 11.845,
+      "mae_ago_kas": 11.61
+    },
+    "C: + dun_tatil + yarin_tatil": {
+      "mae": 11.889,
+      "mae_ago_kas": 11.592
+    },
+    "K: kontrol (karıştırılmış 3 bayrak)": {
+      "mae": 12.064,
+      "mae_ago_kas": 11.621
+    }
+  }
+}
