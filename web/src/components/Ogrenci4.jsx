@@ -407,7 +407,10 @@ function GirdiKatkisi() {
         <div className="rounded-2xl border border-night-700 bg-night-850 p-[clamp(0.7rem,2vh,1rem)]">
           <div className="relative">
             <div className="pointer-events-none absolute inset-y-0 left-[14.5rem] right-0">
-              <div className="absolute inset-y-0 rounded bg-night-700/40" style={{ left: `${X(-GURULTU)}%`, width: `${X(GURULTU) - X(-GURULTU)}%` }} />
+              <div className="absolute inset-y-0 left-0 right-0 rounded bg-night-700/40" />
+              {[-GURULTU, GURULTU].map((g) => (
+                <div key={g} className="absolute inset-y-0 border-l-2 border-dashed border-warn" style={{ left: `${X(g)}%` }} />
+              ))}
               <div className="absolute inset-y-0 w-px bg-ink-faint" style={{ left: `${X(0)}%` }} />
             </div>
             {sira.map((c) => {
@@ -430,7 +433,7 @@ function GirdiKatkisi() {
             <span className="flex items-center gap-1.5"><i className="h-3 w-3 rounded bg-ok" />gürültü bandının üstünde</span>
             <span className="flex items-center gap-1.5"><i className="h-3 w-3 rounded bg-taxi" />bantta, ama kalıyor</span>
             <span className="flex items-center gap-1.5"><i className="h-3 w-3 rounded bg-warn" />gereksiz, atıyoruz</span>
-            <span className="flex items-center gap-1.5"><i className="h-3 w-3 rounded bg-night-700" />gri bant: ±{f1(GURULTU)} ölçüm gürültüsü</span>
+            <span className="flex items-center gap-1.5"><i className="h-3 w-0 border-l-2 border-dashed border-warn" />kesikli çizgi: ±{f1(GURULTU)} ölçüm gürültüsü (eşik)</span>
           </div>
         </div>
         <div className="grid content-start gap-3">
