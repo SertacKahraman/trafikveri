@@ -152,7 +152,7 @@ function IleriyeKayanSema() {
 const AY6 = ['Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas']
 const YONTEMLER = [
   ['2. yol: Tek kronolojik bölme', 'EEEETT', 'İlk aylar eğitim, son aylar test. Literatürde standart.',
-    'Modeli yalnız son aylarla sınar. Bizim modelin hatası Ağustos’ta 10,6, Temmuz’da 14,3 araç: sonuç, teste hangi ayın düştüğüne bağlı kalır.', false],
+    'Geleceği görmez ama yalnız bir kez sınar: tek sonuç. Test ayları tuhafsa sonuç yanıltır.', false],
   ['3. yol: Bloklu çapraz doğrulama', 'ETEEEE', 'Her ay sırayla test olur, geri kalan aylar eğitim.',
     "Temmuz'u test ederken Ağustos–Kasım'la eğitilmiş olur: model geleceği görür.", true],
 ]
