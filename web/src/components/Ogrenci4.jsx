@@ -192,7 +192,7 @@ function NedenBuYontem() {
   return (
     <article>
       <div className="text-sm font-semibold tracking-[0.2em] text-taxi-ink">PANEL 4 · LİTERATÜRDEKİ BÖLME YÖNTEMLERİ</div>
-      <h2 className="mt-2 text-[clamp(1.6rem,4.6vh,2.25rem)] font-extrabold leading-tight">Neden bu yöntem?</h2>
+      <h2 className="mt-2 text-[clamp(1.6rem,4.6vh,2.25rem)] font-extrabold leading-tight">Modele eğitim ve tahmin verisi nasıl sağlanacak?</h2>
       <p className="mt-1 mb-[clamp(0.4rem,1.2vh,0.7rem)] text-[clamp(1.05rem,2.8vh,1.35rem)] text-ink-muted">
         Trafik düzeni zamanla değişiyor (bayram, okul). Literatür bu durumda <strong className="text-ink">ileriye kayan değerlendirmeyi</strong> öneriyor.
       </p>
@@ -765,7 +765,7 @@ function Sonuclar() {
   )
 }
 
-export const SAYFALAR = [Amac, Bolme, NedenBuYontem, GirdiKatkisi, NeyleEgitiyoruz, NeyleEgitmiyoruz, Sonuclar, ModeliCalistir, Sorular, Soru1, Soru2, Soru3, Terimler]
+export const SAYFALAR = [Amac, NedenBuYontem, Bolme, GirdiKatkisi, NeyleEgitiyoruz, NeyleEgitmiyoruz, Sonuclar, ModeliCalistir, Sorular, Soru1, Soru2, Soru3, Terimler]
 
 export default function Ogrenci4({ slide = 0 }) {
   const Sayfa = SAYFALAR[slide] ?? SAYFALAR[0]
