@@ -20,7 +20,7 @@ const FLOW = [
   ['Kalite & Temizleme', 'Kesinti, MNAR, GPS sıçrama, bayraklama', 2],
   ['Spark Yoğunluk', 'Bölge, darboğaz & koridor analizi', 3],
   ['ML: Trafik Tahmini', '1 saat sonrası araç tahmini (GBT)', 4],
-  ['Dashboard & Benchmark', 'Isı haritası + hacim performansı', 5],
+  ['Isı haritası & Performans', 'Isı haritası + hacim performansı', 5],
 ]
 const TECH = ['PySpark 4.3', 'Apache Parquet (Snappy)', 'Python', 'Shapely / GeoJSON', 'LightGBM & XGBoost', 'React + Vite + Tailwind']
 const CHECKS = [
@@ -57,7 +57,7 @@ const TEAM = [
   { name: 'Sertaç Kahraman', no: '233311083', area: 'Veri Hazırlama, EDA & Kalite' },
   { name: 'Ahmet Çalışıcı', no: '233311042', area: 'Spark Yoğunluk Analizi' },
   { name: 'Hamza Başkan', no: '233311134', area: 'Makine Öğrenmesi & Tahmin' },
-  { name: 'Buğra Can Salar', no: '223311146', area: 'Dashboard & Performans' },
+  { name: 'Buğra Can Salar', no: '223311146', area: 'Isı haritası & Performans' },
 ]
 
 function TeamList() {
