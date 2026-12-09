@@ -1,8 +1,8 @@
 ﻿,MAE (araç),R2,Eğitim (sn)
-Basit: 1 saat önceki değer,21.892,0.883,0.0
-Basit: hücrenin olağan ortalaması,16.853,0.941,0.0
-Doğrusal regresyon,14.771,0.961,1.767
-Tek karar ağacı,11.837,0.973,52.251
-LightGBM (boosting),11.676,0.972,8.262
-XGBoost (boosting),11.381,0.974,62.361
-Rastgele orman (%20 örnek),11.281,0.976,31.548
+Basit: 1 saat önceki değer,21.707,0.886,0.0
+Basit: hücrenin olağan ortalaması,16.768,0.942,0.0
+Doğrusal regresyon,14.829,0.961,0.548
+Tek karar ağacı,11.655,0.975,19.205
+LightGBM (boosting),11.447,0.974,8.275
+XGBoost (boosting),11.15,0.976,60.867
+Rastgele orman (%20 örnek),11.143,0.977,20.608

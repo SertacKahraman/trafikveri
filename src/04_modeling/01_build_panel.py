@@ -10,13 +10,20 @@ PROBLEM TANIMI
   Satır  : (GEOHASH, t) => y = t saatindeki araç sayısı. Özellikler yalnızca t-1 ve öncesinden gelir.
 
 VERİ HAZIRLIĞI
-  1. İl dışı 42 hücre zaten cleaned_traffic içinde yok. Gözlem oranı < %50 olan hücreler çıkarılır
-     (oran paydası: İBB'nin veri yayınladığı saatler, 4.392 - 95 sistemik kesinti = 4.297).
+  1. İl dışı hücreler (47) zaten cleaned_traffic içinde yok. Gözlem oranı < %50 olan hücreler çıkarılır
+     (oran paydası: İBB'nin tam veri yayınladığı saatler, 4.392 - 95 sistemik kesinti - 9 kısmi kesinti).
   2. Tam ızgara: her hücre × 4.392 saat (2024-06-01 00:00 .. 2024-11-30 23:00). Ölçümü olmayan satır
      is_missing=True; İBB'nin hiç yayın yapmadığı 95 saat ayrıca is_outage_hour=True.
      Izgara tam olduğu için lag(k) satır sayısı değil, kesin olarak k saat öncesidir (VERI_GUNLUGU lag sözleşmesi).
+     Kısmi kesinti saatleri (is_partial_hour, src/partial_hours.py; 9 saat) VERI_GUNLUGU sözleşmesine göre
+     ne hedef ne lag kaynağıdır: bu saatlerin ölçümü atılır (y boş, is_missing=True), yani kesinti saati gibi
+     davranır; satır ızgarada is_partial_hour=True ile kalır.
+     Ayrıca bu kurala takılmayan "ani düşüş" saatleri (is_dip_hour; hücre başı ortalama araç komşu iki saatin
+     %55'inden az, tatil hariç) aynı şekilde ölçüm dışı sayılır. Yalnız bu panelde; ekibin verisi değişmez.
   3. Zaman bayrakları 02_temporal_features.py ile aynı tanımdan üretilir (eksik satırlarda da dolu olsun diye
      ızgara üzerinde yeniden hesaplanır): saat, ISO gün, hafta sonu, is_holiday, is_school_open.
+     Doğrulama adımı, gözlenen her satırda bu bayrakların cleaned_traffic'tekilerle birebir aynı olduğunu
+     kontrol eder; tanım kayarsa betik durur.
   4. Lag ve kayan ortalamalar: 1, 2, 3, 24, 168 saat önce; son 3 ve son 24 saatin ortalaması (t-1'de biter).
   5. Eksik doldurma YALNIZCA ÖZELLİKLERDE: boş geçmiş değerler, sadece EĞİTİM döneminin tatil olmayan
      gözlemlerinden hesaplanan (GEOHASH, is_weekend, hour) ortalamasıyla doldurulur (Öğrenci 2'nin
@@ -50,6 +57,7 @@ EXPECTED_HOURS = 4392
 MIN_COVERAGE = 0.50
 TRAIN_LAST_DAY = 21  # ayın 1-21'i eğitim, 22+ test
 LAGS = [1, 2, 3, 24, 168]
+DIP_RATIO = 0.55  # ani düşüş saati eşiği: komşu iki saatin düşük olanına oran
 
 
 def dir_size_mb(path: Path) -> float:
@@ -60,25 +68,60 @@ def main():
     t0 = time.perf_counter()
     spark = get_spark("Ogr4_Step1_Build_Panel", memory="6g")
 
-    obs = spark.read.parquet(str(IN_PARQUET)).select(
-        "GEOHASH", "DATE_TIME", "NUMBER_OF_VEHICLES", "DISTRICT", "SIDE"
-    )
+    src = spark.read.parquet(str(IN_PARQUET)).select(
+        "GEOHASH", "DATE_TIME", "NUMBER_OF_VEHICLES", "DISTRICT", "SIDE",
+        "is_partial_hour", "is_holiday", "holiday_name", "is_school_open",
+    ).cache()
+    # Kısmi kesinti satırları hedef/lag kaynağı değildir (VERI_GUNLUGU Öğrenci 4 sözleşmesi)
+    obs = src.filter(~F.col("is_partial_hour"))
 
-    # 1. Saat iskeleti ve sistemik kesinti saatleri
+    # 1. Saat iskeleti, sistemik kesinti ve kısmi kesinti saatleri
     hours = spark.sql(
         f"SELECT explode(sequence(timestamp'{START}', timestamp'{END}', interval 1 hour)) AS DATE_TIME"
     ).cache()
     n_hours = hours.count()
     assert n_hours == EXPECTED_HOURS, f"Saat iskeleti {n_hours} != {EXPECTED_HOURS}"
 
-    published = obs.select("DATE_TIME").distinct().withColumn("_pub", F.lit(True))
-    hours = hours.join(published, "DATE_TIME", "left").withColumn("is_outage_hour", F.col("_pub").isNull()).drop("_pub")
+    published = src.select("DATE_TIME").distinct().withColumn("_pub", F.lit(True))
+    partial = src.filter("is_partial_hour").select("DATE_TIME").distinct().withColumn("is_partial_hour", F.lit(True))
+
+    # Ani düşüş (dip) saatleri: src/partial_hours.py'nin eşiklerine (%25 collapse, kesinti kenarında %50) takılmayan
+    # yarım saatler. Kural: tatil dışı bir saatte hücre başı ortalama araç, önceki VE sonraki saatin düşük olanının
+    # DIP_RATIO'sundan azsa (komşulardan biri kesintiyse diğerine bakılır). Örnek: 12 Kas 14:00 şehir ort. 70,
+    # komşular 153 / 129 (oran 0,54), hızlar değişmiyor. Eşik ekip içinde konuşuldu (%50 ile %75 arası; %55 seçildi).
+    # Yalnız Öğrenci 4 panelinde uygulanır; cleaned_traffic'e (ekibin verisi) dokunulmaz.
+    saatlik = src.filter(~F.col("is_partial_hour")).groupBy("DATE_TIME").agg(
+        F.avg("NUMBER_OF_VEHICLES").alias("_ort"), F.max(F.col("is_holiday").cast("int")).alias("_tatil"))
+    hw = Window.orderBy("DATE_TIME")
+    dip_tab = (
+        hours.join(saatlik, "DATE_TIME", "left")
+        .withColumn("_komsu", F.least(F.lag("_ort").over(hw), F.lead("_ort").over(hw)))  # least: boşları atlar
+        .filter((F.col("_tatil") == 0) & F.col("_komsu").isNotNull() & (F.col("_ort") < DIP_RATIO * F.col("_komsu")))
+        .select("DATE_TIME", F.date_format("DATE_TIME", "yyyy-MM-dd HH:mm").alias("saat"),
+                F.round(F.col("_ort") / F.col("_komsu"), 3).alias("oran"))
+        .orderBy("DATE_TIME").collect()
+    )
+    dip_hours = [{"date_time": r["saat"], "ratio_to_neighbors": r["oran"]} for r in dip_tab]
+    dip = spark.createDataFrame([(r["DATE_TIME"],) for r in dip_tab], "DATE_TIME timestamp") \
+        .withColumn("is_dip_hour", F.lit(True))
+    dip_rows_dropped = obs.join(F.broadcast(dip), "DATE_TIME", "left_semi").count()
+    obs = obs.join(F.broadcast(dip.select("DATE_TIME")), "DATE_TIME", "left_anti")
+
+    hours = (
+        hours.join(published, "DATE_TIME", "left").withColumn("is_outage_hour", F.col("_pub").isNull()).drop("_pub")
+        .join(partial, "DATE_TIME", "left").withColumn("is_partial_hour", F.coalesce("is_partial_hour", F.lit(False)))
+        .join(F.broadcast(dip), "DATE_TIME", "left").withColumn("is_dip_hour", F.coalesce("is_dip_hour", F.lit(False)))
+    )
     n_outage = hours.filter("is_outage_hour").count()
+    n_partial = hours.filter("is_partial_hour").count()
+    partial_rows_dropped = src.filter("is_partial_hour").count()
     published_hours = n_hours - n_outage
+    usable_hours = published_hours - n_partial - len(dip_hours)
+    print(f"Ani düşüş saatleri (<%{int(DIP_RATIO * 100)} komşu): {len(dip_hours)} saat, {dip_rows_dropped:,} satır: {dip_hours}", flush=True)
 
     # 2. Hücre seçimi: gözlem oranı >= %50
     cells_all = obs.groupBy("GEOHASH", "DISTRICT", "SIDE").agg(F.count("*").alias("obs_hours"))
-    cells_all = cells_all.withColumn("coverage", F.col("obs_hours") / F.lit(published_hours))
+    cells_all = cells_all.withColumn("coverage", F.col("obs_hours") / F.lit(usable_hours))
     cells = cells_all.filter(F.col("coverage") >= MIN_COVERAGE).cache()
     n_cells_all, n_cells = cells_all.count(), cells.count()
     dropped_rows = cells_all.filter(F.col("coverage") < MIN_COVERAGE).agg(F.sum("obs_hours")).collect()[0][0] or 0
@@ -102,7 +145,11 @@ def main():
         .when(d_str == "2024-10-29", "29 Ekim")
         .otherwise("Normal")
     )
-    is_school_open = (d_str >= "2024-09-09") & ~((d_str >= "2024-11-11") & (d_str <= "2024-11-15"))
+    # 1-14 Haziran 2023-24 öğretim yılının son iki haftası (okul açık); 9 Eylül açılış, 11-15 Kasım ara tatil
+    is_school_open = (
+        (d_str <= "2024-06-14")
+        | ((d_str >= "2024-09-09") & ~((d_str >= "2024-11-11") & (d_str <= "2024-11-15")))
+    )
     split = F.when(F.dayofmonth("DATE_TIME") <= TRAIN_LAST_DAY, "train").otherwise("test")
     is_gap = (F.dayofmonth("DATE_TIME") == 1) & (F.month("DATE_TIME") > 6)
     grid = (
@@ -154,7 +201,7 @@ def main():
 
     out = grid.select(
         "GEOHASH", "DATE_TIME", "year_month", "split", "is_gap", "day_of_month", "DISTRICT", "SIDE",
-        "y", "y_log1p", "is_missing", "is_outage_hour",
+        "y", "y_log1p", "is_missing", "is_outage_hour", "is_partial_hour", "is_dip_hour",
         "hour", "day_of_week", "is_weekend", "is_holiday", "holiday_name", "is_school_open",
         *[f"lag_{k}h" for k in LAGS], *[f"lag_{k}h_imputed" for k in LAGS],
         "roll_mean_3h", "roll_mean_24h", "roll_obs_24h", "roll_mean_24h_d1", "profile_veh",
@@ -191,6 +238,22 @@ def main():
     # (c) Gözlenen satır sayısı kaynakla tutuyor mu?
     observed = p.filter(~F.col("is_missing")).count()
     src_rows_kept = obs.join(cells.select("GEOHASH"), "GEOHASH", "left_semi").count()
+    # (d) Zaman bayrakları Öğrenci 1'in tanımıyla (cleaned_traffic) birebir aynı mı?
+    flag_cols = ["is_holiday", "holiday_name", "is_school_open"]
+    flag_chk = (
+        p.filter(~F.col("is_missing")).select("GEOHASH", "DATE_TIME", *flag_cols)
+        .join(obs.select("GEOHASH", "DATE_TIME", *[F.col(c).alias(f"_src_{c}") for c in flag_cols]),
+              ["GEOHASH", "DATE_TIME"])
+        .agg(F.count("*").alias("n"),
+             *[F.sum((F.col(c) != F.col(f"_src_{c}")).cast("int")).alias(f"{c}_mismatch") for c in flag_cols])
+        .collect()[0].asDict()
+    )
+    assert all(flag_chk[f"{c}_mismatch"] == 0 for c in flag_cols), f"Zaman bayrakları kaynakla uyuşmuyor: {flag_chk}"
+    # (e) Kısmi kesinti saatlerinde hedef kalmadı mı?
+    partial_y_left = p.filter(F.col("is_partial_hour") & F.col("y").isNotNull()).count()
+    assert partial_y_left == 0, f"Kısmi kesinti saatlerinde {partial_y_left} hedef kaldı"
+    dip_y_left = p.filter(F.col("is_dip_hour") & F.col("y").isNotNull()).count()
+    assert dip_y_left == 0, f"Ani düşüş saatlerinde {dip_y_left} hedef kaldı"
 
     by_split = [r.asDict() for r in p.groupBy("split").agg(
         F.count("*").alias("rows"),
@@ -225,6 +288,10 @@ def main():
         "target": "NUMBER_OF_VEHICLES (t saati); ozellikler t-1 ve oncesi; modelde log1p",
         "grid": {
             "hours": n_hours, "outage_hours": n_outage, "published_hours": published_hours,
+            "partial_hours": n_partial, "partial_rows_dropped": partial_rows_dropped,
+            "dip_rule": f"tatil disi; hucre basi ort. < %{int(DIP_RATIO * 100)} x min(onceki, sonraki saat)",
+            "dip_hours": dip_hours, "dip_rows_dropped": dip_rows_dropped,
+            "usable_hours_for_coverage": usable_hours,
             "cells_in_cleaned": n_cells_all, "cells_kept": n_cells,
             "cells_dropped_low_coverage": n_cells_all - n_cells, "min_coverage": MIN_COVERAGE,
             "observed_rows_dropped_with_cells": int(dropped_rows),
@@ -244,6 +311,9 @@ def main():
             "observed_rows_match_source": observed == src_rows_kept,
             "lag_1h_exact": lag_chk,
             "lag_168h_exact": lag168_chk,
+            "time_flags_match_cleaned": flag_chk,
+            "partial_hour_targets_left": partial_y_left,
+            "dip_hour_targets_left": dip_y_left,
         },
         "problem_evidence": {"hourly_mean_vehicles": hourly, "target_distribution": y_dist},
     }

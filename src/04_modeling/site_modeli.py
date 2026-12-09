@@ -1,13 +1,15 @@
 """
 Sitedeki "Modeli çalıştır" sayfası için: modeli eğit ve tarayıcının çalıştırabileceği biçimde dışa aktar.
 
-Kurulum: ileriye kayan düzenin son denemesi. Haziran-Ekim ile eğit, Kasım'ı hiç görmeden tahmin et.
+Kurulum: ileriye kayan düzenin Ekim denemesi. Haziran-Eylül ile eğit, Ekim'i hiç görmeden tahmin et.
+(Sitede Ekim gösteriliyor: Kasım'ın 18'inden sonra İBB verisinde tüm hücrelerde ~%20 eşit düşüş var,
+ölçüm değişikliği şüphesi; Kasım sonuçları Sonuçlar sayfasında ayrıca ve açıkça veriliyor.)
 Girdiler: seçilen 8 girdi (bkz. deney_ozellik.py). Model: LightGBM (model seçimi kesinleşince değişebilir).
 
 Çıktılar (web/public/data/model/):
   agaclar.json   ağaçlar düz diziler halinde (tarayıcıda gezilir), girdi sırası
   hucreler.json  hücre listesi [geohash, ilçe], saat takvimi (yerel saat, gün, tatil, okul, hafta sonu)
-  y.bin          Uint16, hücre x saat araç sayısı (65535 = ölçüm yok); Kasım + öncesindeki 7 gün
+  y.bin          Uint16, hücre x saat araç sayısı (65535 = ölçüm yok); test ayı + öncesindeki 7 gün
   profil.bin     Float32, hücre x (hafta sonu 0/1) x saat: olağan ortalama (yalnız eğitim aylarından)
   kontrol.json   Python tahminleri (birkaç hücre), tarayıcıdaki hesabın doğrulaması için
 """
@@ -21,8 +23,8 @@ from lightgbm import LGBMRegressor, early_stopping
 from sklearn.metrics import mean_absolute_error
 
 GIRDILER = ["hour", "day_of_week", "is_holiday", "is_school_open", "lag_1h", "lag_24h", "lag_168h", "profile_veh"]
-EGITIM_AYLARI = ["2024-06", "2024-07", "2024-08", "2024-09", "2024-10"]
-TEST_AYI = "2024-11"
+EGITIM_AYLARI = ["2024-06", "2024-07", "2024-08", "2024-09"]
+TEST_AYI = "2024-10"
 PARAM = dict(n_estimators=800, learning_rate=0.1, num_leaves=127, min_child_samples=200, subsample=0.8,
              subsample_freq=1, colsample_bytree=0.8, random_state=42, verbose=-1)
 CIKTI = Path("web/public/data/model")
@@ -63,7 +65,7 @@ m.fit(egitim.loc[~son7, GIRDILER], np.log1p(egitim.loc[~son7, "y"]),
 test = d[(d["ay"] == TEST_AYI) & goz]
 p = np.expm1(m.predict(test[GIRDILER])).clip(0)
 mae, prof_mae = mean_absolute_error(test["y"], p), mean_absolute_error(test["y"], test["profile_veh"])
-print(f"Kasım: model {mae:.3f}, olağan ortalama {prof_mae:.3f}, ağaç {m.booster_.num_trees()}, "
+print(f"{TEST_AYI}: model {mae:.3f}, olağan ortalama {prof_mae:.3f}, ağaç {m.booster_.num_trees()}, "
       f"{time.perf_counter() - t0:.0f} sn", flush=True)
 
 # ------------------------------------------------------------ ağaçları düz dizilere çevir
@@ -87,10 +89,10 @@ for t in dump["tree_info"]:
     gez(t["tree_structure"])
     agaclar.append({"f": f, "t": th, "l": sol, "r": sag, "d": varsayilan_sol, "v": yaprak})
 json.dump({"girdiler": GIRDILER, "agaclar": agaclar, "egitim": EGITIM_AYLARI, "test": TEST_AYI,
-           "kasim_mae": round(mae, 3), "kasim_profil_mae": round(prof_mae, 3)},
+           "test_mae": round(mae, 3), "test_profil_mae": round(prof_mae, 3)},
           open(CIKTI / "agaclar.json", "w", encoding="utf-8"), separators=(",", ":"))
 
-# ------------------------------------------------------------ veri: Kasım + öncesindeki 168 saat
+# ------------------------------------------------------------ veri: test ayı + öncesindeki 168 saat
 bas = d.loc[d["ay"] == TEST_AYI, "DATE_TIME"].min() - pd.Timedelta(hours=168)
 pen = d[d["DATE_TIME"] >= bas]
 HUCRE = sorted(pen["GEOHASH"].unique())

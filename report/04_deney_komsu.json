@@ -1,32 +1,32 @@
 {
-  "komsu_sayisi_ort": 5.57,
+  "komsu_sayisi_ort": 5.58,
   "denemeler": {
     "2024-07": {
       "egitim_aylari": [
         "2024-06"
       ],
-      "satir": 1739978,
-      "profil_mae": 17.523,
-      "komsusuz_mae": 11.683,
-      "komsulu_mae": 11.382,
-      "komsu_onem_pct": 0.03,
-      "kontrol_mae": 11.387,
-      "fark": -0.301,
-      "kontrol_fark": -0.296
+      "satir": 1736258,
+      "profil_mae": 17.544,
+      "komsusuz_mae": 13.262,
+      "komsulu_mae": 13.909,
+      "komsu_onem_pct": 0.02,
+      "kontrol_mae": 13.957,
+      "fark": 0.647,
+      "kontrol_fark": 0.695
     },
     "2024-08": {
       "egitim_aylari": [
         "2024-06",
         "2024-07"
       ],
-      "satir": 1684959,
-      "profil_mae": 15.765,
-      "komsusuz_mae": 10.852,
-      "komsulu_mae": 10.706,
-      "komsu_onem_pct": 0.01,
-      "kontrol_mae": 10.696,
-      "fark": -0.146,
-      "kontrol_fark": -0.156
+      "satir": 1679042,
+      "profil_mae": 15.609,
+      "komsusuz_mae": 10.618,
+      "komsulu_mae": 10.646,
+      "komsu_onem_pct": 0.02,
+      "kontrol_mae": 10.629,
+      "fark": 0.028,
+      "kontrol_fark": 0.011
     },
     "2024-09": {
       "egitim_aylari": [
@@ -34,14 +34,14 @@
         "2024-07",
         "2024-08"
       ],
-      "satir": 1681543,
-      "profil_mae": 15.331,
-      "komsusuz_mae": 10.908,
-      "komsulu_mae": 10.873,
-      "komsu_onem_pct": 0.02,
-      "kontrol_mae": 10.878,
-      "fark": -0.035,
-      "kontrol_fark": -0.03
+      "satir": 1677944,
+      "profil_mae": 15.317,
+      "komsusuz_mae": 11.126,
+      "komsulu_mae": 11.191,
+      "komsu_onem_pct": 0.03,
+      "kontrol_mae": 11.169,
+      "fark": 0.065,
+      "kontrol_fark": 0.043
     },
     "2024-10": {
       "egitim_aylari": [
@@ -50,14 +50,14 @@
         "2024-08",
         "2024-09"
       ],
-      "satir": 1733313,
-      "profil_mae": 18.198,
-      "komsusuz_mae": 12.398,
-      "komsulu_mae": 11.951,
-      "komsu_onem_pct": 0.04,
-      "kontrol_mae": 12.198,
-      "fark": -0.447,
-      "kontrol_fark": -0.2
+      "satir": 1722597,
+      "profil_mae": 17.86,
+      "komsusuz_mae": 11.683,
+      "komsulu_mae": 11.527,
+      "komsu_onem_pct": 0.03,
+      "kontrol_mae": 11.671,
+      "fark": -0.156,
+      "kontrol_fark": -0.012
     },
     "2024-11": {
       "egitim_aylari": [
@@ -67,21 +67,21 @@
         "2024-09",
         "2024-10"
       ],
-      "satir": 1669144,
-      "profil_mae": 20.472,
-      "komsusuz_mae": 13.413,
-      "komsulu_mae": 13.347,
-      "komsu_onem_pct": 0.03,
-      "kontrol_mae": 13.406,
-      "fark": -0.066,
-      "kontrol_fark": -0.007
+      "satir": 1651749,
+      "profil_mae": 19.928,
+      "komsusuz_mae": 12.853,
+      "komsulu_mae": 12.983,
+      "komsu_onem_pct": 0.01,
+      "kontrol_mae": 12.945,
+      "fark": 0.13,
+      "kontrol_fark": 0.092
     }
   },
   "ortalama": {
-    "komsusuz_mae": 11.851,
-    "komsulu_mae": 11.652,
-    "kontrol_mae": 11.713,
-    "fark": -0.199,
-    "kontrol_fark": -0.138
+    "komsusuz_mae": 11.908,
+    "komsulu_mae": 12.051,
+    "kontrol_mae": 12.074,
+    "fark": 0.143,
+    "kontrol_fark": 0.166
   }
 }

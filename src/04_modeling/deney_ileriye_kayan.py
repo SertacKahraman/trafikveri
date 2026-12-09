@@ -22,8 +22,8 @@ import pandas as pd
 from lightgbm import LGBMRegressor, early_stopping
 from sklearn.metrics import mean_absolute_error
 
-OZ = ["hour", "day_of_week", "is_weekend", "is_holiday", "is_school_open",
-      "lag_1h", "lag_2h", "lag_3h", "lag_24h", "lag_168h", "roll_mean_3h", "roll_mean_24h", "profile_veh"]
+# 8 girdi (2026-12-06 kararı): lag_2h, lag_3h, roll_mean_3h, roll_mean_24h, is_weekend atıldı (katkısı ≈0)
+OZ = ["hour", "day_of_week", "is_holiday", "is_school_open", "lag_1h", "lag_24h", "lag_168h", "profile_veh"]
 LAGS = (1, 2, 3, 24, 168)
 AYLAR = ["2024-06", "2024-07", "2024-08", "2024-09", "2024-10", "2024-11"]
 PARAM = dict(n_estimators=800, learning_rate=0.1, num_leaves=127, min_child_samples=200, subsample=0.8,
@@ -70,10 +70,20 @@ def egit(ogret, dogrula):
 
 
 def olc(t, p):
-    mae = mean_absolute_error(t["y"], p)
-    prof = mean_absolute_error(t["y"], t["profile_veh"])
+    y = t["y"].to_numpy()
+    pr = t["profile_veh"].to_numpy()
+    mae = mean_absolute_error(y, p)
+    prof = mean_absolute_error(y, pr)
     return {"satir": len(t), "lightgbm_mae": round(float(mae), 3), "profil_mae": round(float(prof), 3),
-            "iyilesme_pct": round((1 - mae / prof) * 100, 1)}
+            "iyilesme_pct": round((1 - mae / prof) * 100, 1),
+            # Site için: gerçek ve tahmin ortalaması, yön (sapma = tahmin - gerçek; eksi = az söylüyor),
+            # hata payı yüzdesi (WAPE = toplam |hata| / toplam gerçek) ve fazla/az söylenen saat oranı
+            "gercek_ort": round(float(y.mean()), 2),
+            "model_tahmin_ort": round(float(p.mean()), 2), "model_sapma": round(float((p - y).mean()), 3),
+            "model_wape_pct": round(float(np.abs(p - y).sum() / y.sum() * 100), 2),
+            "model_fazla_pct": round(float((p > y).mean() * 100), 1), "model_az_pct": round(float((p < y).mean() * 100), 1),
+            "profil_tahmin_ort": round(float(pr.mean()), 2), "profil_sapma": round(float((pr - y).mean()), 3),
+            "profil_wape_pct": round(float(np.abs(pr - y).sum() / y.sum() * 100), 2)}
 
 
 sonuc = {"ileriye_kayan": {}, "bizim_bolme": {}}

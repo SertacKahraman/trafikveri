@@ -1,0 +1,45 @@
+﻿Sitedeki model (LightGBM, 89 ağaç, eğitim 2024-06, 2024-07, 2024-08, 2024-09), test ayı 2024-10
+2359 hücre x 1464 saat = 3453576 hücre-saat; ölçülen 3381211, ölçüm yok 72365 (İBB yayınlamamış ya da kesinti), gerçeği 0 olan 0
+
+YÜZDE HATA  (|tahmin - gerçek| / gerçek)  — en sık görülen 3 hücre
+aralık            saat sayısı     pay   birikimli
+%0-10                1449041  % 42.86  % 42.86   sxk90w Bahçelievler (1044), sxkb9d Pendik (1041), sxkb9c Pendik (1040)
+%10-20                859454  % 25.42  % 68.27   sxkd2g Eyüpsultan (538), sxk3qy Küçükçekmece (502), sxkd2u Eyüpsultan (501)
+%20-30                444462  % 13.15  % 81.42   sxk9rh Ümraniye (346), sxkc1c Sultanbeyli (337), sxkdmy Sarıyer (333)
+%30-40                219995  %  6.51  % 87.93   sxk9uw Sarıyer (244), sxk6fb Arnavutköy (240), sxk6dz Arnavutköy (235)
+%40-50                107937  %  3.19  % 91.12   sxk4nw Çatalca (164), sxkf46 Beykoz (161), sxkd1f Eyüpsultan (147)
+%50-60                 97243  %  2.88  % 93.99   sxkbe5 Pendik (295), sxk6dx Arnavutköy (291), sxk3wx Başakşehir (284)
+%60-70                 46892  %  1.39  % 95.38   sxkf46 Beykoz (174), sxkbuz Pendik (126), sxk4nq Çatalca (109)
+%70-80                 23144  %  0.68  % 96.07   sxkf46 Beykoz (86), sx7cx5 Silivri (47), sxkfnd Şile (45)
+%80-90                 16851  %  0.50  % 96.56   sx7cmj Silivri (56), sxkcue Çekmeköy (39), sxkcus Şile (39)
+%90-100                 4852  %  0.14  % 96.71   sxk9ft Eyüpsultan (26), sxk9fw Eyüpsultan (22), sxkfjb Şile (15)
+%100-200               79592  %  2.35  % 99.06   sxk1bf Silivri (362), sxk6xs Eyüpsultan (327), sxk44b Silivri (317)
+%200-300               19864  %  0.59  % 99.65   sxkd2k Eyüpsultan (190), sxkbe5 Pendik (132), sx7fvf Silivri (115)
+%300-400                6982  %  0.21  % 99.86   sxk1b8 Silivri (64), sxkd2k Eyüpsultan (57), sx7fvf Silivri (56)
+%400-500                2637  %  0.08  % 99.93   sxkdkp Sarıyer (19), sx7fvf Silivri (18), sxk3he Beylikdüzü (18)
+%500-600                1100  %  0.03  % 99.97   sx7fvf Silivri (27), sxkcuw Şile (11), sxk4r2 Çatalca (10)
+%600-700                 518  %  0.02  % 99.98   sx7fvf Silivri (6), sxkbkt Tuzla (6), sxkf2v Beykoz (6)
+%700-800                 287  %  0.01  % 99.99   sxkf2y Beykoz (5), sx7cx5 Silivri (4), sxk9kp Beşiktaş (4)
+%800+                    360  %  0.01  %100.00   sxk3hd Beylikdüzü (10), sxk3he Beylikdüzü (6), sxk3yf Başakşehir (5)
+gerçek 0                   0  %  0.00  %100.00   
+
+ARAÇ FARKI  (|tahmin - gerçek|)
+aralık            saat sayısı     pay   birikimli
+0-10 araç            2133154  % 63.09  % 63.09
+10-20 araç            645945  % 19.10  % 82.19
+20-30 araç            263606  %  7.80  % 89.99
+30-40 araç            129347  %  3.83  % 93.81
+40-50 araç             72006  %  2.13  % 95.94
+50-60 araç             43158  %  1.28  % 97.22
+60-70 araç             27903  %  0.83  % 98.05
+70-80 araç             18364  %  0.54  % 98.59
+80-90 araç             12256  %  0.36  % 98.95
+90-100 araç             8785  %  0.26  % 99.21
+100-200 araç           23955  %  0.71  % 99.92
+200-300 araç            2259  %  0.07  % 99.99
+300-400 araç             366  %  0.01  %100.00
+400-500 araç              82  %  0.00  %100.00
+500-600 araç              16  %  0.00  %100.00
+600-700 araç               9  %  0.00  %100.00
+700-800 araç               0  %  0.00  %100.00
+800+ araç                  0  %  0.00  %100.00

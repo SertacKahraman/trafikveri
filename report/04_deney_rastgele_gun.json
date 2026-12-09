@@ -1,34 +1,34 @@
 {
   "zaman_sirali": {
     "ad": "Zaman sıralı (ayın 1-21 / 22+)",
-    "egitim_satir": 6668344,
-    "test_satir": 3081081,
-    "lightgbm_mae": 11.356,
-    "profil_mae": 16.853,
-    "sure_sn": 20.7
+    "egitim_satir": 6634900,
+    "test_satir": 3068237,
+    "lightgbm_mae": 11.049,
+    "profil_mae": 16.768,
+    "sure_sn": 16.8
   },
   "rastgele_gun_tohum1": {
     "ad": "Rastgele gün %70/%30 (tohum 1)",
-    "egitim_satir": 7040764,
-    "test_satir": 2988909,
-    "lightgbm_mae": 12.073,
-    "profil_mae": 18.19,
-    "sure_sn": 15.2
+    "egitim_satir": 7011743,
+    "test_satir": 2971042,
+    "lightgbm_mae": 11.102,
+    "profil_mae": 17.873,
+    "sure_sn": 31.8
   },
   "rastgele_gun_tohum2": {
     "ad": "Rastgele gün %70/%30 (tohum 2)",
-    "egitim_satir": 7067850,
-    "test_satir": 2961823,
-    "lightgbm_mae": 11.619,
-    "profil_mae": 16.271,
-    "sure_sn": 12.4
+    "egitim_satir": 7043414,
+    "test_satir": 2939371,
+    "lightgbm_mae": 10.995,
+    "profil_mae": 15.809,
+    "sure_sn": 17.9
   },
   "rastgele_gun_tohum3": {
     "ad": "Rastgele gün %70/%30 (tohum 3)",
-    "egitim_satir": 7089509,
-    "test_satir": 2940164,
-    "lightgbm_mae": 11.518,
-    "profil_mae": 16.484,
-    "sure_sn": 28.1
+    "egitim_satir": 7055781,
+    "test_satir": 2927004,
+    "lightgbm_mae": 11.12,
+    "profil_mae": 16.305,
+    "sure_sn": 51.5
   }
 }

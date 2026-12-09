@@ -1,0 +1,1190 @@
+{
+  "girdiler": [
+    "hour",
+    "day_of_week",
+    "is_holiday",
+    "is_school_open",
+    "lag_1h",
+    "lag_24h",
+    "lag_168h",
+    "profile_veh"
+  ],
+  "denemeler": {
+    "2024-07": {
+      "egitim_aylari": [
+        "2024-06"
+      ],
+      "test_satir": 1736258,
+      "modeller": {
+        "Basit: 1 saat önceki değer": {
+          "mae": 21.767,
+          "r2": 0.8927,
+          "wape_pct": 19.76,
+          "en_kotu_yuzde10_ort": 104.36,
+          "hata_50_ustu_pct": 10.18,
+          "hacim": {
+            "0-10": {
+              "satir_pct": 12.0,
+              "mae": 3.19
+            },
+            "10-50": {
+              "satir_pct": 31.8,
+              "mae": 8.79
+            },
+            "50-200": {
+              "satir_pct": 39.6,
+              "mae": 22.27
+            },
+            "200-500": {
+              "satir_pct": 14.1,
+              "mae": 48.66
+            },
+            "500-": {
+              "satir_pct": 2.6,
+              "mae": 113.42
+            }
+          },
+          "egitim_sn": 0.0
+        },
+        "Basit: hücrenin olağan ortalaması": {
+          "mae": 17.544,
+          "r2": 0.9435,
+          "wape_pct": 15.93,
+          "en_kotu_yuzde10_ort": 81.03,
+          "hata_50_ustu_pct": 8.09,
+          "hacim": {
+            "0-10": {
+              "satir_pct": 12.0,
+              "mae": 2.53
+            },
+            "10-50": {
+              "satir_pct": 31.8,
+              "mae": 7.35
+            },
+            "50-200": {
+              "satir_pct": 39.6,
+              "mae": 19.27
+            },
+            "200-500": {
+              "satir_pct": 14.1,
+              "mae": 40.56
+            },
+            "500-": {
+              "satir_pct": 2.6,
+              "mae": 60.76
+            }
+          },
+          "egitim_sn": 0.0
+        },
+        "Doğrusal regresyon": {
+          "mae": 15.238,
+          "r2": 0.9583,
+          "wape_pct": 13.83,
+          "en_kotu_yuzde10_ort": 66.49,
+          "hata_50_ustu_pct": 5.52,
+          "hacim": {
+            "0-10": {
+              "satir_pct": 12.0,
+              "mae": 4.14
+            },
+            "10-50": {
+              "satir_pct": 31.8,
+              "mae": 6.8
+            },
+            "50-200": {
+              "satir_pct": 39.6,
+              "mae": 15.31
+            },
+            "200-500": {
+              "satir_pct": 14.1,
+              "mae": 32.56
+            },
+            "500-": {
+              "satir_pct": 2.6,
+              "mae": 74.92
+            }
+          },
+          "egitim_sn": 0.2
+        },
+        "Tek karar ağacı": {
+          "mae": 13.166,
+          "r2": 0.9722,
+          "wape_pct": 11.95,
+          "en_kotu_yuzde10_ort": 56.65,
+          "hata_50_ustu_pct": 4.42,
+          "hacim": {
+            "0-10": {
+              "satir_pct": 12.0,
+              "mae": 2.11
+            },
+            "10-50": {
+              "satir_pct": 31.8,
+              "mae": 5.75
+            },
+            "50-200": {
+              "satir_pct": 39.6,
+              "mae": 13.87
+            },
+            "200-500": {
+              "satir_pct": 14.1,
+              "mae": 30.37
+            },
+            "500-": {
+              "satir_pct": 2.6,
+              "mae": 51.09
+            }
+          },
+          "egitim_sn": 4.6
+        },
+        "Rastgele orman (%20 örnek)": {
+          "mae": 12.8,
+          "r2": 0.9706,
+          "wape_pct": 11.62,
+          "en_kotu_yuzde10_ort": 56.42,
+          "hata_50_ustu_pct": 4.07,
+          "hacim": {
+            "0-10": {
+              "satir_pct": 12.0,
+              "mae": 2.1
+            },
+            "10-50": {
+              "satir_pct": 31.8,
+              "mae": 5.53
+            },
+            "50-200": {
+              "satir_pct": 39.6,
+              "mae": 13.16
+            },
+            "200-500": {
+              "satir_pct": 14.1,
+              "mae": 28.73
+            },
+            "500-": {
+              "satir_pct": 2.6,
+              "mae": 59.46
+            }
+          },
+          "egitim_sn": 5.3
+        },
+        "XGBoost": {
+          "mae": 14.114,
+          "r2": 0.9503,
+          "wape_pct": 12.81,
+          "en_kotu_yuzde10_ort": 70.29,
+          "hata_50_ustu_pct": 5.03,
+          "hacim": {
+            "0-10": {
+              "satir_pct": 12.0,
+              "mae": 1.86
+            },
+            "10-50": {
+              "satir_pct": 31.8,
+              "mae": 5.0
+            },
+            "50-200": {
+              "satir_pct": 39.6,
+              "mae": 12.95
+            },
+            "200-500": {
+              "satir_pct": 14.1,
+              "mae": 31.21
+            },
+            "500-": {
+              "satir_pct": 2.6,
+              "mae": 107.6
+            }
+          },
+          "egitim_sn": 5.2,
+          "agac": 75
+        },
+        "LightGBM": {
+          "mae": 14.288,
+          "r2": 0.9514,
+          "wape_pct": 12.97,
+          "en_kotu_yuzde10_ort": 71.31,
+          "hata_50_ustu_pct": 5.36,
+          "hacim": {
+            "0-10": {
+              "satir_pct": 12.0,
+              "mae": 1.84
+            },
+            "10-50": {
+              "satir_pct": 31.8,
+              "mae": 5.23
+            },
+            "50-200": {
+              "satir_pct": 39.6,
+              "mae": 12.73
+            },
+            "200-500": {
+              "satir_pct": 14.1,
+              "mae": 32.49
+            },
+            "500-": {
+              "satir_pct": 2.6,
+              "mae": 108.19
+            }
+          },
+          "egitim_sn": 3.7,
+          "agac": 97
+        }
+      }
+    },
+    "2024-08": {
+      "egitim_aylari": [
+        "2024-06",
+        "2024-07"
+      ],
+      "test_satir": 1679042,
+      "modeller": {
+        "Basit: 1 saat önceki değer": {
+          "mae": 21.129,
+          "r2": 0.8882,
+          "wape_pct": 20.14,
+          "en_kotu_yuzde10_ort": 101.54,
+          "hata_50_ustu_pct": 9.81,
+          "hacim": {
+            "0-10": {
+              "satir_pct": 12.5,
+              "mae": 3.18
+            },
+            "10-50": {
+              "satir_pct": 32.6,
+              "mae": 8.71
+            },
+            "50-200": {
+              "satir_pct": 39.3,
+              "mae": 22.15
+            },
+            "200-500": {
+              "satir_pct": 13.4,
+              "mae": 48.93
+            },
+            "500-": {
+              "satir_pct": 2.2,
+              "mae": 118.72
+            }
+          },
+          "egitim_sn": 0.0
+        },
+        "Basit: hücrenin olağan ortalaması": {
+          "mae": 15.609,
+          "r2": 0.9501,
+          "wape_pct": 14.88,
+          "en_kotu_yuzde10_ort": 72.19,
+          "hata_50_ustu_pct": 6.54,
+          "hacim": {
+            "0-10": {
+              "satir_pct": 12.5,
+              "mae": 2.44
+            },
+            "10-50": {
+              "satir_pct": 32.6,
+              "mae": 6.74
+            },
+            "50-200": {
+              "satir_pct": 39.3,
+              "mae": 17.33
+            },
+            "200-500": {
+              "satir_pct": 13.4,
+              "mae": 37.55
+            },
+            "500-": {
+              "satir_pct": 2.2,
+              "mae": 56.82
+            }
+          },
+          "egitim_sn": 0.0
+        },
+        "Doğrusal regresyon": {
+          "mae": 13.841,
+          "r2": 0.9644,
+          "wape_pct": 13.19,
+          "en_kotu_yuzde10_ort": 59.72,
+          "hata_50_ustu_pct": 4.65,
+          "hacim": {
+            "0-10": {
+              "satir_pct": 12.5,
+              "mae": 3.13
+            },
+            "10-50": {
+              "satir_pct": 32.6,
+              "mae": 6.52
+            },
+            "50-200": {
+              "satir_pct": 39.3,
+              "mae": 14.78
+            },
+            "200-500": {
+              "satir_pct": 13.4,
+              "mae": 31.12
+            },
+            "500-": {
+              "satir_pct": 2.2,
+              "mae": 60.79
+            }
+          },
+          "egitim_sn": 0.5
+        },
+        "Tek karar ağacı": {
+          "mae": 11.144,
+          "r2": 0.9773,
+          "wape_pct": 10.62,
+          "en_kotu_yuzde10_ort": 47.99,
+          "hata_50_ustu_pct": 3.0,
+          "hacim": {
+            "0-10": {
+              "satir_pct": 12.5,
+              "mae": 2.05
+            },
+            "10-50": {
+              "satir_pct": 32.6,
+              "mae": 5.11
+            },
+            "50-200": {
+              "satir_pct": 39.3,
+              "mae": 12.12
+            },
+            "200-500": {
+              "satir_pct": 13.4,
+              "mae": 25.9
+            },
+            "500-": {
+              "satir_pct": 2.2,
+              "mae": 44.59
+            }
+          },
+          "egitim_sn": 10.9
+        },
+        "Rastgele orman (%20 örnek)": {
+          "mae": 10.601,
+          "r2": 0.9791,
+          "wape_pct": 10.1,
+          "en_kotu_yuzde10_ort": 45.56,
+          "hata_50_ustu_pct": 2.62,
+          "hacim": {
+            "0-10": {
+              "satir_pct": 12.5,
+              "mae": 2.03
+            },
+            "10-50": {
+              "satir_pct": 32.6,
+              "mae": 4.95
+            },
+            "50-200": {
+              "satir_pct": 39.3,
+              "mae": 11.47
+            },
+            "200-500": {
+              "satir_pct": 13.4,
+              "mae": 24.15
+            },
+            "500-": {
+              "satir_pct": 2.2,
+              "mae": 44.84
+            }
+          },
+          "egitim_sn": 13.4
+        },
+        "XGBoost": {
+          "mae": 10.562,
+          "r2": 0.9793,
+          "wape_pct": 10.07,
+          "en_kotu_yuzde10_ort": 45.37,
+          "hata_50_ustu_pct": 2.58,
+          "hacim": {
+            "0-10": {
+              "satir_pct": 12.5,
+              "mae": 1.98
+            },
+            "10-50": {
+              "satir_pct": 32.6,
+              "mae": 4.91
+            },
+            "50-200": {
+              "satir_pct": 39.3,
+              "mae": 11.43
+            },
+            "200-500": {
+              "satir_pct": 13.4,
+              "mae": 23.86
+            },
+            "500-": {
+              "satir_pct": 2.2,
+              "mae": 46.15
+            }
+          },
+          "egitim_sn": 13.6,
+          "agac": 92
+        },
+        "LightGBM": {
+          "mae": 10.588,
+          "r2": 0.9798,
+          "wape_pct": 10.09,
+          "en_kotu_yuzde10_ort": 45.29,
+          "hata_50_ustu_pct": 2.63,
+          "hacim": {
+            "0-10": {
+              "satir_pct": 12.5,
+              "mae": 1.99
+            },
+            "10-50": {
+              "satir_pct": 32.6,
+              "mae": 4.95
+            },
+            "50-200": {
+              "satir_pct": 39.3,
+              "mae": 11.55
+            },
+            "200-500": {
+              "satir_pct": 13.4,
+              "mae": 24.11
+            },
+            "500-": {
+              "satir_pct": 2.2,
+              "mae": 43.22
+            }
+          },
+          "egitim_sn": 14.1,
+          "agac": 316
+        }
+      }
+    },
+    "2024-09": {
+      "egitim_aylari": [
+        "2024-06",
+        "2024-07",
+        "2024-08"
+      ],
+      "test_satir": 1677944,
+      "modeller": {
+        "Basit: 1 saat önceki değer": {
+          "mae": 22.868,
+          "r2": 0.8847,
+          "wape_pct": 20.68,
+          "en_kotu_yuzde10_ort": 110.39,
+          "hata_50_ustu_pct": 11.11,
+          "hacim": {
+            "0-10": {
+              "satir_pct": 12.6,
+              "mae": 3.22
+            },
+            "10-50": {
+              "satir_pct": 31.8,
+              "mae": 9.02
+            },
+            "50-200": {
+              "satir_pct": 38.6,
+              "mae": 23.44
+            },
+            "200-500": {
+              "satir_pct": 14.3,
+              "mae": 51.2
+            },
+            "500-": {
+              "satir_pct": 2.7,
+              "mae": 119.24
+            }
+          },
+          "egitim_sn": 0.0
+        },
+        "Basit: hücrenin olağan ortalaması": {
+          "mae": 15.317,
+          "r2": 0.9617,
+          "wape_pct": 13.85,
+          "en_kotu_yuzde10_ort": 67.18,
+          "hata_50_ustu_pct": 6.05,
+          "hacim": {
+            "0-10": {
+              "satir_pct": 12.6,
+              "mae": 2.64
+            },
+            "10-50": {
+              "satir_pct": 31.8,
+              "mae": 6.91
+            },
+            "50-200": {
+              "satir_pct": 38.6,
+              "mae": 16.33
+            },
+            "200-500": {
+              "satir_pct": 14.3,
+              "mae": 34.29
+            },
+            "500-": {
+              "satir_pct": 2.7,
+              "mae": 58.5
+            }
+          },
+          "egitim_sn": 0.0
+        },
+        "Doğrusal regresyon": {
+          "mae": 15.77,
+          "r2": 0.9641,
+          "wape_pct": 14.26,
+          "en_kotu_yuzde10_ort": 62.99,
+          "hata_50_ustu_pct": 5.23,
+          "hacim": {
+            "0-10": {
+              "satir_pct": 12.6,
+              "mae": 6.98
+            },
+            "10-50": {
+              "satir_pct": 31.8,
+              "mae": 8.8
+            },
+            "50-200": {
+              "satir_pct": 38.6,
+              "mae": 15.41
+            },
+            "200-500": {
+              "satir_pct": 14.3,
+              "mae": 30.85
+            },
+            "500-": {
+              "satir_pct": 2.7,
+              "mae": 64.23
+            }
+          },
+          "egitim_sn": 0.8
+        },
+        "Tek karar ağacı": {
+          "mae": 11.871,
+          "r2": 0.9781,
+          "wape_pct": 10.74,
+          "en_kotu_yuzde10_ort": 50.15,
+          "hata_50_ustu_pct": 3.32,
+          "hacim": {
+            "0-10": {
+              "satir_pct": 12.6,
+              "mae": 2.21
+            },
+            "10-50": {
+              "satir_pct": 31.8,
+              "mae": 5.44
+            },
+            "50-200": {
+              "satir_pct": 38.6,
+              "mae": 12.55
+            },
+            "200-500": {
+              "satir_pct": 14.3,
+              "mae": 26.16
+            },
+            "500-": {
+              "satir_pct": 2.7,
+              "mae": 47.16
+            }
+          },
+          "egitim_sn": 14.2
+        },
+        "Rastgele orman (%20 örnek)": {
+          "mae": 11.363,
+          "r2": 0.98,
+          "wape_pct": 10.28,
+          "en_kotu_yuzde10_ort": 47.85,
+          "hata_50_ustu_pct": 2.97,
+          "hacim": {
+            "0-10": {
+              "satir_pct": 12.6,
+              "mae": 2.19
+            },
+            "10-50": {
+              "satir_pct": 31.8,
+              "mae": 5.27
+            },
+            "50-200": {
+              "satir_pct": 38.6,
+              "mae": 12.03
+            },
+            "200-500": {
+              "satir_pct": 14.3,
+              "mae": 24.89
+            },
+            "500-": {
+              "satir_pct": 2.7,
+              "mae": 44.68
+            }
+          },
+          "egitim_sn": 11.8
+        },
+        "XGBoost": {
+          "mae": 10.911,
+          "r2": 0.9806,
+          "wape_pct": 9.87,
+          "en_kotu_yuzde10_ort": 46.25,
+          "hata_50_ustu_pct": 2.65,
+          "hacim": {
+            "0-10": {
+              "satir_pct": 12.6,
+              "mae": 2.15
+            },
+            "10-50": {
+              "satir_pct": 31.8,
+              "mae": 5.11
+            },
+            "50-200": {
+              "satir_pct": 38.6,
+              "mae": 11.44
+            },
+            "200-500": {
+              "satir_pct": 14.3,
+              "mae": 23.21
+            },
+            "500-": {
+              "satir_pct": 2.7,
+              "mae": 47.29
+            }
+          },
+          "egitim_sn": 16.4,
+          "agac": 74
+        },
+        "LightGBM": {
+          "mae": 11.051,
+          "r2": 0.9806,
+          "wape_pct": 9.99,
+          "en_kotu_yuzde10_ort": 46.65,
+          "hata_50_ustu_pct": 2.73,
+          "hacim": {
+            "0-10": {
+              "satir_pct": 12.6,
+              "mae": 2.18
+            },
+            "10-50": {
+              "satir_pct": 31.8,
+              "mae": 5.17
+            },
+            "50-200": {
+              "satir_pct": 38.6,
+              "mae": 11.64
+            },
+            "200-500": {
+              "satir_pct": 14.3,
+              "mae": 23.67
+            },
+            "500-": {
+              "satir_pct": 2.7,
+              "mae": 46.37
+            }
+          },
+          "egitim_sn": 9.6,
+          "agac": 94
+        }
+      }
+    },
+    "2024-10": {
+      "egitim_aylari": [
+        "2024-06",
+        "2024-07",
+        "2024-08",
+        "2024-09"
+      ],
+      "test_satir": 1722597,
+      "modeller": {
+        "Basit: 1 saat önceki değer": {
+          "mae": 24.248,
+          "r2": 0.8821,
+          "wape_pct": 21.1,
+          "en_kotu_yuzde10_ort": 117.25,
+          "hata_50_ustu_pct": 12.13,
+          "hacim": {
+            "0-10": {
+              "satir_pct": 12.5,
+              "mae": 3.24
+            },
+            "10-50": {
+              "satir_pct": 31.1,
+              "mae": 9.36
+            },
+            "50-200": {
+              "satir_pct": 38.6,
+              "mae": 24.47
+            },
+            "200-500": {
+              "satir_pct": 14.7,
+              "mae": 53.23
+            },
+            "500-": {
+              "satir_pct": 3.1,
+              "mae": 117.06
+            }
+          },
+          "egitim_sn": 0.0
+        },
+        "Basit: hücrenin olağan ortalaması": {
+          "mae": 17.86,
+          "r2": 0.9482,
+          "wape_pct": 15.54,
+          "en_kotu_yuzde10_ort": 81.92,
+          "hata_50_ustu_pct": 8.3,
+          "hacim": {
+            "0-10": {
+              "satir_pct": 12.5,
+              "mae": 2.59
+            },
+            "10-50": {
+              "satir_pct": 31.1,
+              "mae": 6.91
+            },
+            "50-200": {
+              "satir_pct": 38.6,
+              "mae": 18.0
+            },
+            "200-500": {
+              "satir_pct": 14.7,
+              "mae": 41.23
+            },
+            "500-": {
+              "satir_pct": 3.1,
+              "mae": 76.07
+            }
+          },
+          "egitim_sn": 0.0
+        },
+        "Doğrusal regresyon": {
+          "mae": 16.103,
+          "r2": 0.9618,
+          "wape_pct": 14.01,
+          "en_kotu_yuzde10_ort": 69.29,
+          "hata_50_ustu_pct": 6.22,
+          "hacim": {
+            "0-10": {
+              "satir_pct": 12.5,
+              "mae": 5.1
+            },
+            "10-50": {
+              "satir_pct": 31.1,
+              "mae": 7.51
+            },
+            "50-200": {
+              "satir_pct": 38.6,
+              "mae": 15.6
+            },
+            "200-500": {
+              "satir_pct": 14.7,
+              "mae": 33.77
+            },
+            "500-": {
+              "satir_pct": 3.1,
+              "mae": 68.63
+            }
+          },
+          "egitim_sn": 1.0
+        },
+        "Tek karar ağacı": {
+          "mae": 12.503,
+          "r2": 0.976,
+          "wape_pct": 10.88,
+          "en_kotu_yuzde10_ort": 54.66,
+          "hata_50_ustu_pct": 3.94,
+          "hacim": {
+            "0-10": {
+              "satir_pct": 12.5,
+              "mae": 2.08
+            },
+            "10-50": {
+              "satir_pct": 31.1,
+              "mae": 5.33
+            },
+            "50-200": {
+              "satir_pct": 38.6,
+              "mae": 12.75
+            },
+            "200-500": {
+              "satir_pct": 14.7,
+              "mae": 27.37
+            },
+            "500-": {
+              "satir_pct": 3.1,
+              "mae": 52.4
+            }
+          },
+          "egitim_sn": 25.3
+        },
+        "Rastgele orman (%20 örnek)": {
+          "mae": 11.994,
+          "r2": 0.9777,
+          "wape_pct": 10.44,
+          "en_kotu_yuzde10_ort": 52.48,
+          "hata_50_ustu_pct": 3.59,
+          "hacim": {
+            "0-10": {
+              "satir_pct": 12.5,
+              "mae": 2.05
+            },
+            "10-50": {
+              "satir_pct": 31.1,
+              "mae": 5.17
+            },
+            "50-200": {
+              "satir_pct": 38.6,
+              "mae": 12.25
+            },
+            "200-500": {
+              "satir_pct": 14.7,
+              "mae": 26.04
+            },
+            "500-": {
+              "satir_pct": 3.1,
+              "mae": 50.25
+            }
+          },
+          "egitim_sn": 34.2
+        },
+        "XGBoost": {
+          "mae": 11.624,
+          "r2": 0.9777,
+          "wape_pct": 10.12,
+          "en_kotu_yuzde10_ort": 51.58,
+          "hata_50_ustu_pct": 3.33,
+          "hacim": {
+            "0-10": {
+              "satir_pct": 12.5,
+              "mae": 1.99
+            },
+            "10-50": {
+              "satir_pct": 31.1,
+              "mae": 5.0
+            },
+            "50-200": {
+              "satir_pct": 38.6,
+              "mae": 11.82
+            },
+            "200-500": {
+              "satir_pct": 14.7,
+              "mae": 24.82
+            },
+            "500-": {
+              "satir_pct": 3.1,
+              "mae": 51.4
+            }
+          },
+          "egitim_sn": 27.2,
+          "agac": 79
+        },
+        "LightGBM": {
+          "mae": 11.591,
+          "r2": 0.9787,
+          "wape_pct": 10.09,
+          "en_kotu_yuzde10_ort": 50.95,
+          "hata_50_ustu_pct": 3.33,
+          "hacim": {
+            "0-10": {
+              "satir_pct": 12.5,
+              "mae": 1.99
+            },
+            "10-50": {
+              "satir_pct": 31.1,
+              "mae": 5.03
+            },
+            "50-200": {
+              "satir_pct": 38.6,
+              "mae": 11.93
+            },
+            "200-500": {
+              "satir_pct": 14.7,
+              "mae": 24.93
+            },
+            "500-": {
+              "satir_pct": 3.1,
+              "mae": 48.24
+            }
+          },
+          "egitim_sn": 20.2,
+          "agac": 192
+        }
+      }
+    },
+    "2024-11": {
+      "egitim_aylari": [
+        "2024-06",
+        "2024-07",
+        "2024-08",
+        "2024-09",
+        "2024-10"
+      ],
+      "test_satir": 1651749,
+      "modeller": {
+        "Basit: 1 saat önceki değer": {
+          "mae": 21.66,
+          "r2": 0.8821,
+          "wape_pct": 21.02,
+          "en_kotu_yuzde10_ort": 104.0,
+          "hata_50_ustu_pct": 10.33,
+          "hacim": {
+            "0-10": {
+              "satir_pct": 13.4,
+              "mae": 3.14
+            },
+            "10-50": {
+              "satir_pct": 32.6,
+              "mae": 8.98
+            },
+            "50-200": {
+              "satir_pct": 38.5,
+              "mae": 23.24
+            },
+            "200-500": {
+              "satir_pct": 13.4,
+              "mae": 51.38
+            },
+            "500-": {
+              "satir_pct": 2.1,
+              "mae": 119.73
+            }
+          },
+          "egitim_sn": 0.0
+        },
+        "Basit: hücrenin olağan ortalaması": {
+          "mae": 19.928,
+          "r2": 0.9179,
+          "wape_pct": 19.34,
+          "en_kotu_yuzde10_ort": 92.99,
+          "hata_50_ustu_pct": 10.03,
+          "hacim": {
+            "0-10": {
+              "satir_pct": 13.4,
+              "mae": 2.93
+            },
+            "10-50": {
+              "satir_pct": 32.6,
+              "mae": 8.12
+            },
+            "50-200": {
+              "satir_pct": 38.5,
+              "mae": 21.41
+            },
+            "200-500": {
+              "satir_pct": 13.4,
+              "mae": 50.52
+            },
+            "500-": {
+              "satir_pct": 2.1,
+              "mae": 90.59
+            }
+          },
+          "egitim_sn": 0.0
+        },
+        "Doğrusal regresyon": {
+          "mae": 16.169,
+          "r2": 0.952,
+          "wape_pct": 15.69,
+          "en_kotu_yuzde10_ort": 69.68,
+          "hata_50_ustu_pct": 6.53,
+          "hacim": {
+            "0-10": {
+              "satir_pct": 13.4,
+              "mae": 4.13
+            },
+            "10-50": {
+              "satir_pct": 32.6,
+              "mae": 7.67
+            },
+            "50-200": {
+              "satir_pct": 38.5,
+              "mae": 17.21
+            },
+            "200-500": {
+              "satir_pct": 13.4,
+              "mae": 37.52
+            },
+            "500-": {
+              "satir_pct": 2.1,
+              "mae": 70.56
+            }
+          },
+          "egitim_sn": 1.3
+        },
+        "Tek karar ağacı": {
+          "mae": 13.614,
+          "r2": 0.9597,
+          "wape_pct": 13.21,
+          "en_kotu_yuzde10_ort": 63.06,
+          "hata_50_ustu_pct": 5.0,
+          "hacim": {
+            "0-10": {
+              "satir_pct": 13.4,
+              "mae": 2.22
+            },
+            "10-50": {
+              "satir_pct": 32.6,
+              "mae": 5.75
+            },
+            "50-200": {
+              "satir_pct": 38.5,
+              "mae": 14.63
+            },
+            "200-500": {
+              "satir_pct": 13.4,
+              "mae": 33.37
+            },
+            "500-": {
+              "satir_pct": 2.1,
+              "mae": 64.73
+            }
+          },
+          "egitim_sn": 33.3
+        },
+        "Rastgele orman (%20 örnek)": {
+          "mae": 12.871,
+          "r2": 0.9649,
+          "wape_pct": 12.49,
+          "en_kotu_yuzde10_ort": 58.87,
+          "hata_50_ustu_pct": 4.45,
+          "hacim": {
+            "0-10": {
+              "satir_pct": 13.4,
+              "mae": 2.18
+            },
+            "10-50": {
+              "satir_pct": 32.6,
+              "mae": 5.58
+            },
+            "50-200": {
+              "satir_pct": 38.5,
+              "mae": 13.88
+            },
+            "200-500": {
+              "satir_pct": 13.4,
+              "mae": 31.21
+            },
+            "500-": {
+              "satir_pct": 2.1,
+              "mae": 59.64
+            }
+          },
+          "egitim_sn": 39.2
+        },
+        "XGBoost": {
+          "mae": 12.819,
+          "r2": 0.9656,
+          "wape_pct": 12.44,
+          "en_kotu_yuzde10_ort": 58.78,
+          "hata_50_ustu_pct": 4.51,
+          "hacim": {
+            "0-10": {
+              "satir_pct": 13.4,
+              "mae": 2.12
+            },
+            "10-50": {
+              "satir_pct": 32.6,
+              "mae": 5.47
+            },
+            "50-200": {
+              "satir_pct": 38.5,
+              "mae": 13.79
+            },
+            "200-500": {
+              "satir_pct": 13.4,
+              "mae": 31.36
+            },
+            "500-": {
+              "satir_pct": 2.1,
+              "mae": 59.98
+            }
+          },
+          "egitim_sn": 26.4,
+          "agac": 60
+        },
+        "LightGBM": {
+          "mae": 12.848,
+          "r2": 0.9657,
+          "wape_pct": 12.47,
+          "en_kotu_yuzde10_ort": 58.94,
+          "hata_50_ustu_pct": 4.55,
+          "hacim": {
+            "0-10": {
+              "satir_pct": 13.4,
+              "mae": 2.11
+            },
+            "10-50": {
+              "satir_pct": 32.6,
+              "mae": 5.49
+            },
+            "50-200": {
+              "satir_pct": 38.5,
+              "mae": 13.86
+            },
+            "200-500": {
+              "satir_pct": 13.4,
+              "mae": 31.86
+            },
+            "500-": {
+              "satir_pct": 2.1,
+              "mae": 56.58
+            }
+          },
+          "egitim_sn": 18.2,
+          "agac": 168
+        }
+      }
+    }
+  },
+  "ortalama": {
+    "Basit: 1 saat önceki değer": {
+      "mae": 22.334,
+      "wape_pct": 20.54,
+      "en_kotu_yuzde10_ort": 107.508,
+      "hata_50_ustu_pct": 10.712,
+      "egitim_sn": 0.0
+    },
+    "Basit: hücrenin olağan ortalaması": {
+      "mae": 17.252,
+      "wape_pct": 15.908,
+      "en_kotu_yuzde10_ort": 79.062,
+      "hata_50_ustu_pct": 7.802,
+      "egitim_sn": 0.0
+    },
+    "Doğrusal regresyon": {
+      "mae": 15.424,
+      "wape_pct": 14.196,
+      "en_kotu_yuzde10_ort": 65.634,
+      "hata_50_ustu_pct": 5.63,
+      "egitim_sn": 0.76
+    },
+    "Tek karar ağacı": {
+      "mae": 12.46,
+      "wape_pct": 11.48,
+      "en_kotu_yuzde10_ort": 54.502,
+      "hata_50_ustu_pct": 3.936,
+      "egitim_sn": 17.66
+    },
+    "Rastgele orman (%20 örnek)": {
+      "mae": 11.926,
+      "wape_pct": 10.986,
+      "en_kotu_yuzde10_ort": 52.236,
+      "hata_50_ustu_pct": 3.54,
+      "egitim_sn": 20.78
+    },
+    "XGBoost": {
+      "mae": 12.006,
+      "wape_pct": 11.062,
+      "en_kotu_yuzde10_ort": 54.454,
+      "hata_50_ustu_pct": 3.62,
+      "egitim_sn": 17.76
+    },
+    "LightGBM": {
+      "mae": 12.073,
+      "wape_pct": 11.122,
+      "en_kotu_yuzde10_ort": 54.628,
+      "hata_50_ustu_pct": 3.72,
+      "egitim_sn": 13.16
+    }
+  },
+  "spark_kiyasi_kasim": {
+    "ornek_orani": 0.15,
+    "egitim_satir": 1189997,
+    "test_satir": 1651749,
+    "XGBoost (tek makine)": {
+      "mae": 12.883,
+      "egitim_sn": 4.3,
+      "agac": 78
+    },
+    "LightGBM (tek makine)": {
+      "mae": 12.986,
+      "egitim_sn": 2.5,
+      "agac": 173
+    }
+  }
+}

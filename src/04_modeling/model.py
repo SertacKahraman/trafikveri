@@ -28,11 +28,9 @@ from sklearn.metrics import mean_absolute_error, r2_score
 # ---------------------------------------------------------------- 1. Veriyi oku
 OZELLIKLER = [
     # takvim
-    "hour", "day_of_week", "is_weekend", "is_holiday", "is_school_open",
-    # geçmiş değerler: 1, 2, 3, 24 ve 168 (1 hafta) saat önce kaç araç vardı
-    "lag_1h", "lag_2h", "lag_3h", "lag_24h", "lag_168h",
-    # son 3 ve son 24 saatin ortalaması
-    "roll_mean_3h", "roll_mean_24h",
+    "hour", "day_of_week", "is_holiday", "is_school_open",
+    # geçmiş değerler: 1 saat, 1 gün ve 1 hafta önce kaç araç vardı
+    "lag_1h", "lag_24h", "lag_168h",
     # hücrenin bu saatteki olağan ortalaması (yalnız eğitim günlerinden)
     "profile_veh",
 ]
