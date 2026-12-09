@@ -62,43 +62,6 @@ function Amac() {
   )
 }
 
-const TERIMLER = [
-  ['Geohash', 'Haritayı eşit karelere bölen kısa kod; her kare bir hücre. Bizde 2.359 hücre, her biri yaklaşık 0,6 × 0,9 km.',
-    "Hücre = mahalle büyüklüğünde alan. Üstüne gel: hücreleri gör."],
-  ['Hedef: trafik yoğunluğu', 'Elimizdeki veriyle ölçebildiğimiz yoğunluk: bir hücrede o saat içinde geçen araç sayısı (NUMBER_OF_VEHICLES). Yol uzunluğu ve anlık araç sayısı olmadığı için araç/km hesaplanamıyor.',
-    'Her satır: bir hücre + bir saat + o saatte geçen araç sayısı.'],
-  ['Özellik', 'Modelin tahmin için bakabildiği bilgiler: saat, haftanın günü, tatil mi, okul açık mı, geçmiş saatlerin araç sayısı.',
-    'Hedef dışındaki her sütun.'],
-  ['Lag (gecikmeli değer)', 'Aynı hücrenin k saat önceki değeri. lag_1h = 1 saat önce, lag_24h = dün aynı saat, lag_168h = geçen hafta aynı saat.',
-    'Trafik kendini tekrar eder; geçmiş en iyi ipucu.'],
-  ['Profil (olağan ortalama)', 'Bir hücrenin aynı gün türü (hafta içi / sonu) ve aynı saatteki ortalama araç sayısı. Yalnız eğitim aylarından.',
-    '"Burada bu saatte genelde şu kadar araç olur."'],
-  ['Eğitim ve test', 'Model, test edeceği aydan önceki aylarla eğitilir ve o ayı tahmin eder; sonra bir ay ileri kayar (5 deneme).',
-    'Model, test ettiği aydan sonrasını hiç görmez.'],
-  ['MAE', 'Ortalama mutlak hata: tahminle gerçek arasındaki farkın ortalaması, araç cinsinden. Küçük olan iyi.',
-    'MAE = 11 → model ortalama 11 araç yanılıyor.'],
-  ['Basit tahmin (baseline)', 'Model kurmadan yapılabilecek tahmin: "1 saat önceki değer" ya da "olağan ortalama". Modelin geçmesi gereken çıta.',
-    'Model baseline\'ı geçemiyorsa kurmaya değmez.'],
-]
-
-function Terimler() {
-  return (
-    <article>
-      <div className="text-sm font-semibold tracking-[0.2em] text-taxi-ink">PANEL 4 · BİLİNMESİ GEREKENLER</div>
-      <h2 className="mt-2 mb-[clamp(0.6rem,2vh,1.25rem)] text-[clamp(1.6rem,4.6vh,2.25rem)] font-extrabold leading-tight">Terimler</h2>
-      <div className="grid gap-[clamp(0.5rem,1.6vh,1rem)] md:grid-cols-4">
-        {TERIMLER.map(([t, d, o]) => (
-          <div key={t} className="rounded-2xl border border-night-700 bg-night-850 p-[clamp(0.7rem,2vh,1.1rem)]">
-            <div className="text-xl font-bold text-taxi-ink">{t === 'Geohash' ? <Atif kart={<GeohashKarti />}>{t}</Atif> : t}</div>
-            <p className="mt-1 text-[clamp(0.9rem,2.3vh,1.05rem)] leading-snug">{d}</p>
-            <p className="mt-1.5 text-sm leading-snug text-ink-muted">{o}</p>
-          </div>
-        ))}
-      </div>
-    </article>
-  )
-}
-
 const SORULAR = [
   ['1', 'Makine öğrenmesi gerçekten gerekli mi?', 'Basit tahminlere (geçen saat, olağan ortalama) ve doğrusal modele göre ne kadar kazanç var?'],
   ['2', 'Hangi karar ağacı modeli?', 'Tek ağaç, rastgele orman, XGBoost, LightGBM: literatürde en iyi kim deniyor, bizim verimizde kim çıkıyor?'],
@@ -759,7 +722,7 @@ function Sonuclar() {
   )
 }
 
-export const SAYFALAR = [Amac, NedenBuYontem, Bolme, GirdiKatkisi, NeyleEgitmiyoruz, Sonuclar, ModeliCalistir, Sorular, Soru1, Soru2, Soru3, Terimler]
+export const SAYFALAR = [Amac, NedenBuYontem, Bolme, GirdiKatkisi, NeyleEgitmiyoruz, Sonuclar, ModeliCalistir, Sorular, Soru1, Soru2, Soru3]
 
 export default function Ogrenci4({ slide = 0 }) {
   const Sayfa = SAYFALAR[slide] ?? SAYFALAR[0]
