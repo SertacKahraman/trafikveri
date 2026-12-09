@@ -318,62 +318,6 @@ function Bolme() {
 }
 
 // ---- Modeli neyle eğitiyoruz? Gerçek bir satır: sx7fvb, 15 Ekim 2024 Salı 11:00 (model_panel)
-const GIRDI_GRUPLARI = [
-  ['Geçmiş trafik', 'text-taxi-ink', [['1 saat önce', '78'], ['Dün aynı saat', '56'], ['Geçen hafta aynı saat', '67']]],
-  ['Takvim', 'text-taxi-ink', [['Saat', '11'], ['Gün', 'Salı'], ['Tatil', 'hayır'], ['Okul', 'açık']]],
-  ['Olağan ortalama', 'text-taxi-ink', [['Bu hücre, hafta içi, saat 11', '69,1']]],
-]
-
-const ELENEN = [['2 saat önce', '68'], ['3 saat önce', '54'], ['Son 3 saat ort.', '66,7'], ['Son 24 saat ort.', '45,0'], ['Hafta sonu', 'hayır']]
-
-function NeyleEgitiyoruz() {
-  return (
-    <article>
-      <div className="text-sm font-semibold tracking-[0.2em] text-taxi-ink">PANEL 4 · MODELİN GİRDİLERİ</div>
-      <h2 className="mt-2 mb-[clamp(0.6rem,2vh,1rem)] text-[clamp(1.6rem,4.6vh,2.25rem)] font-extrabold leading-tight">Modeli neyle eğitiyoruz?</h2>
-      <p className="mb-[clamp(0.6rem,2vh,1rem)] text-[clamp(1rem,2.6vh,1.2rem)] text-ink-muted">
-        Gerçek bir satır (<strong className="text-ink">sx7fvb</strong>, <strong className="text-ink">15 Ekim 2024 Salı 11:00</strong>): soldaki 8 bilgi tahmin anında <strong className="text-ink">zaten biliniyor</strong>, model sağdakini tahmin ediyor.
-      </p>
-      <div className="flex items-stretch gap-3">
-        <div className="grid flex-1 gap-3 md:grid-cols-2">
-          {GIRDI_GRUPLARI.map(([baslik, ton, satirlar]) => (
-            <div key={baslik} className="rounded-2xl border border-night-700 bg-night-850 p-[clamp(0.7rem,2vh,1rem)]">
-              <div className={`mb-2 flex items-baseline justify-between gap-2 text-sm font-bold uppercase tracking-[0.15em] ${ton}`}>
-                <span>{baslik}</span>
-              </div>
-              <div className={satirlar.length > 4 ? 'grid grid-cols-2 gap-x-5' : ''}>
-              {satirlar.map(([ad, v]) => (
-                <div key={ad} className="flex justify-between border-b border-night-700/60 py-[clamp(0.1rem,0.6vh,0.25rem)] text-[clamp(0.95rem,2.4vh,1.1rem)] last:border-0">
-                  <span className="text-ink-muted">{ad}</span><strong className="num">{v}</strong>
-                </div>
-              ))}
-              </div>
-            </div>
-          ))}
-          <div className="rounded-2xl border border-dashed border-warn/50 bg-night-850 p-[clamp(0.7rem,2vh,1rem)]">
-            <div className="mb-2 text-sm font-bold uppercase tracking-[0.15em] text-warn">Eledik</div>
-            <div className="grid grid-cols-2 gap-x-5">
-            {ELENEN.map(([ad, v]) => (
-              <div key={ad} className="flex justify-between border-b border-night-700/60 py-[clamp(0.1rem,0.6vh,0.25rem)] text-[clamp(0.95rem,2.4vh,1.1rem)] last:border-0">
-                <span className="text-ink-muted">{ad}</span><strong className="num text-ink-muted">{v}</strong>
-              </div>
-            ))}
-            </div>
-          </div>
-        </div>
-        <span className="self-center text-4xl text-taxi-ink" aria-hidden>→</span>
-        <div className="flex w-[clamp(11rem,22vw,16rem)] flex-col justify-center rounded-2xl border-2 border-signal/70 bg-night-850 p-5 text-center">
-          <div className="text-sm font-bold uppercase tracking-[0.15em] text-signal">Hedef</div>
-          <div className="mt-1 text-ink-muted">11:00'da gerçekte</div>
-          <div className="text-6xl font-extrabold num">74</div>
-          <div className="text-ink-muted">araç geçti</div>
-        </div>
-      </div>
-    </article>
-  )
-}
-
-
 // ---- Hangi girdi ne kadar işe yarıyor? Kaynak: report/04_deney_ozellik.json (deney_ozellik.py) + korelasyon (1 M örnek)
 const OZ_AD = {
   hour: 'Saat', day_of_week: 'Haftanın günü', is_weekend: 'Hafta sonu', is_holiday: 'Tatil', is_school_open: 'Okul açık',
@@ -809,7 +753,7 @@ function Sonuclar() {
   )
 }
 
-export const SAYFALAR = [Amac, NedenBuYontem, Bolme, GirdiKatkisi, NeyleEgitiyoruz, NeyleEgitmiyoruz, Sonuclar, ModeliCalistir, Sorular, Soru1, Soru2, Soru3, Terimler]
+export const SAYFALAR = [Amac, NedenBuYontem, Bolme, GirdiKatkisi, NeyleEgitmiyoruz, Sonuclar, ModeliCalistir, Sorular, Soru1, Soru2, Soru3, Terimler]
 
 export default function Ogrenci4({ slide = 0 }) {
   const Sayfa = SAYFALAR[slide] ?? SAYFALAR[0]
