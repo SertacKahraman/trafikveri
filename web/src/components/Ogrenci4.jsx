@@ -65,7 +65,7 @@ function Amac() {
 const TERIMLER = [
   ['Geohash', 'Haritayı eşit karelere bölen kısa kod; her kare bir hücre. Bizde 2.359 hücre, her biri yaklaşık 0,6 × 0,9 km.',
     "Hücre = mahalle büyüklüğünde alan. Üstüne gel: hücreleri gör."],
-  ['Hedef', 'Tahmin etmeye çalıştığımız değer: bir hücrede o saat içinde geçen araç sayısı (NUMBER_OF_VEHICLES).',
+  ['Hedef: trafik yoğunluğu', 'Elimizdeki veriyle ölçebildiğimiz yoğunluk: bir hücrede o saat içinde geçen araç sayısı (NUMBER_OF_VEHICLES). Yol uzunluğu ve anlık araç sayısı olmadığı için araç/km hesaplanamıyor.',
     'Her satır: bir hücre + bir saat + o saatte geçen araç sayısı.'],
   ['Özellik', 'Modelin tahmin için bakabildiği bilgiler: saat, haftanın günü, tatil mi, okul açık mı, geçmiş saatlerin araç sayısı.',
     'Hedef dışındaki her sütun.'],
@@ -736,7 +736,7 @@ function Sonuclar() {
             Hata <strong>%{Math.round((1 - ortModel / ortBasit) * 100)}</strong> azalıyor.
           </Kart>
           <div className="rounded-2xl border border-night-700 bg-night-850 p-[clamp(0.7rem,2vh,1rem)]">
-            <div className="mb-2 text-sm font-bold uppercase tracking-[0.15em] text-taxi-ink">Trafik yoğunluğuna göre (Ekim)</div>
+            <div className="mb-2 text-sm font-bold uppercase tracking-[0.15em] text-taxi-ink">Araç sayısına göre (Ekim)</div>
             <table className="w-full text-left text-[clamp(0.9rem,2.3vh,1.05rem)]">
               <thead className="text-sm text-ink-muted"><tr><th className="pb-1 font-semibold">Saatte geçen araç</th><th className="pb-1 text-right font-semibold">Basit</th><th className="pb-1 text-right font-semibold text-ok">Model</th></tr></thead>
               <tbody className="num">
