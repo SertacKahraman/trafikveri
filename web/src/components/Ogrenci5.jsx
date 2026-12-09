@@ -120,6 +120,11 @@ const hucreAdi = (c) => `${GUN[c.d]} ${saatYaz(c.h)}`
 // Iki olcu de ayni palet: acik sari -> turuncu -> koyu kirmizi. Arac: cok arac = koyu; hiz: yavas = koyu (ters cevrilir)
 const ISI_PALET = [[254, 243, 199], [251, 146, 60], [153, 27, 27]]
 const ISI_GRADYAN = `linear-gradient(90deg, ${ISI_PALET.map((c) => `rgb(${c.join(',')})`).join(', ')})`
+function yaziRengi(rgb) {
+  const lin = rgb.map((x) => { const c = x / 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4 })
+  const parlaklik = 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2]
+  return parlaklik > 0.179 ? '#000000' : '#ffffff'
+}
 function isiRengi(deger, min, max, olcu) {
   const oran = Math.max(0, Math.min(1, (deger - min) / (max - min || 1)))
   const t = olcu === 'hiz' ? 1 - oran : oran
@@ -128,7 +133,7 @@ function isiRengi(deger, min, max, olcu) {
   const ilkYari = t < 0.5
   const u = ilkYari ? t * 2 : (t - 0.5) * 2
   const [r, g, b] = ilkYari ? karis(alt, orta, u) : karis(orta, ust, u)
-  return { bg: `rgb(${r},${g},${b})`, koyuYazi: ilkYari || u < 0.3 }
+  return { bg: `rgb(${r},${g},${b})`, yazi: yaziRengi([r, g, b]) }
 }
 
 // Kart + "Büyüt": grafiği tam ekran açar (ESC / dışarı tıklama kapatır)
@@ -275,7 +280,7 @@ function IsiHaritasi() {
                   {Array.from({ length: 24 }, (_, h) => {
                     const k = `${g}-${h}`
                     const c = hucre[k]
-                    const { bg, koyuYazi } = isiRengi(deger(c), min, max, olcu)
+                    const { bg, yazi } = isiRengi(deger(c), min, max, olcu)
                     const isaretli = (g === yavas.d && h === yavas.h) || (g === yogun.d && h === yogun.h)
                     return (
                       <button
@@ -283,7 +288,7 @@ function IsiHaritasi() {
                         type="button"
                         onMouseEnter={() => setSecili(k)}
                         onFocus={() => setSecili(k)}
-                        style={{ backgroundColor: bg, color: koyuYazi ? '#090d16' : '#ffffff' }}
+                        style={{ backgroundColor: bg, color: yazi }}
                         className={`flex h-7 items-center justify-center rounded-md text-[0.66rem] font-bold transition num ${
                           (secili ?? varsayilan) === k ? 'z-10 scale-110 shadow-md ring-2 ring-ink' : isaretli ? 'ring-2 ring-ink/80' : 'hover:scale-105'
                         }`}
@@ -445,9 +450,7 @@ function yogunlukRengi(t) {
   const [a, b] = t < 0.5 ? [YOGUNLUK_DURAK[0], YOGUNLUK_DURAK[1]] : [YOGUNLUK_DURAK[1], YOGUNLUK_DURAK[2]]
   const u = t < 0.5 ? t * 2 : (t - 0.5) * 2
   const rgb = a.map((x, i) => Math.round(x + (b[i] - x) * u))
-  const lin = rgb.map((x) => { const c = x / 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4 })
-  const parlaklik = 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2]
-  return { bg: `rgb(${rgb.join(',')})`, yazi: parlaklik > 0.179 ? '#000000' : '#ffffff' }
+  return { bg: `rgb(${rgb.join(',')})`, yazi: yaziRengi(rgb) }
 }
 const HAFTA_ICI = [1, 2, 3, 4, 5]
 const enDoluSaat = (g) => isi.matris.filter((c) => c.d === g).reduce((a, c) => (c.k > a.k ? c : a))
