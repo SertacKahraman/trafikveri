@@ -32,15 +32,41 @@ function Amac() {
         İstanbul'u <strong>~0,6 × 0,9 km'lik <Atif kart={<GeohashKarti />}>geohash hücrelerine</Atif></strong> böldük. Her hücre için <strong>1 saat sonra kaç aracın geçeceğini</strong> tahmin eden bir model kuruyoruz.
       </p>
 
-      <div className="mt-[clamp(0.6rem,2.4vh,1.5rem)] grid gap-4 lg:grid-cols-2">
-        <Kart baslik="Ne yapıyoruz?">
-          Önceki saatlerin trafiğinden (1 saat, 1 gün ve 1 hafta öncesi) ve takvimden (saat, gün, tatil, okul) yola çıkıp sonraki saatin araç sayısını tahmin ediyoruz.
-        </Kart>
+      <div className="mt-[clamp(0.6rem,2.4vh,1.5rem)] rounded-2xl border border-night-700 bg-night-850 p-[clamp(0.7rem,2vh,1.1rem)]">
+        <div className="mb-3 text-sm font-bold uppercase tracking-[0.15em] text-taxi-ink">Ne yapıyoruz?</div>
+        <div className="flex items-stretch gap-3">
+          <div className="flex flex-1 flex-col gap-2">
+            {GIRDI_GRUPLARI.map(([baslik, , satirlar]) => (
+              <div key={baslik} className="rounded-xl border border-night-700 px-3 py-[clamp(0.3rem,1vh,0.5rem)]">
+                <div className="mb-1 text-xs font-bold uppercase tracking-[0.15em] text-taxi-ink">{baslik}</div>
+                <div className="flex flex-wrap gap-x-5 gap-y-0.5">
+                  {satirlar.map(([ad, v]) => (
+                    <span key={ad} className="text-[clamp(0.95rem,2.4vh,1.1rem)] text-ink-muted">{ad} <strong className="num text-ink">{v}</strong></span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+          <span className="self-center text-4xl text-taxi-ink" aria-hidden>→</span>
+          <div className="flex w-[clamp(9rem,16vw,12rem)] flex-col justify-center rounded-2xl border-2 border-taxi bg-taxi/10 p-4 text-center">
+            <div className="text-4xl font-extrabold num text-taxi-ink">f( )</div>
+            <div className="mt-1 text-sm font-bold uppercase tracking-[0.15em] text-taxi-ink">Model</div>
+          </div>
+          <span className="self-center text-4xl text-taxi-ink" aria-hidden>→</span>
+          <div className="flex w-[clamp(10rem,18vw,13rem)] flex-col justify-center rounded-2xl border-2 border-signal/70 p-4 text-center">
+            <div className="text-sm font-bold uppercase tracking-[0.15em] text-signal">Tahmin</div>
+            <div className="mt-1 text-ink-muted">11:00'da</div>
+            <div className="text-5xl font-extrabold num">?</div>
+            <div className="text-ink-muted">araç geçecek</div>
+          </div>
+        </div>
+        <div className="mt-2 text-sm text-ink-faint">Örnek: sx7fvb hücresi, 15 Ekim 2024 Salı. Soldaki bilgilerin hepsi tahmin anında zaten biliniyor.</div>
+      </div>
+      <div className="mt-[clamp(0.6rem,2vh,1rem)]">
         <Kart baslik="Neden?" ton="text-taxi-ink">
           Yoğunluğu önceden bilmek trafik yönetimi ve yönlendirme gibi kararlara girdi olabilir.
         </Kart>
       </div>
-
     </article>
   )
 }
