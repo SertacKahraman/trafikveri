@@ -393,7 +393,7 @@ function KorelasyonKarti() {
 function GirdiKatkisi() {
   const o = ozellik.ortalama
   const sira = Object.keys(o.cikarinca_fark).sort((a, b) => o.cikarinca_fark[b] - o.cikarinca_fark[a])
-  const min = -0.45, max = 0.65
+  const min = -0.25, max = 0.62
   const X = (v) => ((v - min) / (max - min)) * 100
   const renk = (c) => (ASIL.includes(c) ? 'bg-ok' : GEREKSIZ.includes(c) ? 'bg-warn' : 'bg-taxi')
   return (
@@ -406,18 +406,22 @@ function GirdiKatkisi() {
       <div className="grid gap-4 lg:grid-cols-[1.35fr_1fr]">
         <div className="rounded-2xl border border-night-700 bg-night-850 p-[clamp(0.7rem,2vh,1rem)]">
           <div className="relative">
-            <div className="absolute inset-y-0 rounded bg-night-700/40" style={{ left: `${X(-GURULTU)}%`, width: `${X(GURULTU) - X(-GURULTU)}%` }} />
-            <div className="absolute inset-y-0 w-px bg-ink-faint" style={{ left: `${X(0)}%` }} />
+            <div className="pointer-events-none absolute inset-y-0 left-[14.5rem] right-0">
+              <div className="absolute inset-y-0 rounded bg-night-700/40" style={{ left: `${X(-GURULTU)}%`, width: `${X(GURULTU) - X(-GURULTU)}%` }} />
+              <div className="absolute inset-y-0 w-px bg-ink-faint" style={{ left: `${X(0)}%` }} />
+            </div>
             {sira.map((c) => {
               const v = o.cikarinca_fark[c]
               return (
-                <div key={c} className="relative flex h-[clamp(1.35rem,3.6vh,1.85rem)] items-center">
-                  <div className="absolute h-[60%] rounded" style={{ left: `${X(Math.min(0, v))}%`, width: `${Math.max(0.4, Math.abs(X(v) - X(0)))}%` }}>
-                    <div className={`h-full rounded ${renk(c)}`} />
-                  </div>
-                  <span className="absolute whitespace-nowrap text-sm" style={v >= 0 ? { right: `${100 - X(0) + 1}%` } : { left: `${X(0) + 1}%` }}>
+                <div key={c} className="grid h-[clamp(1.35rem,3.6vh,1.85rem)] grid-cols-[14.5rem_1fr] items-center">
+                  <span className="whitespace-nowrap pr-3 text-right text-sm">
                     {OZ_AD[c]} <strong className="num">{Math.abs(v) < 0.005 ? '0,00' : `${v > 0 ? '+' : ''}${f2(v)}`}</strong>
                   </span>
+                  <div className="relative h-full">
+                    <div className="absolute top-[20%] h-[60%] rounded" style={{ left: `${X(Math.min(0, v))}%`, width: `${Math.max(0.4, Math.abs(X(v) - X(0)))}%` }}>
+                      <div className={`h-full rounded ${renk(c)}`} />
+                    </div>
+                  </div>
                 </div>
               )
             })}
