@@ -15,9 +15,15 @@ parametreler (subsample=1, colsample=1: MAE farkı yalnız eklenen bilgiden geli
   K  : A + 3 bayrağın satırları karıştırılmış hali (KONTROL: sütun var, bilgi yok; bkz. deney_komsu.py)
 Ayrıca hedefli bakış: "dün ya da yarın tatil" günlerindeki satırların MAE'si ve Pazartesilerin MAE'si.
 
-Çıktı: report/04_deney_dun_takvim.json
+GECIS=1 ortam değişkeni (2. tur, Hamza: "açık açık koy"): hafta sonundan/tatilden iş gününe GEÇİŞİ tek bayrak olarak verir:
+  gecis_isgunu : bugün iş günü (hafta içi, tatil değil) ve dün iş günü değildi (hafta sonu ya da tatil)
+  dun_gun_turu : dün 0 iş günü / 1 Cumartesi / 2 Pazar / 3 tatil
+  A, D = A + gecis_isgunu, E = D + dun_gun_turu, K = A + karıştırılmış gecis_isgunu
+
+Çıktı: report/04_deney_dun_takvim.json (GECIS=1 ise ..._gecis.json)
 """
 import json
+import os
 import time
 
 import numpy as np
@@ -60,8 +66,14 @@ izg["dun_tatil"] = (gun - pd.Timedelta(days=1)).map(tatil_gun).fillna(0).astype(
 izg["yarin_tatil"] = (gun + pd.Timedelta(days=1)).map(tatil_gun).fillna(0).astype("float32")
 print("bayrak günleri (yerel gün sayısı): dün_tatil", int(tatil_gun.shift(1).fillna(0).sum()),
       "yarın_tatil", int(tatil_gun.shift(-1).fillna(0).sum()), flush=True)
+izg["gecis_isgunu"] = (((izg["is_weekend"] == 0) & (izg["is_holiday"] == 0))
+                       & ((izg["dun_hafta_sonu"] == 1) | (izg["dun_tatil"] == 1))).astype("float32")
+izg["dun_gun_turu"] = np.select([izg["dun_tatil"] == 1, izg["day_of_week"] == 7, izg["day_of_week"] == 1],
+                                [3, 1, 2], default=0).astype("float32")
+GECIS = bool(os.environ.get("GECIS"))
+print("geçiş bayrağı=1 olan satır oranı:", round(float(izg["gecis_isgunu"].mean()), 4), flush=True)
 rng = np.random.default_rng(42)
-for b in BAYRAK:  # kontrol: aynı değerler, rastgele satırlara dağıtılmış
+for b in BAYRAK + ["gecis_isgunu"]:  # kontrol: aynı değerler, rastgele satırlara dağıtılmış
     izg[b + "_kar"] = rng.permutation(izg[b].to_numpy())
 print(f"ızgara: {len(izg):,} satır, {time.perf_counter() - t0:.0f} sn", flush=True)
 
@@ -87,6 +99,11 @@ def egit_tahmin(ogret, dogrula, test, oz):
 
 DENEMELER = {"A: 8 girdi": OZ, "B: + 3 bayrak": OZ + BAYRAK, "C: + dun_tatil + yarin_tatil": OZ + ["dun_tatil", "yarin_tatil"],
              "K: kontrol (karıştırılmış 3 bayrak)": OZ + [b + "_kar" for b in BAYRAK]}
+if GECIS:
+    DENEMELER = {"A: 8 girdi": OZ, "D: + gecis_isgunu": OZ + ["gecis_isgunu"],
+                 "E: + gecis_isgunu + dun_gun_turu": OZ + ["gecis_isgunu", "dun_gun_turu"],
+                 "K: kontrol (karıştırılmış gecis_isgunu)": OZ + ["gecis_isgunu_kar"]}
+CIKTI = "report/04_deney_dun_takvim_gecis.json" if GECIS else "report/04_deney_dun_takvim.json"
 sonuc = {"bayraklar": BAYRAK, "denemeler": {}}
 
 for i in range(1, len(AYLAR)):
@@ -101,14 +118,17 @@ for i in range(1, len(AYLAR)):
     test = d[(d["ay"] == test_ay) & goz]
     y = test["y"].to_numpy()
     yakin = ((test["dun_tatil"] == 1) | (test["yarin_tatil"] == 1)).to_numpy()   # tatilin ertesi/arifesi
+    gecis = (test["gecis_isgunu"] == 1).to_numpy()
     pzt = (test["day_of_week"] == 1).to_numpy()
-    r = {"satir": len(test), "tatil_yakin_satir": int(yakin.sum()), "pazartesi_satir": int(pzt.sum()), "modeller": {}}
+    r = {"satir": len(test), "tatil_yakin_satir": int(yakin.sum()), "pazartesi_satir": int(pzt.sum()),
+         "gecis_satir": int(gecis.sum()), "modeller": {}}
     for ad, oz in DENEMELER.items():
         p = egit_tahmin(ogret, dogrula, test, oz)
         h = np.abs(p - y)
         r["modeller"][ad] = {"mae": round(float(h.mean()), 3),
                              "mae_tatil_yakin": round(float(h[yakin].mean()), 3) if yakin.any() else None,
-                             "mae_pazartesi": round(float(h[pzt].mean()), 3) if pzt.any() else None}
+                             "mae_pazartesi": round(float(h[pzt].mean()), 3) if pzt.any() else None,
+                             "mae_gecis": round(float(h[gecis].mean()), 3) if gecis.any() else None}
     sonuc["denemeler"][test_ay] = r
     print(test_ay, {a: v["mae"] for a, v in r["modeller"].items()}, "tatil-yakın satır", int(yakin.sum()),
           {a: v["mae_tatil_yakin"] for a, v in r["modeller"].items()}, f"{time.perf_counter() - ti:.0f} sn", flush=True)
@@ -119,5 +139,5 @@ for ad in DENEMELER:
     ort[ad] = {"mae": round(float(np.mean([m["mae"] for m in ms])), 3),
                "mae_ago_kas": round(float(np.mean([m["mae"] for m in ms[1:]])), 3)}
 sonuc["ortalama"] = ort
-json.dump(sonuc, open("report/04_deney_dun_takvim.json", "w", encoding="utf-8"), indent=2, ensure_ascii=False)
+json.dump(sonuc, open(CIKTI, "w", encoding="utf-8"), indent=2, ensure_ascii=False)
 print("ORTALAMA", json.dumps(ort, ensure_ascii=False), f"toplam {time.perf_counter() - t0:.0f} sn", flush=True)

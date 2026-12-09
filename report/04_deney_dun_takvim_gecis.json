@@ -1,0 +1,187 @@
+{
+  "bayraklar": [
+    "dun_hafta_sonu",
+    "dun_tatil",
+    "yarin_tatil"
+  ],
+  "denemeler": {
+    "2024-07": {
+      "satir": 1736273,
+      "tatil_yakin_satir": 111966,
+      "pazartesi_satir": 279800,
+      "gecis_satir": 279830,
+      "modeller": {
+        "A: 8 girdi": {
+          "mae": 13.87,
+          "mae_tatil_yakin": 13.946,
+          "mae_pazartesi": 23.082,
+          "mae_gecis": 23.321
+        },
+        "D: + gecis_isgunu": {
+          "mae": 13.457,
+          "mae_tatil_yakin": 12.909,
+          "mae_pazartesi": 22.061,
+          "mae_gecis": 21.807
+        },
+        "E: + gecis_isgunu + dun_gun_turu": {
+          "mae": 13.445,
+          "mae_tatil_yakin": 13.361,
+          "mae_pazartesi": 19.947,
+          "mae_gecis": 20.584
+        },
+        "K: kontrol (karıştırılmış gecis_isgunu)": {
+          "mae": 13.882,
+          "mae_tatil_yakin": 13.939,
+          "mae_pazartesi": 23.074,
+          "mae_gecis": 23.396
+        }
+      }
+    },
+    "2024-08": {
+      "satir": 1679001,
+      "tatil_yakin_satir": 112000,
+      "pazartesi_satir": 223729,
+      "gecis_satir": 223729,
+      "modeller": {
+        "A: 8 girdi": {
+          "mae": 10.65,
+          "mae_tatil_yakin": 9.704,
+          "mae_pazartesi": 12.521,
+          "mae_gecis": 12.521
+        },
+        "D: + gecis_isgunu": {
+          "mae": 10.602,
+          "mae_tatil_yakin": 9.64,
+          "mae_pazartesi": 12.456,
+          "mae_gecis": 12.456
+        },
+        "E: + gecis_isgunu + dun_gun_turu": {
+          "mae": 10.439,
+          "mae_tatil_yakin": 9.547,
+          "mae_pazartesi": 12.508,
+          "mae_gecis": 12.508
+        },
+        "K: kontrol (karıştırılmış gecis_isgunu)": {
+          "mae": 10.65,
+          "mae_tatil_yakin": 9.704,
+          "mae_pazartesi": 12.521,
+          "mae_gecis": 12.521
+        }
+      }
+    },
+    "2024-09": {
+      "satir": 1677980,
+      "tatil_yakin_satir": 0,
+      "pazartesi_satir": 279370,
+      "gecis_satir": 279370,
+      "modeller": {
+        "A: 8 girdi": {
+          "mae": 11.106,
+          "mae_tatil_yakin": null,
+          "mae_pazartesi": 13.467,
+          "mae_gecis": 13.467
+        },
+        "D: + gecis_isgunu": {
+          "mae": 11.07,
+          "mae_tatil_yakin": null,
+          "mae_pazartesi": 13.405,
+          "mae_gecis": 13.405
+        },
+        "E: + gecis_isgunu + dun_gun_turu": {
+          "mae": 11.12,
+          "mae_tatil_yakin": null,
+          "mae_pazartesi": 13.369,
+          "mae_gecis": 13.369
+        },
+        "K: kontrol (karıştırılmış gecis_isgunu)": {
+          "mae": 11.106,
+          "mae_tatil_yakin": null,
+          "mae_pazartesi": 13.467,
+          "mae_gecis": 13.467
+        }
+      }
+    },
+    "2024-10": {
+      "satir": 1722677,
+      "tatil_yakin_satir": 111539,
+      "pazartesi_satir": 220794,
+      "gecis_satir": 276636,
+      "modeller": {
+        "A: 8 girdi": {
+          "mae": 11.648,
+          "mae_tatil_yakin": 17.381,
+          "mae_pazartesi": 15.153,
+          "mae_gecis": 14.603
+        },
+        "D: + gecis_isgunu": {
+          "mae": 11.767,
+          "mae_tatil_yakin": 17.225,
+          "mae_pazartesi": 15.375,
+          "mae_gecis": 14.746
+        },
+        "E: + gecis_isgunu + dun_gun_turu": {
+          "mae": 11.762,
+          "mae_tatil_yakin": 17.127,
+          "mae_pazartesi": 15.321,
+          "mae_gecis": 14.662
+        },
+        "K: kontrol (karıştırılmış gecis_isgunu)": {
+          "mae": 11.638,
+          "mae_tatil_yakin": 17.349,
+          "mae_pazartesi": 15.103,
+          "mae_gecis": 14.565
+        }
+      }
+    },
+    "2024-11": {
+      "satir": 1658534,
+      "tatil_yakin_satir": 0,
+      "pazartesi_satir": 220565,
+      "gecis_satir": 220565,
+      "modeller": {
+        "A: 8 girdi": {
+          "mae": 13.091,
+          "mae_tatil_yakin": null,
+          "mae_pazartesi": 16.544,
+          "mae_gecis": 16.544
+        },
+        "D: + gecis_isgunu": {
+          "mae": 13.101,
+          "mae_tatil_yakin": null,
+          "mae_pazartesi": 16.548,
+          "mae_gecis": 16.548
+        },
+        "E: + gecis_isgunu + dun_gun_turu": {
+          "mae": 13.089,
+          "mae_tatil_yakin": null,
+          "mae_pazartesi": 16.585,
+          "mae_gecis": 16.585
+        },
+        "K: kontrol (karıştırılmış gecis_isgunu)": {
+          "mae": 13.091,
+          "mae_tatil_yakin": null,
+          "mae_pazartesi": 16.544,
+          "mae_gecis": 16.544
+        }
+      }
+    }
+  },
+  "ortalama": {
+    "A: 8 girdi": {
+      "mae": 12.073,
+      "mae_ago_kas": 11.624
+    },
+    "D: + gecis_isgunu": {
+      "mae": 11.999,
+      "mae_ago_kas": 11.635
+    },
+    "E: + gecis_isgunu + dun_gun_turu": {
+      "mae": 11.971,
+      "mae_ago_kas": 11.602
+    },
+    "K: kontrol (karıştırılmış gecis_isgunu)": {
+      "mae": 12.073,
+      "mae_ago_kas": 11.621
+    }
+  }
+}
