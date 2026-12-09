@@ -176,6 +176,11 @@ function SizintiGorsel() {
               {g === '10 Haz' ? <span className="rounded-md bg-night-850 px-1.5 text-warn">{y}</span> : y}
             </div>
             <span className="absolute bottom-1 right-2.5 text-lg font-extrabold opacity-90">{t}</span>
+            {g === '11 Haz' && (
+              <div className="mt-0.5 mr-5 inline-block whitespace-nowrap rounded-md bg-night-850 px-1.5 text-xs text-ink">
+                <span className="text-warn">←</span> dün 08:00: <strong className="text-warn num">724</strong>
+              </div>
+            )}
           </div>
         ))}
       </div>
