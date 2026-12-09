@@ -62,29 +62,6 @@ function Amac() {
   )
 }
 
-const SORULAR = [
-  ['1', 'Makine öğrenmesi gerçekten gerekli mi?', 'Basit tahminlere (geçen saat, olağan ortalama) ve doğrusal modele göre ne kadar kazanç var?'],
-  ['2', 'Hangi karar ağacı modeli?', 'Tek ağaç, rastgele orman, XGBoost, LightGBM: literatürde en iyi kim deniyor, bizim verimizde kim çıkıyor?'],
-  ['3', 'Büyük veriye ölçeklenir mi?', 'Aynı yöntemi Spark ile (dağıtık) ve tek makinede deneyip hız ve doğruluğu kıyaslıyoruz.'],
-]
-
-function Sorular() {
-  return (
-    <article>
-      <div className="text-sm font-semibold tracking-[0.2em] text-taxi-ink">PANEL 4 · MODEL SEÇİMİ</div>
-      <h2 className="mt-2 mb-[clamp(0.8rem,3vh,1.5rem)] text-[clamp(1.8rem,5vh,2.25rem)] font-extrabold leading-tight">Neden bu model? Üç soru</h2>
-      <ol className="grid gap-[clamp(0.6rem,2.4vh,1.25rem)]">
-        {SORULAR.map(([n, t, d]) => (
-          <li key={n} className="flex items-center gap-6 rounded-2xl border border-night-700 bg-night-850 p-[clamp(0.9rem,3vh,1.75rem)]">
-            <span className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl bg-taxi text-4xl font-extrabold text-on-taxi">{n}</span>
-            <span><span className="block text-[clamp(1.4rem,4vh,1.875rem)] font-bold leading-tight">{t}</span><span className="mt-1 block text-[clamp(1rem,2.8vh,1.25rem)] text-ink-muted">{d}</span></span>
-          </li>
-        ))}
-      </ol>
-    </article>
-  )
-}
-
 const AYLAR = [['Haziran', '2024-06'], ['Temmuz', '2024-07'], ['Ağustos', '2024-08'], ['Eylül', '2024-09'], ['Ekim', '2024-10'], ['Kasım', '2024-11']]
 const RENK = { egitim: 'bg-taxi', test: 'bg-signal', yok: 'bg-night-800' }
 // İleriye kayan değerlendirme: deneme k → ilk k ay eğitim, (k+1). ay test, sonrası kullanılmaz
@@ -722,7 +699,39 @@ function Sonuclar() {
   )
 }
 
-export const SAYFALAR = [Amac, NedenBuYontem, Bolme, GirdiKatkisi, NeyleEgitmiyoruz, Sonuclar, ModeliCalistir, Sorular, Soru1, Soru2, Soru3]
+function HataOlculeri() {
+  const mk = modelKiyasi
+  const o = mk.ortalama['LightGBM'], b = mk.ortalama['Basit: hücrenin olağan ortalaması']
+  const r2 = (ad) => Object.values(mk.denemeler).reduce((t, d) => t + d.modeller[ad].r2, 0) / Object.keys(mk.denemeler).length
+  const OLCULER = [
+    ['MAE', true, 'MAE = (1/n) · Σ |gerçek − tahmin|', `Model ±${f1(o.mae)} araç · basit ±${f1(b.mae)} araç`, 'Araç cinsinden. "12" demek ortalama 12 araç yanılıyor.'],
+    ['WAPE', true, 'WAPE = Σ |gerçek − tahmin| / Σ gerçek', `Model %${f1(o.wape_pct)} · basit %${f1(b.wape_pct)}`, 'Aynı hatanın yüzdesi. Her ay ve her trafik seviyesini kıyaslamak için.'],
+    ['R²', false, 'R² = 1 − Σ (gerçek − tahmin)² / Σ (gerçek − ortalama)²', `Model ${f2(r2('LightGBM'))} · basit ${f2(r2('Basit: hücrenin olağan ortalaması'))}`, 'Basit tahmin bile 0,94: fark küçük görünür, model iyiliğini göstermez.'],
+    ['MAPE', false, 'MAPE = (1/n) · Σ |gerçek − tahmin| / gerçek', 'Hesaplanmıyor', 'Satırların %12,5’inde saatte 10 araçtan az geçiyor: küçük gerçek değere bölünce yüzde patlıyor.'],
+  ]
+  return (
+    <article>
+      <div className="text-sm font-semibold tracking-[0.2em] text-taxi-ink">PANEL 4 · HATAYI NASIL ÖLÇÜYORUZ</div>
+      <h2 className="mt-2 mb-[clamp(0.6rem,2vh,1.25rem)] text-[clamp(1.6rem,4.6vh,2.25rem)] font-extrabold leading-tight">Hata ölçüleri: hangisini, neden seçtik?</h2>
+      <div className="grid gap-4 md:grid-cols-2">
+        {OLCULER.map(([ad, kullan, formul, deger, neden]) => (
+          <div key={ad} className={`rounded-2xl border bg-night-850 p-[clamp(0.8rem,2.2vh,1.25rem)] ${kullan ? 'border-ok/60' : 'border-night-700'}`}>
+            <div className="flex items-center justify-between">
+              <div className="text-[clamp(1.4rem,3.6vh,1.9rem)] font-extrabold">{ad}</div>
+              <span className={`rounded-full px-3 py-0.5 text-xs font-bold tracking-wide ${kullan ? 'bg-ok/15 text-ok' : 'bg-warn/15 text-warn'}`}>{kullan ? 'KULLANIYORUZ' : 'KULLANMIYORUZ'}</span>
+            </div>
+            <div className="mt-2 rounded-xl bg-night-800 px-3 py-2 text-[clamp(0.9rem,2.3vh,1.05rem)] font-semibold num">{formul}</div>
+            <div className={`mt-2 text-[clamp(1rem,2.6vh,1.2rem)] font-bold num ${kullan ? 'text-ok' : 'text-ink-muted'}`}>{deger}</div>
+            <div className="mt-1 text-[clamp(0.9rem,2.3vh,1.05rem)] leading-snug text-ink-muted">{neden}</div>
+          </div>
+        ))}
+      </div>
+      <p className="mt-3 text-sm text-ink-muted">Hataları ayrıca trafik seviyesine göre ayırıyoruz (Sonuçlar, sağdaki tablo). 5 ayın ortalaması, ileriye kayan değerlendirme.</p>
+    </article>
+  )
+}
+
+export const SAYFALAR = [Amac, NedenBuYontem, Bolme, GirdiKatkisi, NeyleEgitmiyoruz, Sonuclar, HataOlculeri, ModeliCalistir, Soru1, Soru2, Soru3]
 
 export default function Ogrenci4({ slide = 0 }) {
   const Sayfa = SAYFALAR[slide] ?? SAYFALAR[0]
