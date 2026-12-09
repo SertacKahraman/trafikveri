@@ -399,10 +399,7 @@ function GirdiKatkisi() {
   return (
     <article>
       <div className="text-sm font-semibold tracking-[0.2em] text-taxi-ink">PANEL 4 · GİRDİLERİN KATKISI</div>
-      <h2 className="mt-2 text-[clamp(1.6rem,4.6vh,2.25rem)] font-extrabold leading-tight">Hangi girdi ne kadar işe yarıyor?</h2>
-      <p className="mt-1 mb-[clamp(0.5rem,1.6vh,0.9rem)] text-[clamp(0.95rem,2.4vh,1.1rem)] text-ink-muted">
-        Her girdiyi tek tek çıkarıp modeli yeniden eğittik: <strong className="text-ink">Haziran–Eylül ile eğitip Ekim'i test ettik</strong> (canlı denemedeki ayrımla aynı). Çubuk: o girdi olmadan hata <strong className="text-ink">kaç araç arttı</strong>.
-      </p>
+      <h2 className="mt-2 text-[clamp(1.6rem,4.6vh,2.25rem)] font-extrabold leading-tight mb-[clamp(0.6rem,2vh,1rem)]">Hangi girdi ne kadar işe yarıyor?</h2>
       <div className="grid gap-4 lg:grid-cols-[1.35fr_1fr]">
         <div className="rounded-2xl border border-night-700 bg-night-850 p-[clamp(0.7rem,2vh,1rem)]">
           <div className="relative">
