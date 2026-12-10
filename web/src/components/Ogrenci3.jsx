@@ -228,7 +228,7 @@ function KapakOzet() {
           Her bölgenin gece boş yol hızına göre gündüz ne kadar yavaşladığı ölçülerek sabah ve akşam pik darboğazları sıralandı.
         </Kart>
         <Kart baslik="3 · 7 Günlük Trend & Koridorlar" ton="text-taxi-ink">
-          7 günlük kayan ortalama ile bayram/tatil anomalileri, pik saat hız düşüşleri ve anlık filtrelenebilir sorgu altyapısı kuruldu.
+          7 günlük kayan ortalama ile bayram/tatil anomalileri ve sabah–akşam koridor hız düşüşleri analiz edildi.
         </Kart>
       </div>
     </article>
@@ -1228,31 +1228,11 @@ function KayanPencereAnomali() {
 }
 
 /* =========================================================================
-   SLAYT 9 (Slide 8): KORİDOR SAATLİK YAYILIMI & CANLI FİLTRELEME
+   SLAYT 9 (Slide 8): KORİDOR SAATLİK YAYILIMI
    ========================================================================= */
 const DISTRICT_COLORS = ['#0f766e', '#c2410c', '#b91c1c', '#2563eb', '#7c3aed']
 
-const FILTER_TAGS = ['Ay', 'İlçe', 'Yaka', 'Saat', 'Hafta İçi / Sonu']
-
-const READY_QUERIES = [
-  {
-    title: 'Kasım Ayı · Saat 08:00',
-    time: '5,25 sn',
-    detail: '70.610 satır · En yavaş: Gaziosmanpaşa (23,89 km/s), Güngören (24,41 km/s)',
-  },
-  {
-    title: 'Kadıköy & Beşiktaş · Hafta Sonu',
-    time: '6,98 sn',
-    detail: '110.940 satır · Kadıköy 31,70 km/s vs. Beşiktaş 36,98 km/s',
-  },
-  {
-    title: 'Avrupa Yakası · Akşam Pik (17–19)',
-    time: '~6 sn',
-    detail: 'İstenen ay, ilçe, yaka veya saat kombinasyonu sunum anında canlı sorgulanabilir',
-  },
-]
-
-function KoridorVeCanliSorgu() {
+function KoridorYayilimi() {
   const [win, setWin] = useState('evening')
   const [scope, setScope] = useState('districts')
 
@@ -1264,12 +1244,25 @@ function KoridorVeCanliSorgu() {
       ? d.corridor_summary.morning_06_to_08_top_districts.slice(0, 5)
       : d.corridor_summary.evening_16_to_18_top_districts.slice(0, 5)
 
+  const morningTop3 = d.corridor_summary.morning_06_to_08_top_districts.slice(0, 3)
+  const sidePoint = (side, wName, h) =>
+    d.corridor_by_side.find((r) => r.SIDE === side && r.corridor_window === wName && r.hour === h)
+
+  const anaM6 = sidePoint('Anadolu', 'Sabah (06-09)', 6)
+  const anaM8 = sidePoint('Anadolu', 'Sabah (06-09)', 8)
+  const avrM6 = sidePoint('Avrupa', 'Sabah (06-09)', 6)
+  const avrM8 = sidePoint('Avrupa', 'Sabah (06-09)', 8)
+  const anaE16 = sidePoint('Anadolu', 'Aksam (16-20)', 16)
+  const anaE18 = sidePoint('Anadolu', 'Aksam (16-20)', 18)
+  const avrE16 = sidePoint('Avrupa', 'Aksam (16-20)', 16)
+  const avrE18 = sidePoint('Avrupa', 'Aksam (16-20)', 18)
+
   const seriesList =
     scope === 'side'
       ? ['Avrupa', 'Anadolu'].map((side, i) => ({
           name: `${side} Yakası`,
           color: i === 0 ? 'var(--color-taxi)' : 'var(--color-signal)',
-          points: hours.map((h) => d.corridor_by_side.find((r) => r.SIDE === side && r.corridor_window === winName && r.hour === h)),
+          points: hours.map((h) => sidePoint(side, winName, h)),
         }))
       : top5Summary.map((s, i) => ({
           name: s.DISTRICT,
@@ -1307,9 +1300,9 @@ function KoridorVeCanliSorgu() {
 
   return (
     <article>
-      <div className="text-xs font-bold tracking-[0.18em] text-taxi-ink">KORİDOR YAYILIMI VE CANLI SORGU</div>
+      <div className="text-xs font-bold tracking-[0.18em] text-taxi-ink">KORİDOR SAATLİK YAYILIMI</div>
       <div className="mt-1 flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-3xl font-extrabold">Koridor Saatlik Yayılımı ve Canlı Filtreleme</h2>
+        <h2 className="text-3xl font-extrabold">Koridor Saatlik Yayılımı</h2>
         {controls}
       </div>
 
@@ -1377,40 +1370,53 @@ function KoridorVeCanliSorgu() {
         </ZoomableCard>
 
         <div className="flex flex-col gap-4">
-          <Kart baslik="Kritik Akşam Geçişi (16:00 → 18:00)" ton="text-danger">
-            <strong>Ataşehir</strong> (-4,03 km/s, araç +%24,6), <strong>Kağıthane</strong> (-3,29 km/s) ve <strong>Bayrampaşa</strong> (-2,91 km/s) en sert hız kaybını yaşar;{' '}
-            <strong>Beşiktaş</strong> saat 18:00'de <strong>%50,84</strong> yoğunluk indeksine ulaşır.
+          <Kart baslik="Kritik Akşam Geçişi (16:00 → 18:00)" ton="text-danger" className="flex-1">
+            <p>
+              <strong>Ataşehir</strong> (-4,03 km/s, araç +%24,6), <strong>Kağıthane</strong> (-3,29 km/s) ve <strong>Bayrampaşa</strong> (-2,91 km/s) en sert hız kaybını yaşar;{' '}
+              <strong>Beşiktaş</strong> saat 18:00'de <strong>%50,84</strong> yoğunluk indeksine ulaşır.
+            </p>
+            <div className="mt-3 grid grid-cols-2 gap-2 text-xs num">
+              <div className="rounded-xl bg-night-800/50 px-3 py-2">
+                <div className="font-bold text-signal">Anadolu (16→18)</div>
+                <div className="mt-0.5 font-extrabold text-ink">{fmt(anaE16.avg_speed, 1)} → {fmt(anaE18.avg_speed, 1)} km/s</div>
+                <div className="text-[0.72rem] text-ink-muted">Yoğunluk: %{fmt(anaE18.avg_congestion_pct, 1)}</div>
+              </div>
+              <div className="rounded-xl bg-night-800/50 px-3 py-2">
+                <div className="font-bold text-taxi-ink">Avrupa (16→18)</div>
+                <div className="mt-0.5 font-extrabold text-ink">{fmt(avrE16.avg_speed, 1)} → {fmt(avrE18.avg_speed, 1)} km/s</div>
+                <div className="text-[0.72rem] text-ink-muted">Yoğunluk: %{fmt(avrE18.avg_congestion_pct, 1)}</div>
+              </div>
+            </div>
           </Kart>
 
-          <div className="rounded-2xl border border-taxi/50 bg-night-850 p-5">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-xs font-extrabold tracking-[0.06em] text-taxi-ink">Canlı Filtreleme Yeteneği</span>
-              <span className="rounded-md bg-ok/15 px-2 py-0.5 text-[0.72rem] font-bold text-ok">5–7 sn yanıt</span>
-            </div>
-
-            <div className="mt-3 flex flex-wrap gap-1.5">
-              {FILTER_TAGS.map((tag) => (
-                <span
-                  key={tag}
-                  className="rounded-full border border-taxi/40 bg-taxi/10 px-2.5 py-0.5 text-xs font-semibold text-taxi-ink"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-
-            <div className="mt-3.5 grid gap-2.5">
-              {READY_QUERIES.map((q) => (
-                <div key={q.title} className="rounded-xl border border-night-700 bg-night-800/40 px-3.5 py-2.5">
-                  <div className="flex items-center justify-between gap-2 text-xs">
-                    <span className="font-bold text-ink">{q.title}</span>
-                    <span className="rounded-md bg-taxi/15 px-2 py-0.5 font-bold text-taxi-ink num">{q.time}</span>
-                  </div>
-                  <div className="mt-1 text-[0.74rem] text-ink-muted">{q.detail}</div>
+          <Kart baslik="Sabah ve Yaka Yayılımı Özeti (06:00 → 08:00)" ton="text-taxi-ink" className="flex-1">
+            <p>
+              Sabah işe gidişte en sert düşüş{' '}
+              <strong>{morningTop3[0].DISTRICT}</strong> ({fmt(morningTop3[0].speed_change_kmh, 2)} km/s),{' '}
+              <strong>{morningTop3[1].DISTRICT}</strong> ({fmt(morningTop3[1].speed_change_kmh, 2)} km/s) ve{' '}
+              <strong>{morningTop3[2].DISTRICT}</strong> ({fmt(morningTop3[2].speed_change_kmh, 2)} km/s) koridorlarında görülür.
+            </p>
+            <div className="mt-3 grid grid-cols-2 gap-2 text-xs num">
+              <div className="rounded-xl bg-night-800/50 px-3 py-2">
+                <div className="font-bold text-signal">Anadolu (06→08)</div>
+                <div className="mt-0.5 font-extrabold text-danger">
+                  {fmt(anaM8.avg_speed - anaM6.avg_speed, 2)} km/s ({fmt(anaM6.avg_speed, 1)}→{fmt(anaM8.avg_speed, 1)})
                 </div>
-              ))}
+                <div className="text-[0.72rem] text-ink-muted">
+                  Yoğunluk: %{fmt(anaM6.avg_congestion_pct, 1)} → %{fmt(anaM8.avg_congestion_pct, 1)}
+                </div>
+              </div>
+              <div className="rounded-xl bg-night-800/50 px-3 py-2">
+                <div className="font-bold text-taxi-ink">Avrupa (06→08)</div>
+                <div className="mt-0.5 font-extrabold text-warn">
+                  {fmt(avrM8.avg_speed - avrM6.avg_speed, 2)} km/s ({fmt(avrM6.avg_speed, 1)}→{fmt(avrM8.avg_speed, 1)})
+                </div>
+                <div className="text-[0.72rem] text-ink-muted">
+                  Yoğunluk: %{fmt(avrM6.avg_congestion_pct, 1)} → %{fmt(avrM8.avg_congestion_pct, 1)}
+                </div>
+              </div>
             </div>
-          </div>
+          </Kart>
         </div>
       </div>
     </article>
@@ -1426,7 +1432,7 @@ export const SAYFALAR = [
   WindowVeSerbestAkis,
   DarbogazAnalizi,
   KayanPencereAnomali,
-  KoridorVeCanliSorgu,
+  KoridorYayilimi,
 ]
 
 export default function Ogrenci3({ slide = 0 }) {
