@@ -194,7 +194,7 @@ function KapakOzet() {
     <article>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="text-xs font-bold tracking-[0.18em] text-taxi-ink">
-          PANEL 3 · PYSPARK YOĞUNLUK, DARBOĞAZ VE KORİDOR ANALİZİ
+          PANEL 3 · PYSPARK YOĞUNLUK, DARBOĞAZ VE TREND ANALİZİ
         </div>
         <span className="rounded-full border border-taxi/40 bg-taxi/10 px-3 py-0.5 text-xs font-bold text-taxi-ink">
           Ahmet Çalışıcı · <span className="num">233311042</span>
@@ -202,12 +202,12 @@ function KapakOzet() {
       </div>
 
       <h1 className="mt-2 text-4xl font-extrabold leading-tight">
-        PySpark ile Yoğunluk, Darboğaz ve Koridor Analizi
+        PySpark ile Yoğunluk, Darboğaz ve Trend Analizi
       </h1>
 
       <p className="mt-4 max-w-5xl rounded-2xl border-l-4 border-taxi bg-night-850 px-6 py-4 text-lg leading-relaxed">
         Kısmi kesinti yaşanan 9 saat hariç tutulan <strong>{fmt(meta.analyzed_rows)} satır</strong> temiz İstanbul trafik verisi üzerinde,{' '}
-        <strong>PySpark</strong> ile günlük ve saatlik yoğunluk profilini, ilçe ve yaka darboğazlarını, 7 günlük anomali trendini ve pik saat koridor yayılımını çıkardık.
+        <strong>PySpark</strong> ile günlük ve saatlik yoğunluk profilini, ilçe ve yaka darboğazlarını, tatil ve okul etkisini ve 7 günlük anomali trendini çıkardık.
       </p>
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -227,8 +227,8 @@ function KapakOzet() {
         <Kart baslik="2 · Darboğaz Tespiti">
           Her bölgenin gece boş yol hızına göre gündüz ne kadar yavaşladığı ölçülerek sabah ve akşam pik darboğazları sıralandı.
         </Kart>
-        <Kart baslik="3 · 7 Günlük Trend & Koridorlar" ton="text-taxi-ink">
-          7 günlük kayan ortalama ile bayram/tatil anomalileri ve sabah–akşam koridor hız düşüşleri analiz edildi.
+        <Kart baslik="3 · 7 Günlük Trend & Anomaliler" ton="text-taxi-ink">
+          7 günlük kayan ortalama ile bayram, resmi tatil ve okul açılışı gibi sıradışı günlerin sapması analiz edildi.
         </Kart>
       </div>
     </article>
@@ -1227,202 +1227,6 @@ function KayanPencereAnomali() {
   )
 }
 
-/* =========================================================================
-   SLAYT 9 (Slide 8): KORİDOR SAATLİK YAYILIMI
-   ========================================================================= */
-const DISTRICT_COLORS = ['#0f766e', '#c2410c', '#b91c1c', '#2563eb', '#7c3aed']
-
-function KoridorYayilimi() {
-  const [win, setWin] = useState('evening')
-  const [scope, setScope] = useState('districts')
-
-  const winName = win === 'morning' ? 'Sabah (06-09)' : 'Aksam (16-20)'
-  const hours = win === 'morning' ? [6, 7, 8, 9] : [16, 17, 18, 19, 20]
-
-  const top5Summary =
-    win === 'morning'
-      ? d.corridor_summary.morning_06_to_08_top_districts.slice(0, 5)
-      : d.corridor_summary.evening_16_to_18_top_districts.slice(0, 5)
-
-  const morningTop3 = d.corridor_summary.morning_06_to_08_top_districts.slice(0, 3)
-  const sidePoint = (side, wName, h) =>
-    d.corridor_by_side.find((r) => r.SIDE === side && r.corridor_window === wName && r.hour === h)
-
-  const anaM6 = sidePoint('Anadolu', 'Sabah (06-09)', 6)
-  const anaM8 = sidePoint('Anadolu', 'Sabah (06-09)', 8)
-  const avrM6 = sidePoint('Avrupa', 'Sabah (06-09)', 6)
-  const avrM8 = sidePoint('Avrupa', 'Sabah (06-09)', 8)
-  const anaE16 = sidePoint('Anadolu', 'Aksam (16-20)', 16)
-  const anaE18 = sidePoint('Anadolu', 'Aksam (16-20)', 18)
-  const avrE16 = sidePoint('Avrupa', 'Aksam (16-20)', 16)
-  const avrE18 = sidePoint('Avrupa', 'Aksam (16-20)', 18)
-
-  const seriesList =
-    scope === 'side'
-      ? ['Avrupa', 'Anadolu'].map((side, i) => ({
-          name: `${side} Yakası`,
-          color: i === 0 ? 'var(--color-taxi)' : 'var(--color-signal)',
-          points: hours.map((h) => sidePoint(side, winName, h)),
-        }))
-      : top5Summary.map((s, i) => ({
-          name: s.DISTRICT,
-          color: DISTRICT_COLORS[i % DISTRICT_COLORS.length],
-          points: hours.map((h) => d.corridor_top_districts.find((r) => r.DISTRICT === s.DISTRICT && r.corridor_window === winName && r.hour === h)),
-        }))
-
-  const W = 740, H = 270, PL = 46, PR = 24, PT = 18, PB = 32
-  const allSpd = seriesList.flatMap((s) => s.points.filter(Boolean).map((p) => p.avg_speed))
-  const minY = Math.floor(Math.min(...allSpd) - 2)
-  const maxY = Math.ceil(Math.max(...allSpd) + 2)
-  const xOf = (idx) => PL + (idx / (hours.length - 1)) * (W - PL - PR)
-  const yOf = (v) => H - PB - ((v - minY) / (maxY - minY || 1)) * (H - PT - PB)
-
-  const controls = (
-    <div className="flex flex-wrap items-center gap-2">
-      <Tabs
-        value={win}
-        onChange={setWin}
-        options={[
-          ['morning', 'Sabah (06→09)'],
-          ['evening', 'Akşam (16→20)'],
-        ]}
-      />
-      <Tabs
-        value={scope}
-        onChange={setScope}
-        options={[
-          ['districts', 'En Yoğun 5 İlçe'],
-          ['side', 'Avrupa vs. Anadolu'],
-        ]}
-      />
-    </div>
-  )
-
-  return (
-    <article>
-      <div className="text-xs font-bold tracking-[0.18em] text-taxi-ink">KORİDOR SAATLİK YAYILIMI</div>
-      <div className="mt-1 flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-3xl font-extrabold">Koridor Saatlik Yayılımı</h2>
-        {controls}
-      </div>
-
-      <div className="mt-4 grid gap-5 lg:grid-cols-[1.4fr_1fr]">
-        <ZoomableCard
-          title={`${win === 'morning' ? 'Hafta İçi Sabah (06→09)' : 'Hafta İçi Akşam (16→20)'} — Saatlik Hız Düşüşü (km/s)`}
-          subtitle="Pik saatlere girerken ilçe ve yakalardaki saatlik hız değişimi"
-          modalRight={controls}
-        >
-          <div className="mb-3 flex flex-wrap gap-x-4 gap-y-1 text-xs">
-            {seriesList.map((s) => (
-              <span key={s.name} className="flex items-center gap-1.5 font-bold">
-                <i className="inline-block h-2.5 w-4 rounded" style={{ backgroundColor: s.color }} />
-                {s.name}
-              </span>
-            ))}
-          </div>
-
-          <svg viewBox={`0 0 ${W} ${H}`} className="w-full overflow-visible">
-            {[0, 0.25, 0.5, 0.75, 1].map((t) => {
-              const v = minY + t * (maxY - minY)
-              const y = yOf(v)
-              return (
-                <g key={t}>
-                  <line x1={PL} y1={y} x2={W - PR} y2={y} stroke="var(--color-night-700)" strokeDasharray="3 3" />
-                  <text x={PL - 7} y={y + 4} textAnchor="end" fontSize="11" fill="var(--color-ink-faint)">{fmt(v, 0)}</text>
-                </g>
-              )
-            })}
-            {hours.map((h, idx) => (
-              <text key={h} x={xOf(idx)} y={H - 8} textAnchor="middle" fontSize="11.5" fontWeight="700" fill="var(--color-ink-faint)">
-                {String(h).padStart(2, '0')}:00
-              </text>
-            ))}
-            {seriesList.map((s) => {
-              const pts = s.points.filter(Boolean)
-              const path = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${xOf(i).toFixed(1)},${yOf(p.avg_speed).toFixed(1)}`).join(' ')
-              return (
-                <g key={s.name}>
-                  <path d={path} fill="none" stroke={s.color} strokeWidth="3.2" />
-                  {pts.map((p, i) => (
-                    <g key={p.hour}>
-                      <circle cx={xOf(i)} cy={yOf(p.avg_speed)} r="4.5" fill={s.color} />
-                      <title>{`${s.name} ${String(p.hour).padStart(2, '0')}:00 · ${fmt(p.avg_speed, 2)} km/s · Yoğunluk %${fmt(p.avg_congestion_pct, 1)}`}</title>
-                    </g>
-                  ))}
-                </g>
-              )
-            })}
-          </svg>
-
-          <div className="mt-3 grid gap-2 border-t border-night-700/60 pt-3 text-xs sm:grid-cols-3">
-            {top5Summary.slice(0, 3).map((s) => (
-              <div key={s.DISTRICT} className="rounded-xl bg-night-800/50 px-3 py-2">
-                <div className="font-bold text-ink">{s.DISTRICT}</div>
-                <div className="font-extrabold text-danger num">
-                  {fmt(s.speed_change_kmh, 2)} km/s ({fmt(s.start_speed, 1)}→{fmt(s.end_speed, 1)})
-                </div>
-                <div className="text-[0.72rem] text-ink-muted num">
-                  Yoğunluk: %{fmt(s.end_congestion_pct, 1)} · Araç {s.vehicles_change_pct > 0 ? '+' : ''}{fmt(s.vehicles_change_pct, 1)}%
-                </div>
-              </div>
-            ))}
-          </div>
-        </ZoomableCard>
-
-        <div className="flex flex-col gap-4">
-          <Kart baslik="Kritik Akşam Geçişi (16:00 → 18:00)" ton="text-danger" className="flex-1">
-            <p>
-              <strong>Ataşehir</strong> (-4,03 km/s, araç +%24,6), <strong>Kağıthane</strong> (-3,29 km/s) ve <strong>Bayrampaşa</strong> (-2,91 km/s) en sert hız kaybını yaşar;{' '}
-              <strong>Beşiktaş</strong> saat 18:00'de <strong>%50,84</strong> yoğunluk indeksine ulaşır.
-            </p>
-            <div className="mt-3 grid grid-cols-2 gap-2 text-xs num">
-              <div className="rounded-xl bg-night-800/50 px-3 py-2">
-                <div className="font-bold text-signal">Anadolu (16→18)</div>
-                <div className="mt-0.5 font-extrabold text-ink">{fmt(anaE16.avg_speed, 1)} → {fmt(anaE18.avg_speed, 1)} km/s</div>
-                <div className="text-[0.72rem] text-ink-muted">Yoğunluk: %{fmt(anaE18.avg_congestion_pct, 1)}</div>
-              </div>
-              <div className="rounded-xl bg-night-800/50 px-3 py-2">
-                <div className="font-bold text-taxi-ink">Avrupa (16→18)</div>
-                <div className="mt-0.5 font-extrabold text-ink">{fmt(avrE16.avg_speed, 1)} → {fmt(avrE18.avg_speed, 1)} km/s</div>
-                <div className="text-[0.72rem] text-ink-muted">Yoğunluk: %{fmt(avrE18.avg_congestion_pct, 1)}</div>
-              </div>
-            </div>
-          </Kart>
-
-          <Kart baslik="Sabah ve Yaka Yayılımı Özeti (06:00 → 08:00)" ton="text-taxi-ink" className="flex-1">
-            <p>
-              Sabah işe gidişte en sert düşüş{' '}
-              <strong>{morningTop3[0].DISTRICT}</strong> ({fmt(morningTop3[0].speed_change_kmh, 2)} km/s),{' '}
-              <strong>{morningTop3[1].DISTRICT}</strong> ({fmt(morningTop3[1].speed_change_kmh, 2)} km/s) ve{' '}
-              <strong>{morningTop3[2].DISTRICT}</strong> ({fmt(morningTop3[2].speed_change_kmh, 2)} km/s) koridorlarında görülür.
-            </p>
-            <div className="mt-3 grid grid-cols-2 gap-2 text-xs num">
-              <div className="rounded-xl bg-night-800/50 px-3 py-2">
-                <div className="font-bold text-signal">Anadolu (06→08)</div>
-                <div className="mt-0.5 font-extrabold text-danger">
-                  {fmt(anaM8.avg_speed - anaM6.avg_speed, 2)} km/s ({fmt(anaM6.avg_speed, 1)}→{fmt(anaM8.avg_speed, 1)})
-                </div>
-                <div className="text-[0.72rem] text-ink-muted">
-                  Yoğunluk: %{fmt(anaM6.avg_congestion_pct, 1)} → %{fmt(anaM8.avg_congestion_pct, 1)}
-                </div>
-              </div>
-              <div className="rounded-xl bg-night-800/50 px-3 py-2">
-                <div className="font-bold text-taxi-ink">Avrupa (06→08)</div>
-                <div className="mt-0.5 font-extrabold text-warn">
-                  {fmt(avrM8.avg_speed - avrM6.avg_speed, 2)} km/s ({fmt(avrM6.avg_speed, 1)}→{fmt(avrM8.avg_speed, 1)})
-                </div>
-                <div className="text-[0.72rem] text-ink-muted">
-                  Yoğunluk: %{fmt(avrM6.avg_congestion_pct, 1)} → %{fmt(avrM8.avg_congestion_pct, 1)}
-                </div>
-              </div>
-            </div>
-          </Kart>
-        </div>
-      </div>
-    </article>
-  )
-}
-
 export const SAYFALAR = [
   KapakOzet,
   PySparkMimari,
@@ -1432,7 +1236,6 @@ export const SAYFALAR = [
   WindowVeSerbestAkis,
   DarbogazAnalizi,
   KayanPencereAnomali,
-  KoridorYayilimi,
 ]
 
 export default function Ogrenci3({ slide = 0 }) {
