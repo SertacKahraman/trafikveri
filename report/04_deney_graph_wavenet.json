@@ -1,0 +1,50 @@
+{
+ "aciklama": "Graph WaveNet (sadeleştirilmiş, src/04_modeling/graph_wavenet.py), ileriye kayan, 8 girdi + ek; L=24 saat, C=32, 4 blok, 97.805 parametre",
+ "aylar": {
+  "2024-07": {
+   "test_ay": "2024-07",
+   "satir": 1736258,
+   "graph_wavenet_mae": 11.311,
+   "graph_wavenet_wape": 10.27,
+   "olagan_ortalama_mae": 17.544,
+   "en_iyi_doğrulama_mae": 10.843,
+   "sn": 175
+  },
+  "2024-08": {
+   "test_ay": "2024-08",
+   "satir": 1679042,
+   "graph_wavenet_mae": 9.746,
+   "graph_wavenet_wape": 9.29,
+   "olagan_ortalama_mae": 15.609,
+   "en_iyi_doğrulama_mae": 8.834,
+   "sn": 360
+  },
+  "2024-09": {
+   "test_ay": "2024-09",
+   "satir": 1677944,
+   "graph_wavenet_mae": 10.719,
+   "graph_wavenet_wape": 9.69,
+   "olagan_ortalama_mae": 15.317,
+   "en_iyi_doğrulama_mae": 8.99,
+   "sn": 763
+  },
+  "2024-10": {
+   "test_ay": "2024-10",
+   "satir": 1722597,
+   "graph_wavenet_mae": 11.18,
+   "graph_wavenet_wape": 9.73,
+   "olagan_ortalama_mae": 17.86,
+   "en_iyi_doğrulama_mae": 10.409,
+   "sn": 1069
+  },
+  "2024-11": {
+   "test_ay": "2024-11",
+   "satir": 1651749,
+   "graph_wavenet_mae": 11.595,
+   "graph_wavenet_wape": 11.25,
+   "olagan_ortalama_mae": 19.928,
+   "en_iyi_doğrulama_mae": 12.189,
+   "sn": 832
+  }
+ }
+}

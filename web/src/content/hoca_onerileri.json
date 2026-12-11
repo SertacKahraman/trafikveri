@@ -1,0 +1,36 @@
+{
+ "aciklama": "Hocanın önerdiği iki model; ileriye kayan 5 deneme, aynı test satırları. Kaynak: report/04_deney_catboost.json, report/04_deney_graph_wavenet.json. Süre: deneme başına ortalama eğitim süresi. wape_pct: 5 ayın, ay toplam gerçek değeriyle ağırlıklı ortalaması (aylık WAPE'lerden).",
+ "CatBoost": {
+  "mae": 12.304,
+  "egitim_sn": 78.2,
+  "aylar": {
+   "2024-07": 13.652,
+   "2024-08": 10.931,
+   "2024-09": 11.834,
+   "2024-10": 11.786,
+   "2024-11": 13.299
+  },
+  "donanim": "CPU",
+  "ayni_kosuda_lightgbm_sn": 17.2,
+  "ayni_kosuda_lightgbm_mae": 12.083,
+  "wape_pct": 11.31
+ },
+ "Graph WaveNet": {
+  "mae": 10.912,
+  "egitim_sn": 639.8,
+  "aylar": {
+   "2024-07": 11.311,
+   "2024-08": 9.746,
+   "2024-09": 10.719,
+   "2024-10": 11.18,
+   "2024-11": 11.595
+  },
+  "donanim": "GPU",
+  "parametre": 97805,
+  "wape_pct": 10.03
+ },
+ "LightGBM + şehir sapması": {
+  "mae": 11.29,
+  "not": "satır ağırlıklı ortalama 11,295; detaylı kayıt ve hocaya verilen değerle aynı olsun diye 11,29"
+ }
+}

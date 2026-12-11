@@ -3,8 +3,11 @@ import ileri from '../content/ileriye_kayan.json'
 import komsu from '../content/komsu.json'
 import ozellik from '../content/ozellik.json'
 import modelKiyasi from '../content/model_kiyasi.json'
+import hocaOneri from '../content/hoca_onerileri.json'
+import tekKron from '../content/tek_kronolojik.json'
 import sparkKiyasi from '../content/spark.json'
 import ModeliCalistir from './ModeliCalistir.jsx'
+import { AgacKarti, KODLAR, KodKarti } from './KodVeAgac.jsx'
 import { MEMBERS } from '../content/team.js'
 
 // Öğrenci 4 paneli: kendi içeriğimiz (şablondaki yer tutucuların yerine).
@@ -23,7 +26,7 @@ function Amac() {
   return (
     <article>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="text-sm font-semibold tracking-[0.2em] text-taxi-ink">PANEL 4 · MAKİNE ÖĞRENMESİ</div>
+        <div className="text-sm font-semibold tracking-[0.2em] text-taxi-ink">MAKİNE ÖĞRENMESİ</div>
         <span className="rounded-full border border-taxi/40 bg-taxi/10 px-3 py-0.5 text-xs font-bold text-taxi-ink">
           {MEMBERS[3].name} · <span className="num">{MEMBERS[3].no}</span>
         </span>
@@ -163,10 +166,47 @@ function SizintiGorsel() {
   )
 }
 
+// "2. yol" kartındaki hover kartı: tek kronolojik bölmeyi gerçekten çalıştırdık (deney_tek_kronolojik.py), elediğimiz gerekçe.
+function TekBolmeKarti() {
+  const A = tekKron.A, B = tekKron.B, C = tekKron.C
+  const ik = ileri.ileriye_kayan
+  const ekiKas = (ik['2024-10'].tum_ay.lightgbm_mae + ik['2024-11'].tum_ay.lightgbm_mae) / 2
+  const satirlar = [
+    ['Aylara göre: ilk 4 ay / son 2 ay', 'Haz–Eyl → Eki + Kas', f2(A.mae), f2(A.profil)],
+    ['Günlere göre: ilk %80 / son %20', '1 Haz–24 Eki → 25 Eki–30 Kas', f2(B.mae), f2(B.profil)],
+    ['Haziran sonunda kursaydık', '1–24 Haz → 25–30 Haz', f2(C.mae), f2(C.profil)],
+    ['İleriye kayan (aynı iki ay)', 'her ay geçmişin tamamıyla', f2(ekiKas), '–'],
+  ]
+  return (
+    <div>
+      <div className="text-[1.15rem] font-extrabold">Tek kronolojik bölmeyi denedik</div>
+      <div className="mt-2 overflow-hidden rounded-xl border-2 border-night-600">
+        <table className="w-full border-collapse text-left text-[0.98rem]">
+          <thead className="bg-night-800 text-sm text-ink">
+            <tr className="border-b-2 border-night-600 [&>th]:px-3 [&>th]:py-2 [&>th]:font-bold [&>th]:whitespace-nowrap [&>th:not(:last-child)]:border-r [&>th]:border-night-600">
+              <th>Bölme</th><th>Eğitim → test</th><th className="text-right">Hata (araç)</th><th className="text-right">Olağan ort.</th>
+            </tr>
+          </thead>
+          <tbody className="[&>tr:not(:last-child)]:border-b [&>tr]:border-night-600 [&_td]:px-3 [&_td]:py-2 [&_td:not(:last-child)]:border-r [&_td]:border-night-600">
+            {satirlar.map(([a, b, m, o], i) => (
+              <tr key={i} className={i === 3 ? 'bg-ok/10' : i % 2 ? 'bg-night-850' : ''}>
+                <td className={`font-semibold ${i === 3 ? 'text-ok' : ''}`}>{a}</td>
+                <td className="text-ink-muted">{b}</td>
+                <td className="text-right text-lg font-extrabold num">{m}</td>
+                <td className="whitespace-nowrap text-right text-ink-muted num">{o}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  )
+}
+
 function NedenBuYontem() {
   return (
     <article>
-      <div className="text-sm font-semibold tracking-[0.2em] text-taxi-ink">PANEL 4 · LİTERATÜRDEKİ BÖLME YÖNTEMLERİ</div>
+      <div className="text-sm font-semibold tracking-[0.2em] text-taxi-ink">LİTERATÜRDEKİ BÖLME YÖNTEMLERİ</div>
       <h2 className="mt-2 text-[clamp(1.6rem,4.6vh,2.25rem)] font-extrabold leading-tight">Modele eğitim ve tahmin verisi nasıl sağlanacak?</h2>
       <p className="mt-1 mb-[clamp(0.4rem,1.2vh,0.7rem)] text-[clamp(1.05rem,2.8vh,1.35rem)] text-ink-muted">
         Trafik düzeni zamanla değişiyor (bayram, okul). Literatür bu durumda <strong className="text-ink">ileriye kayan değerlendirmeyi</strong> öneriyor.
@@ -179,7 +219,8 @@ function NedenBuYontem() {
             <div className="text-[clamp(1.05rem,2.7vh,1.25rem)] font-bold">{ad}</div>
             <div className="mb-2 text-[clamp(0.9rem,2.2vh,1.02rem)] text-ink-muted">{nasil}</div>
             <AySeridi sema={sema} gelecekVurgu={gv} />
-            <div className="mt-2 text-[clamp(0.95rem,2.4vh,1.08rem)] leading-snug"><strong className="text-warn">Sorun: </strong>{sorun}</div>
+            <div className="mt-2 text-[clamp(0.95rem,2.4vh,1.08rem)] leading-snug"><strong className="text-warn">Sorun: </strong>{sorun}
+              {ad.startsWith('2. yol') && <div className="mt-1"><Atif kart={<TekBolmeKarti />} genislik={820} simge="📊">Bunu denedik, sonuçlar</Atif></div>}</div>
           </div>
         ))}
       </div>
@@ -229,7 +270,7 @@ function ProfilKarti() {
 function Bolme() {
   return (
     <article>
-      <div className="text-sm font-semibold tracking-[0.2em] text-taxi-ink">PANEL 4 · MODELİ NASIL SINIYORUZ</div>
+      <div className="text-sm font-semibold tracking-[0.2em] text-taxi-ink">MODELİ NASIL SINIYORUZ</div>
       <h2 className="mt-2 mb-[clamp(0.6rem,2vh,1.25rem)] text-[clamp(1.6rem,4.6vh,2.25rem)] font-extrabold leading-tight">İleriye kayan değerlendirme: model geleceği hiç görmüyor</h2>
       <IleriyeKayanSema />
       <div className="mt-[clamp(0.6rem,2vh,1.25rem)] grid gap-4 lg:grid-cols-2">
@@ -299,7 +340,7 @@ function GirdiKatkisi() {
   const renk = (c) => (ASIL.includes(c) ? 'bg-ok' : GEREKSIZ.includes(c) ? 'bg-warn' : 'bg-taxi')
   return (
     <article>
-      <div className="text-sm font-semibold tracking-[0.2em] text-taxi-ink">PANEL 4 · GİRDİLERİN KATKISI</div>
+      <div className="text-sm font-semibold tracking-[0.2em] text-taxi-ink">GİRDİLERİN KATKISI</div>
       <h2 className="mt-2 text-[clamp(1.6rem,4.6vh,2.25rem)] font-extrabold leading-tight mb-[clamp(0.6rem,2vh,1rem)]">Hangi girdi ne kadar işe yarıyor?</h2>
       <div className="grid gap-4 lg:grid-cols-[1.35fr_1fr]">
         <div className="rounded-2xl border border-night-700 bg-night-850 p-[clamp(0.7rem,2vh,1rem)]">
@@ -391,7 +432,7 @@ function NeyleEgitmiyoruz() {
   const bilgi = o.kontrol_mae - o.komsulu_mae
   return (
     <article>
-      <div className="text-sm font-semibold tracking-[0.2em] text-taxi-ink">PANEL 4 · DENEYİP ELEDİĞİMİZ</div>
+      <div className="text-sm font-semibold tracking-[0.2em] text-taxi-ink">DENEYİP ELEDİĞİMİZ</div>
       <h2 className="mt-2 mb-[clamp(0.6rem,2vh,1rem)] text-[clamp(1.6rem,4.6vh,2.25rem)] font-extrabold leading-tight">Modeli neyle eğitmiyoruz? Komşu hücreler</h2>
       <div className="grid gap-4 lg:grid-cols-[1fr_1fr_1.3fr]">
         <Kart baslik="Fikir">
@@ -435,12 +476,10 @@ const MODELLER = [
   ['Basit: hücrenin olağan ortalaması', 'Basit: olağan ortalama', 'basit'],
   ['Doğrusal regresyon', 'Doğrusal regresyon', 'dogrusal'],
   ['Tek karar ağacı', 'Tek karar ağacı', 'agac'],
-  ['Rastgele orman (%20 örnek)', 'Rastgele orman (%20)', 'agac'],
   ['XGBoost', 'XGBoost', 'agac'],
   ['LightGBM', 'LightGBM', 'agac'],
 ].map(([k, ad, tur]) => [ad, MK[k].mae, MK[k].egitim_sn, tur, MK[k]])
 const model = (ad) => MODELLER.find((r) => r[0] === ad)
-const ayMae = (ay, k) => modelKiyasi.denemeler[ay].modeller[k].mae
 
 function OlcumNotu({ children }) {
   return (
@@ -450,13 +489,16 @@ function OlcumNotu({ children }) {
   )
 }
 
+// Model adı (kod kartları kaldırıldı; KodVeAgac.jsx'te duruyor).
+const ModelAdi = ({ ad, children }) => <>{children ?? ad}</>
+
 function MaeCubuk({ satirlar, renk, max = 22, sureGoster = false }) {
   return (
     <div className="grid gap-[clamp(0.4rem,1.4vh,0.75rem)]">
       {satirlar.map(([ad, mae, sn, tur]) => (
         <div key={ad}>
           <div className="flex items-baseline justify-between text-[clamp(0.95rem,2.4vh,1.1rem)]">
-            <span>{ad}</span>
+            <span><ModelAdi ad={ad} /></span>
             <span><strong className="num">{f2(mae)}</strong> <span className="text-ink-muted">araç hata</span>{sureGoster && <span className="ml-3 text-ink-muted num">{sn ? `${f1(sn)} sn` : ''}</span>}</span>
           </div>
           <div className="mt-1 h-[clamp(0.6rem,1.6vh,0.9rem)] rounded bg-night-800"><div className={`h-full rounded ${renk(tur, ad)}`} style={{ width: `${(mae / max) * 100}%` }} /></div>
@@ -470,7 +512,7 @@ function Soru1() {
   const xgb = model('XGBoost'), gecen = model('Basit: 1 saat önceki değer'), olagan = model('Basit: olağan ortalama')
   return (
     <article>
-      <div className="text-sm font-semibold tracking-[0.2em] text-taxi-ink">PANEL 4 · SORU 1</div>
+      <div className="text-sm font-semibold tracking-[0.2em] text-taxi-ink">SORU 1</div>
       <h2 className="mt-2 mb-[clamp(0.5rem,1.6vh,0.9rem)] text-[clamp(1.6rem,4.6vh,2.25rem)] font-extrabold leading-tight">Makine öğrenmesi gerçekten gerekli mi?</h2>
       <OlcumNotu />
       <div className="mt-[clamp(0.6rem,2vh,1rem)] grid gap-4 lg:grid-cols-[1.4fr_1fr]">
@@ -479,10 +521,6 @@ function Soru1() {
           <p className="mt-3 text-sm text-ink-muted">Hata: tahminle gerçek arasındaki ortalama fark (MAE). Küçük olan iyi.</p>
         </div>
         <div className="grid content-start gap-3">
-          <Kart baslik="Evet, gerekli" ton="text-ok">
-            Model, "1 saat önceki değer" tahmininin hatasını <strong>yarıya</strong> indiriyor ({f1(gecen[1])} → {f1(xgb[1])} araç).
-            Olağan ortalamaya göre <strong>%{Math.round((1 - xgb[1] / olagan[1]) * 100)}</strong> daha az hata.
-          </Kart>
           <Kart baslik="Büyük yanılgılar da azalıyor" ton="text-ok">
             50 araçtan fazla yanıldığı saatler: olağan ortalamada <strong>%{f1(olagan[4].hata_50_ustu_pct)}</strong>, modelde <strong>%{f1(xgb[4].hata_50_ustu_pct)}</strong>.
             En kötü %10'luk saatlerde ortalama hata {Math.round(olagan[4].en_kotu_yuzde10_ort)} → {Math.round(xgb[4].en_kotu_yuzde10_ort)} araç.
@@ -528,43 +566,69 @@ function BuyukSirketKarti() {
   )
 }
 
+function AgacAyarKarti({ xgb, lgbm }) {
+  return (
+    <div className="space-y-3">
+      <div className="text-xl font-bold">Ağaç modellerinin eğitim ayarları</div>
+    <div className="overflow-x-auto rounded-xl border border-night-700">
+      <table className="w-full text-left text-base">
+        <thead className="text-ink-muted"><tr><th className="px-2 py-1 font-medium">Model</th><th className="px-2 py-1 font-medium">Ayar</th><th className="px-2 py-1 font-medium">Kullanılan ağaç (5 deneme)</th></tr></thead>
+        <tbody className="align-top">
+          <tr className="border-t border-night-700"><td className="px-2 py-1 font-semibold">Tek ağaç</td><td className="px-2 py-1">1 ağaç, en çok 12 kat derin, yaprakta en az 200 satır</td><td className="px-2 py-1 num">1</td></tr>
+          <tr className="border-t border-night-700"><td className="px-2 py-1 font-semibold">XGBoost</td><td className="px-2 py-1">ağaçlar sırayla, her biri öncekinin hatasını düzeltir; 8 kat derin</td><td className="px-2 py-1 num">{Math.min(...xgb)}–{Math.max(...xgb)}</td></tr>
+          <tr className="border-t border-night-700"><td className="px-2 py-1 font-semibold">LightGBM</td><td className="px-2 py-1">aynı mantık; derinlik yerine en çok 127 yaprak</td><td className="px-2 py-1 num">{Math.min(...lgbm)}–{Math.max(...lgbm)}</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p className="leading-snug text-ink-muted">XGBoost ve LightGBM ortak: en çok 800 ağaç, öğrenme hızı 0,1 (her ağaç hatayı %10 düzeltir). <strong>Erken durdurma:</strong> eğitimin son 7 günü sınav gibi ayrılır; art arda 30 ağaç bu günlerde hatayı azaltmazsa eğitim durur, o ana kadarki en iyi ağaç sayısı kullanılır. Bu yüzden sayılar aydan aya değişir.</p>
+    </div>
+  )
+}
+
 function Soru2() {
   const agac = MODELLER.filter((r) => r[3] === 'agac')
   const ilk3 = agac.slice(1)
   const fark = Math.max(...ilk3.map((r) => r[1])) - Math.min(...ilk3.map((r) => r[1]))
-  const sonDort = (k) => ['2024-08', '2024-09', '2024-10', '2024-11'].reduce((t, a) => t + ayMae(a, k), 0) / 4
-  const maxSn = Math.max(...agac.map((r) => r[2]))
+  const AYLAR5 = Object.keys(modelKiyasi.denemeler)
+  const XGB_AGAC = AYLAR5.map((a) => modelKiyasi.denemeler[a].modeller.XGBoost.agac)
+  const LGBM_AGAC = AYLAR5.map((a) => modelKiyasi.denemeler[a].modeller.LightGBM.agac)
+  // Hocanın önerdiği iki model (content/hoca_onerileri.json): aynı ileriye kayan düzen, aynı test satırları, ayrı koşu.
+  const CB = hocaOneri.CatBoost, GWN = hocaOneri['Graph WaveNet'], SEHIR = hocaOneri['LightGBM + şehir sapması']
+  const ekModeller = [
+    ['CatBoost', CB.mae, CB.egitim_sn, `${Math.round(CB.egitim_sn)} sn`, CB.wape_pct],
+    ['Graph WaveNet', GWN.mae, GWN.egitim_sn, `${f1(GWN.egitim_sn / 60)} dk, GPU`, GWN.wape_pct],
+  ]
   return (
     <article>
-      <div className="text-sm font-semibold tracking-[0.2em] text-taxi-ink">PANEL 4 · SORU 2</div>
+      <div className="text-sm font-semibold tracking-[0.2em] text-taxi-ink">SORU 2</div>
       <h2 className="mt-2 mb-[clamp(0.5rem,1.6vh,0.9rem)] text-[clamp(1.6rem,4.6vh,2.25rem)] font-extrabold leading-tight">Hangi karar ağacı modeli?</h2>
       <OlcumNotu />
       <div className="mt-[clamp(0.6rem,2vh,1rem)] grid gap-4 lg:grid-cols-[1.4fr_1fr]">
         <div className="rounded-2xl border border-night-700 bg-night-850 p-[clamp(0.8rem,2.4vh,1.25rem)]">
-          <div className="mb-2 flex flex-wrap gap-x-5 text-sm text-ink-muted">
-            <span className="flex items-center gap-1.5"><i className="h-3 w-3 rounded bg-ok" />hata (araç, 0–14)</span>
-            <span className="flex items-center gap-1.5"><i className="h-3 w-3 rounded bg-taxi" />eğitim süresi (sn)</span>
+          {/* Her satır: model adı | hata çubuğu | hata | eğitim süresi (deneme başına ortalama) */}
+          <div className="mb-1 grid grid-cols-[13.5rem_1fr_3rem_4.5rem_6.5rem] gap-x-3 text-xs font-semibold text-ink-faint">
+            <span>model</span><span className="flex items-center gap-1.5 whitespace-nowrap"><i className="h-2.5 w-2.5 rounded bg-ok" />hata (araç, 0–14)</span><span /><span className="text-right">doğruluk</span><span className="text-right">eğitim süresi</span>
           </div>
-          <div className="grid gap-[clamp(0.5rem,1.8vh,1rem)]">
-            {agac.map(([ad, mae, sn]) => (
-              <div key={ad} className="grid grid-cols-[8.5rem_1fr_5.5rem] items-center gap-x-3 gap-y-1">
-                <div className="row-span-2 text-[clamp(0.95rem,2.4vh,1.1rem)] font-semibold leading-tight">{ad}</div>
-                <div className="h-[clamp(0.6rem,1.6vh,0.85rem)] rounded bg-night-800"><div className="h-full rounded bg-ok" style={{ width: `${(mae / 14) * 100}%` }} /></div>
-                <span className="text-sm num"><strong>{f2(mae)}</strong> araç</span>
-                <div className="h-[clamp(0.6rem,1.6vh,0.85rem)] rounded bg-night-800"><div className="h-full rounded bg-taxi" style={{ width: `${(sn / maxSn) * 100}%` }} /></div>
-                <span className="text-sm text-ink-muted num">{f1(sn)} sn</span>
+          <div className="grid gap-[clamp(0.35rem,1.3vh,0.7rem)]">
+            {[...agac.map(([ad, mae, sn, , mk]) => [ad, mae, `${f1(sn)} sn`, mk.wape_pct]), 'ayrac', ...ekModeller.map(([ad, mae, , sure, w]) => [ad, mae, sure, w])].map((r) => r === 'ayrac' ? (
+              <div key="ayrac" className="border-t border-night-600" />
+            ) : (
+              <div key={r[0]} className="grid grid-cols-[13.5rem_1fr_3rem_4.5rem_6.5rem] items-center gap-x-3">
+                <div className="whitespace-nowrap text-[clamp(0.95rem,2.4vh,1.1rem)] font-semibold leading-tight"><ModelAdi ad={r[0]} /></div>
+                <div className="h-[clamp(0.6rem,1.6vh,0.85rem)] rounded bg-night-800"><div className="h-full rounded bg-ok" style={{ width: `${(r[1] / 14) * 100}%` }} /></div>
+                <span className="text-right text-sm num"><strong>{f2(r[1])}</strong></span>
+                <span className="text-right text-sm num"><strong>%{f1(100 - r[3])}</strong></span>
+                <span className="whitespace-nowrap text-right text-sm text-ink-muted num">{r[2]}</span>
               </div>
             ))}
           </div>
-          <p className="mt-3 text-sm text-ink-muted">Rastgele orman bellek yüzünden verinin %20'siyle eğitildi. Süreler <strong>eğitim</strong> süresi: model ayda bir eğitiliyor, 20 saniye sorun değil; seçimi doğruluğa göre yapıyoruz.</p>
+          <p className="mt-3 text-sm text-ink-muted">
+            <Atif kart={<AgacAyarKarti xgb={XGB_AGAC} lgbm={LGBM_AGAC} />} genislik={860} simge="ⓘ">Eğitim ayarları: ağaç sayısı, derinlik, erken durdurma</Atif>
+          </p>
         </div>
         <div className="grid content-start gap-3">
-          <Kart baslik="Hata: üçü aynı" ton="text-ok">
-            Orman, XGBoost ve LightGBM arasında <strong>{f2(fark)} araç</strong> fark var; ölçüm gürültüsü ±0,2–0,3. Tek ağaç belirgin geride.
-          </Kart>
-          <Kart baslik="Veri az: orman, veri çok: boosting" ton="text-signal">
-            Yalnız Haziran'la eğitilen Temmuz denemesinde orman {f1(ayMae('2024-07', 'Rastgele orman (%20 örnek)'))}, boosting {f1(ayMae('2024-07', 'XGBoost'))} araç.
-            2+ ayla eğitilen Ağustos–Kasım'da boosting önde: XGBoost {f2(sonDort('XGBoost'))}, LightGBM {f2(sonDort('LightGBM'))}, orman {f2(sonDort('Rastgele orman (%20 örnek)'))}.
+          <Kart baslik="Hata: ikisi aynı" ton="text-ok">
+            XGBoost ve LightGBM arasında <strong>{f2(fark)} araç</strong> fark var; ölçüm gürültüsü ±0,2–0,3. Tek ağaç belirgin geride.
           </Kart>
           <Kart baslik="Literatür" ton="text-signal">
             XGBoost en sık "en iyi" çıkan ağaç modeli. <Atif kart={<BuyukSirketKarti />} genislik={860} simge="ⓘ">Google ve Uber neden kullanmıyor?</Atif>
@@ -587,7 +651,7 @@ function Soru3() {
   const hiz = (r) => Math.round(r.egitim_sn / tek['XGBoost (tek makine)'].egitim_sn)
   return (
     <article>
-      <div className="text-sm font-semibold tracking-[0.2em] text-taxi-ink">PANEL 4 · SORU 3</div>
+      <div className="text-sm font-semibold tracking-[0.2em] text-taxi-ink">SORU 3</div>
       <h2 className="mt-2 mb-[clamp(0.5rem,1.6vh,0.9rem)] text-[clamp(1.6rem,4.6vh,2.25rem)] font-extrabold leading-tight">Büyük veriye ölçeklenir mi? Spark</h2>
       <OlcumNotu>
         Hepsi aynı koşulda: Haziran–Ekim ile eğit, Kasım'ı test et; aynı 8 girdi, aynı eğitim örneği (%{Math.round(tek.ornek_orani * 100)}, {(sparkKiyasi.train_rows / 1e6).toFixed(1).replace('.', ',')} M satır), test {(sparkKiyasi.test_rows / 1e6).toFixed(2).replace('.', ',')} M satır. Aynı bilgisayar (Spark yerel modda).
@@ -635,7 +699,7 @@ function Sonuclar() {
   const basit = m['Basit: hücrenin olağan ortalaması'].hacim, model = m.LightGBM.hacim
   return (
     <article>
-      <div className="text-sm font-semibold tracking-[0.2em] text-taxi-ink">PANEL 4 · SONUÇLAR</div>
+      <div className="text-sm font-semibold tracking-[0.2em] text-taxi-ink">SONUÇLAR</div>
       <h2 className="mt-2 mb-[clamp(0.5rem,1.6vh,0.9rem)] text-[clamp(1.6rem,4.6vh,2.25rem)] font-extrabold leading-tight">
         Model her ayda basit tahminden <span className="text-ok">daha az yanılıyor</span>
       </h2>
@@ -706,14 +770,13 @@ function HataOlculeri() {
   const OLCULER = [
     ['MAE', true, 'MAE = (1/n) · Σ |gerçek − tahmin|', `Model ±${f1(o.mae)} araç · basit ±${f1(b.mae)} araç`, 'Araç cinsinden. "12" demek ortalama 12 araç yanılıyor.'],
     ['WAPE', true, 'WAPE = Σ |gerçek − tahmin| / Σ gerçek', `Model %${f1(o.wape_pct)} · basit %${f1(b.wape_pct)}`, 'Aynı hatanın yüzdesi. Her ay ve her trafik seviyesini kıyaslamak için.'],
-    ['R²', false, 'R² = 1 − Σ (gerçek − tahmin)² / Σ (gerçek − ortalama)²', `Model ${f2(r2('LightGBM'))} · basit ${f2(r2('Basit: hücrenin olağan ortalaması'))}`, 'Basit tahmin bile 0,94: fark küçük görünür, model iyiliğini göstermez.'],
-    ['MAPE', false, 'MAPE = (1/n) · Σ |gerçek − tahmin| / gerçek', 'Hesaplanmıyor', 'Satırların %12,5’inde saatte 10 araçtan az geçiyor: küçük gerçek değere bölünce yüzde patlıyor.'],
+    ['R²', false, 'R² = 1 − Σ (gerçek − tahmin)² / Σ (gerçek − ortalama)²', `Model ${f2(r2('LightGBM'))} · basit ${f2(r2('Basit: hücrenin olağan ortalaması'))}`, 'Basit tahmin bile 0,94: fark küçük, model başarısını tam olarak anlatmıyor.'],
   ]
   return (
     <article>
-      <div className="text-sm font-semibold tracking-[0.2em] text-taxi-ink">PANEL 4 · HATAYI NASIL ÖLÇÜYORUZ</div>
+      <div className="text-sm font-semibold tracking-[0.2em] text-taxi-ink">HATAYI NASIL ÖLÇÜYORUZ</div>
       <h2 className="mt-2 mb-[clamp(0.6rem,2vh,1.25rem)] text-[clamp(1.6rem,4.6vh,2.25rem)] font-extrabold leading-tight">Hata ölçüleri: hangisini, neden seçtik?</h2>
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid gap-4 md:grid-cols-3">
         {OLCULER.map(([ad, kullan, formul, deger, neden]) => (
           <div key={ad} className={`rounded-2xl border bg-night-850 p-[clamp(0.8rem,2.2vh,1.25rem)] ${kullan ? 'border-ok/60' : 'border-night-700'}`}>
             <div className="flex items-center justify-between">
@@ -731,7 +794,7 @@ function HataOlculeri() {
   )
 }
 
-export const SAYFALAR = [Amac, NedenBuYontem, Bolme, GirdiKatkisi, NeyleEgitmiyoruz, Sonuclar, HataOlculeri, ModeliCalistir, Soru1, Soru2, Soru3]
+export const SAYFALAR = [Amac, NedenBuYontem, Bolme, GirdiKatkisi, NeyleEgitmiyoruz, ModeliCalistir, HataOlculeri, Sonuclar, Soru1, Soru2]
 
 export default function Ogrenci4({ slide = 0 }) {
   const Sayfa = SAYFALAR[slide] ?? SAYFALAR[0]

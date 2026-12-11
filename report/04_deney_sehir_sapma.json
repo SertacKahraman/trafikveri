@@ -1,0 +1,57 @@
+{
+ "2024-07": {
+  "satir": 1736258,
+  "LightGBM 8 girdi": {
+   "mae": 14.288,
+   "wape": 12.97
+  },
+  "LightGBM + şehir sapması": {
+   "mae": 11.707,
+   "wape": 10.63
+  }
+ },
+ "2024-08": {
+  "satir": 1679042,
+  "LightGBM 8 girdi": {
+   "mae": 10.588,
+   "wape": 10.09
+  },
+  "LightGBM + şehir sapması": {
+   "mae": 10.263,
+   "wape": 9.78
+  }
+ },
+ "2024-09": {
+  "satir": 1677944,
+  "LightGBM 8 girdi": {
+   "mae": 11.051,
+   "wape": 9.99
+  },
+  "LightGBM + şehir sapması": {
+   "mae": 11.22,
+   "wape": 10.15
+  }
+ },
+ "2024-10": {
+  "satir": 1722597,
+  "LightGBM 8 girdi": {
+   "mae": 11.591,
+   "wape": 10.09
+  },
+  "LightGBM + şehir sapması": {
+   "mae": 11.704,
+   "wape": 10.19
+  }
+ },
+ "2024-11": {
+  "satir": 1651749,
+  "LightGBM 8 girdi": {
+   "mae": 12.848,
+   "wape": 12.47
+  },
+  "LightGBM + şehir sapması": {
+   "mae": 11.559,
+   "wape": 11.22
+  }
+ }
+}

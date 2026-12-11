@@ -1,0 +1,35 @@
+# Sunum sitesini (web/) başka bilgisayarda çalıştırmak için gereksinimler
+# Ayrıntı ve adımlar: ../README_AI_WEBMODEL.md
+
+[Zorunlu]
+Node.js            >= 20.19  veya  >= 22.12   (vite 8 koşulu; geliştirmede Node 24 kullanıldı)
+npm                Node ile gelir (11.x ile denendi)
+Tarayıcı           güncel Chrome / Edge / Firefox (ES modülleri, fetch, Uint16Array)
+Ekran              1600x900 ve üstü önerilir (küçük ekranda bazı slaytlar taşabilir)
+Disk               kaynak ~25 MB, node_modules ~150 MB, derlenmiş dist ~22 MB
+İnternet           YALNIZCA `npm ci` sırasında; sonrasında site tamamen çevrimdışı çalışır
+
+[Kurulum ve çalıştırma]
+cd web
+npm ci
+npm run build
+npm run preview        # http://localhost:4173/#ogrenci-4/5
+
+[Çalıştırmak için GEREKMEYENLER]
+Python, LightGBM, PyTorch, GPU, veritabanı, internet bağlantısı, bulut hizmeti
+
+[Python yalnızca şu durumda lazım]
+Derlenmiş `dist` klasörünü npm kurmadan açmak için:  cd dist && python -m http.server 8000
+(Python 3.x yeterli, ek paket gerekmez)
+
+[Model dosyaları - web/public/data/model/ (git'te takipli olmalı)]
+agaclar.json     586.738 bayt     LightGBM ağaçları (89 ağaç)
+hucreler.json     97.639 bayt     hücre listesi + takvim
+y.bin          7.699.776 bayt     gerçek değerler
+profil.bin       452.928 bayt     olağan ortalama
+gwn.bin        7.699.776 bayt     Graph WaveNet tahminleri (Ekim)
+
+[Yeniden eğitim için (sunumda gerekmez)]
+Python 3.13, lightgbm, xgboost, catboost, scikit-learn, pandas, pyarrow, numpy
+Graph WaveNet için ayrıca: NVIDIA GPU + torch (CUDA)
+data/processed/model_panel.parquet (git'te yok; önceki adımlarla üretilir)

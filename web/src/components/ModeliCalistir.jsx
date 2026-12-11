@@ -20,6 +20,8 @@ const sayi = (v, b = 0) => (Number.isFinite(v) ? v.toFixed(b).replace('.', ',') 
 const saatYaz = (s) => `${String(s).padStart(2, '0')}:00`
 const AYLAR = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık']
 const gunAdi = (g, yil, ay) => GUNLER[new Date(yil, ay, g).getDay()]
+// g, test ayının g. günü; 31'i aşarsa sonraki aya taşar (32 Ekim = 1 Kasım). Gün numarasıyla birlikte doğru ay adı döner.
+const tarihAd = (g, yil, ay) => { const d = new Date(yil, ay, g); return `${d.getDate()} ${AYLAR[d.getMonth()]}` }
 // Test ayı site_modeli.py'den gelir (agaclar.json "test"/"egitim"); sayfa hangi ay olursa ona uyar.
 function ayBilgisi(m) {
   if (!m) return { yil: 2024, ay: 9, ad: 'Ekim', gunSay: 31, egitim: 'Haziran–Eylül' }
@@ -145,6 +147,14 @@ export default function ModeliCalistir() {
   const yollar = useYollar()
   const [m, setM] = useState(null)
   const [hata, setHata] = useState(null)
+  // Model modu: 'lgbm' tarayıcıda canlı hesaplanır; 'gwn' (Graph WaveNet) önceden hesaplanmış Ekim tahminlerini gösterir (gwn.bin)
+  const [mod, setMod] = useState('lgbm')
+  const [gwn, setGwn] = useState(null) // Uint16Array (araç x10) | false (yüklenemedi)
+  useEffect(() => {
+    if (mod !== 'gwn' || gwn !== null) return
+    fetch(`${BASE}data/model/gwn.bin`).then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(r.status)))
+      .then((b) => setGwn(new Uint16Array(b))).catch(() => setGwn(false))
+  }, [mod, gwn])
   useEffect(() => { modelYukle().then(setM).catch((e) => setHata(String(e))) }, [])
 
   const [secili, setSecili] = useState(null)
@@ -269,8 +279,14 @@ export default function ModeliCalistir() {
     const birikim = []
     let t = 0
     for (const v of katki) { t += v; birikim.push(t) }
-    return { x, birikim, tahmin: Math.max(0, Math.expm1(t)), gercek: deger(secili, k), olagan: x[7] }
-  }, [m, secili, k, modelIdx, deger])
+    const gv = gwn ? gwn[c * m.saat_sayisi + k] : null
+    return { x, birikim, tahmin: Math.max(0, Math.expm1(t)), gwn: gv == null || gv === YOK ? null : gv / 10, gercek: deger(secili, k), olagan: x[7] }
+  }, [m, secili, k, modelIdx, deger, gwn])
+  const GW = mod === 'gwn'
+  // sonuç kutusu: GWN modunda 4 sütun sığsın diye etiket düz yazı, sayı bir boy küçük
+  const etk = GW ? 'text-xs font-bold' : 'text-xs font-bold uppercase tracking-[0.12em]'
+  const say = GW ? 'text-2xl font-extrabold num' : 'text-3xl font-extrabold num'
+  const tahminG = hesap ? (GW ? hesap.gwn : hesap.tahmin) : null // sayfada gösterilen tahmin
 
   // ---- oynatma
   useEffect(() => {
@@ -283,15 +299,17 @@ export default function ModeliCalistir() {
   useEffect(() => { // model adımında ağaç sayacı
     if (!m) return
     const id = adim >= 0 ? ADIMLAR[adim].id : null
-    if (id !== 'model') { setAgacSay(id === 'sonuc' ? m.agaclar.length : 0); return }
+    if (id !== 'model' || mod === 'gwn') { setAgacSay(id === 'sonuc' ? m.agaclar.length : 0); return }
     const N = m.agaclar.length, t0 = performance.now(), sure = SURE.model - 500
     let r
     const ad = (t) => { const p = Math.min(1, (t - t0) / sure); setAgacSay(Math.round(N * (1 - Math.pow(1 - p, 2)))); if (p < 1) r = requestAnimationFrame(ad) }
     r = requestAnimationFrame(ad)
     return () => cancelAnimationFrame(r)
-  }, [adim, m])
-  const baslat = () => { if (!hesap) return; setAdim(0); setOynuyor(true) }
-  useEffect(() => { setAdim(-1); setOynuyor(false) }, [gun, saat])
+  }, [adim, m, mod])
+  const baslat = () => { if (!hesap || (GW && hesap.gwn == null)) return; setAdim(0); setOynuyor(true) }
+  useEffect(() => { setAdim(-1); setOynuyor(false) }, [gun, saat, mod])
+  // Graph WaveNet yalnız test ayını (Ekim) içerir; sonraki aydaki bir gün seçiliyse Ekim sonuna çek
+  useEffect(() => { if (GW && m) { const son = new Date(A.yil, A.ay + 1, 0).getDate(); if (gun > son) setGun(son) } }, [GW, m, gun])
 
   // ---- boyama
   const aktif = adim >= 0 ? ADIMLAR[adim] : null
@@ -336,7 +354,7 @@ export default function ModeliCalistir() {
         ust = v === undefined ? '—' : v == null ? 'yok' : String(v)
         alt = v === undefined ? 'model dışı' : v == null ? 'ölçüm' : 'araç'
       } else if (orta && aktif?.id === 'takvim') { ust = sayi(hesap?.olagan); alt = 'olağan ort.' }
-      else if (orta && (aktif?.id === 'model' || aktif?.id === 'sonuc')) { ust = aktif.id === 'sonuc' ? sayi(hesap?.tahmin) : '?'; alt = aktif.id === 'sonuc' ? 'tahmin' : 'hesaplanıyor' }
+      else if (orta && (aktif?.id === 'model' || aktif?.id === 'sonuc')) { ust = aktif.id === 'sonuc' ? sayi(tahminG) : '?'; alt = aktif.id === 'sonuc' ? 'tahmin' : 'hesaplanıyor' }
       else if (orta && adim < 0) { ust = '?'; alt = saatYaz(saat) }
       return (
         <g key={gh} style={{ pointerEvents: 'none' }}>
@@ -370,18 +388,18 @@ export default function ModeliCalistir() {
     return [ad, v == null ? `ölçüm yok → olağan (${sayi(hesap?.x?.[ofs === 1 ? 4 : ofs === 24 ? 5 : 6])})` : `${v} araç`]
   }
   const ara = hesap && agacSay > 0 ? Math.max(0, Math.expm1(hesap.birikim[Math.min(agacSay, hesap.birikim.length) - 1])) : null
-  const hataAraci = hesap && hesap.gercek != null ? Math.abs(hesap.tahmin - hesap.gercek) : null
+  const hataAraci = hesap && hesap.gercek != null && tahminG != null ? Math.abs(tahminG - hesap.gercek) : null
 
   const secim = 'w-full min-w-0 rounded-lg border border-night-600 bg-night-800 px-2 py-1.5 text-[clamp(0.9rem,2.2vh,1rem)] font-normal normal-case tracking-normal text-ink'
   const dugme = 'rounded-lg border border-night-600 bg-night-800 px-2.5 py-1 text-sm font-semibold text-ink hover:bg-night-700 disabled:opacity-40'
 
   return (
     <article>
-      <div className="text-sm font-semibold tracking-[0.2em] text-taxi-ink">PANEL 4 · CANLI DENEME</div>
+      <div className="text-sm font-semibold tracking-[0.2em] text-taxi-ink">CANLI DENEME</div>
       <h2 className="mt-1 mb-1 text-[clamp(1.5rem,4.2vh,2.1rem)] font-extrabold leading-tight">Modeli çalıştır</h2>
       <p className="mb-[clamp(0.4rem,1.2vh,0.7rem)] text-[clamp(0.9rem,2.2vh,1.05rem)] text-ink-muted">
         Model <strong className="text-ink">{A.egitim}</strong> ile eğitildi, <strong className="text-ink">{A.ad}'i hiç görmedi</strong>.
-        Haritadan bir hücre seç, {A.ad}'den bir saat seç: model o saati tarayıcıda, şimdi tahmin ediyor.
+        Haritadan bir hücre seç, {A.ad}'den bir saat seç: {GW ? <>Graph WaveNet'in o saat için tahmini gösterilir (tahminler bilgisayarda önceden hesaplandı, aynı eğitim aylarıyla).</> : 'model o saati tarayıcıda, şimdi tahmin ediyor.'}
       </p>
 
       <div className="grid gap-3 lg:grid-cols-[1fr_19rem]">
@@ -407,7 +425,7 @@ export default function ModeliCalistir() {
               <div className="rounded-xl bg-night-950/85 px-3 py-2 shadow-lg backdrop-blur">
                 <div className="text-xs font-bold uppercase tracking-[0.15em] text-taxi-ink">{adim + 1}/{ADIMLAR.length} · {aktif.baslik}</div>
                 {aktif.ofs && <div className="text-lg font-extrabold num">{zaman(aktif.ofs)}</div>}
-                <div className="text-sm text-ink-muted">{aktif.acik}</div>
+                <div className="text-sm text-ink-muted">{GW && aktif.id === 'model' ? 'Graph WaveNet: bütün şehrin son 24 saati, komşuluk grafıyla birlikte ağdan geçiyor.' : aktif.acik}</div>
               </div>
             ) : (
               <div className="rounded-xl bg-night-950/80 px-3 py-1.5 text-sm text-ink-muted backdrop-blur">
@@ -439,9 +457,15 @@ export default function ModeliCalistir() {
         {/* ---------------- kontrol ve adımlar */}
         <div className="flex flex-col gap-2.5">
           <div className="grid grid-cols-[1fr_5.5rem] gap-2 rounded-2xl border border-night-700 bg-night-850 p-3">
+            <div className="col-span-2 grid grid-cols-2 gap-1 rounded-lg bg-night-800 p-1" role="tablist" aria-label="Model">
+              {[['lgbm', 'LightGBM'], ['gwn', 'Graph WaveNet']].map(([id, ad]) => (
+                <button key={id} type="button" role="tab" aria-selected={mod === id} onClick={() => setMod(id)}
+                  className={`rounded-md px-2 py-1 text-sm font-bold ${mod === id ? 'bg-taxi text-on-taxi' : 'text-ink-muted hover:text-ink'}`}>{ad}</button>
+              ))}
+            </div>
             <label className="grid gap-1 text-xs font-semibold uppercase tracking-[0.12em] text-ink-faint">Gün
               <select className={secim} value={gun} onChange={(e) => setGun(Number(e.target.value))}>
-                {Array.from({ length: A.gunSay }, (_, i) => i + 1).map((g) => <option key={g} value={g}>{g} {A.ad} {gunAdi(g, A.yil, A.ay)}</option>)}
+                {Array.from({ length: GW ? new Date(A.yil, A.ay + 1, 0).getDate() : A.gunSay }, (_, i) => i + 1).map((g) => <option key={g} value={g}>{tarihAd(g, A.yil, A.ay)} {gunAdi(g, A.yil, A.ay)}</option>)}
               </select>
             </label>
             <label className="grid gap-1 text-xs font-semibold uppercase tracking-[0.12em] text-ink-faint">Saat
@@ -449,9 +473,9 @@ export default function ModeliCalistir() {
                 {Array.from({ length: 24 }, (_, s) => <option key={s} value={s}>{saatYaz(s)}</option>)}
               </select>
             </label>
-            <button type="button" onClick={baslat} disabled={!hesap || oynuyor}
+            <button type="button" onClick={baslat} disabled={!hesap || oynuyor || (GW && !gwn)}
               className="col-span-2 rounded-lg bg-taxi px-4 py-2 text-base font-bold text-on-taxi disabled:opacity-50">
-              {!m ? (hata ? 'Model yüklenemedi' : 'Model yükleniyor…') : !secili ? 'Önce haritadan hücre seç' : oynuyor ? 'Tahmin ediliyor…' : '▶ Bu hücreyi tahmin et'}
+              {!m ? (hata ? 'Model yüklenemedi' : 'Model yükleniyor…') : GW && gwn === false ? 'Graph WaveNet tahminleri yüklenemedi' : GW && gwn === null ? 'Graph WaveNet yükleniyor…' : !secili ? 'Önce haritadan hücre seç' : oynuyor ? 'Tahmin ediliyor…' : '▶ Bu hücreyi tahmin et'}
             </button>
             {!secili && m && (
               <button type="button" className="col-span-2 text-sm text-taxi-ink underline decoration-dotted underline-offset-4" onClick={() => sec('sxk9n2')}>
@@ -482,8 +506,8 @@ export default function ModeliCalistir() {
 
           {/* adım ayrıntısı */}
           <div className="min-h-[8.5rem] rounded-2xl border border-night-700 bg-night-850 p-3 text-sm">
-            {!hesap && <p className="text-ink-muted">Seçilen hücre ortada, 8 komşusu çevresinde gösterilir. <strong className="text-ink">Model yalnız ortadaki hücrenin kendi geçmişine bakar</strong>; komşular çevreyi görmek için.</p>}
-            {hesap && adim < 0 && <p className="text-ink-muted"><strong className="text-ink">{gun} {A.ad} {gunAdi(gun, A.yil, A.ay)} {saatYaz(saat)}</strong>: bu saatte <strong className="text-ink num">{secili}</strong> hücresinden kaç araç geçecek? ▶ ile başla.</p>}
+            {!hesap && <p className="text-ink-muted">Seçilen hücre ortada, 8 komşusu çevresinde gösterilir. {GW ? <strong className="text-ink">Graph WaveNet bütün şehre ve komşu bağlantılarına bakar</strong> : <strong className="text-ink">Model yalnız ortadaki hücrenin kendi geçmişine bakar</strong>}{GW ? '.' : '; komşular çevreyi görmek için.'}</p>}
+            {hesap && adim < 0 && <p className="text-ink-muted"><strong className="text-ink">{tarihAd(gun, A.yil, A.ay)} {gunAdi(gun, A.yil, A.ay)} {saatYaz(saat)}</strong>: bu saatte <strong className="text-ink num">{secili}</strong> hücresinden kaç araç geçecek? ▶ ile başla.</p>}
             {hesap && aktif?.ofs && (
               <div className="space-y-1.5">
                 <div className="text-ink-muted">Ortadaki hücre, {zaman(aktif.ofs)}:</div>
@@ -498,7 +522,14 @@ export default function ModeliCalistir() {
                 ))}
               </tbody></table>
             )}
-            {hesap && aktif?.id === 'model' && (
+            {hesap && aktif?.id === 'model' && GW && (
+              <div className="space-y-1.5 text-ink-muted">
+                <div><strong className="text-ink">Graph WaveNet</strong> aynı 8 bilgiyle yetinmez: <strong className="text-ink">{m.hucreler.length.toLocaleString('tr-TR')} hücrenin son 24 saatine</strong> birden bakar.</div>
+                <div>4 zaman bloğu her hücrenin son saatlerindeki kalıbı çıkarır; graf katmanı bunu komşu hücrelerle (hücre başına ≈5,6 komşu) ve öğrenilmiş bağlantılarla harmanlar.</div>
+                <div className="text-xs text-ink-faint">Bu ağ tarayıcıda çalıştırılmıyor: Ekim tahminleri aynı eğitim ayları (Haz–Eyl) ile önceden hesaplandı, Ekim'i görmedi.</div>
+              </div>
+            )}
+            {hesap && aktif?.id === 'model' && !GW && (
               <div className="space-y-2">
                 <div className="flex items-baseline justify-between text-ink-muted"><span>ağaç</span><span className="num"><strong className="text-ink">{agacSay}</strong> / {m.agaclar.length}</span></div>
                 <div className="h-2 overflow-hidden rounded bg-night-800"><div className="h-2 rounded bg-taxi" style={{ width: `${(agacSay / m.agaclar.length) * 100}%` }} /></div>
@@ -508,18 +539,19 @@ export default function ModeliCalistir() {
             )}
             {hesap && aktif?.id === 'sonuc' && (
               <div className="space-y-1.5">
-                <div className="grid grid-cols-3 gap-2">
-                  <div><div className="text-xs font-bold uppercase tracking-[0.12em] text-ok">Model</div><div className="text-3xl font-extrabold num">{sayi(hesap.tahmin)}</div></div>
-                  <div><div className="text-xs font-bold uppercase tracking-[0.12em] text-taxi-ink" title="Olağan ortalama">O.O.</div><div className="text-3xl font-extrabold num">{sayi(hesap.olagan)}</div></div>
-                  <div><div className="text-xs font-bold uppercase tracking-[0.12em] text-ink-muted">Gerçek</div><div className="text-3xl font-extrabold num">{hesap.gercek == null ? '–' : hesap.gercek}</div></div>
+                <div className={`grid gap-2 ${GW ? 'grid-cols-4' : 'grid-cols-3'}`}>
+                  <div><div className={`${etk} text-ok`} title={GW ? 'Graph WaveNet' : undefined}>{GW ? 'WaveNet' : 'Model'}</div><div className={say}>{sayi(tahminG)}</div></div>
+                  {GW && <div><div className={`${etk} text-ink-muted`}>LightGBM</div><div className={say}>{sayi(hesap.tahmin)}</div></div>}
+                  <div><div className={`${etk} text-taxi-ink`} title="Olağan ortalama">O.O.</div><div className={say}>{sayi(hesap.olagan)}</div></div>
+                  <div><div className={`${etk} text-ink-muted`}>Gerçek</div><div className={say}>{hesap.gercek == null ? '–' : hesap.gercek}</div></div>
                 </div>
                 {hataAraci != null ? (
-                  <div className="text-ink-muted">Fark <strong className="text-ink num">{sayi(hataAraci)} araç</strong>{hesap.gercek > 0 && <> (gerçeğin %<span className="num">{Math.round(hataAraci / hesap.gercek * 100)}</span>'i)</>} · model {hesap.tahmin > hesap.gercek ? 'fazla' : 'az'} söyledi.</div>
+                  <div className="text-ink-muted">Fark <strong className="text-ink num">{sayi(hataAraci)} araç</strong>{hesap.gercek > 0 && <> (gerçeğin %<span className="num">{Math.round(hataAraci / hesap.gercek * 100)}</span>'i)</>} · model {tahminG > hesap.gercek ? 'fazla' : 'az'} söyledi.</div>
                 ) : <div className="text-ink-faint">Bu saatte ölçüm yok: İBB bu saati eksik ya da yarım yayınlamış, gerçek değer bilinmiyor.</div>}
               </div>
             )}
           </div>
-          {m && <div className="text-xs text-ink-faint">LightGBM · {m.agaclar.length} ağaç · 8 girdi · ön sürüm</div>}
+          {m && <div className="text-xs text-ink-faint">{GW ? 'Graph WaveNet · 97.805 parametre · 24 saatlik pencere · önceden hesaplanmış' : `LightGBM · ${m.agaclar.length} ağaç · 8 girdi`}</div>}
         </div>
       </div>
     </article>

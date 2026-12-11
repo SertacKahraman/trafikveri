@@ -1,0 +1,127 @@
+{
+ "2024-07": {
+  "satir": 1736258,
+  "LightGBM": {
+   "mae": 14.288,
+   "wape": 12.97,
+   "sn": 2.4,
+   "agac": 97
+  },
+  "Olağan ortalama": {
+   "mae": 17.544,
+   "wape": 15.93
+  },
+  "CatBoost": {
+   "mae": 13.652,
+   "wape": 12.39,
+   "sn": 14.5,
+   "agac": 366
+  },
+  "CatBoost kategorik": {
+   "mae": 13.501,
+   "wape": 12.26,
+   "sn": 111.6,
+   "agac": 451
+  }
+ },
+ "2024-08": {
+  "satir": 1679042,
+  "LightGBM": {
+   "mae": 10.588,
+   "wape": 10.09,
+   "sn": 10.0,
+   "agac": 316
+  },
+  "Olağan ortalama": {
+   "mae": 15.609,
+   "wape": 14.88
+  },
+  "CatBoost": {
+   "mae": 10.931,
+   "wape": 10.42,
+   "sn": 78.1,
+   "agac": 793
+  },
+  "CatBoost kategorik": {
+   "mae": 11.076,
+   "wape": 10.56,
+   "sn": 402.2,
+   "agac": 800
+  }
+ },
+ "2024-09": {
+  "satir": 1677944,
+  "LightGBM": {
+   "mae": 11.051,
+   "wape": 9.99,
+   "sn": 12.9,
+   "agac": 94
+  },
+  "Olağan ortalama": {
+   "mae": 15.317,
+   "wape": 13.85
+  },
+  "CatBoost": {
+   "mae": 11.834,
+   "wape": 10.7,
+   "sn": 33.6,
+   "agac": 125
+  },
+  "CatBoost kategorik": {
+   "mae": 11.822,
+   "wape": 10.69,
+   "sn": 158.1,
+   "agac": 123
+  }
+ },
+ "2024-10": {
+  "satir": 1722597,
+  "LightGBM": {
+   "mae": 11.591,
+   "wape": 10.09,
+   "sn": 28.8,
+   "agac": 192
+  },
+  "Olağan ortalama": {
+   "mae": 17.86,
+   "wape": 15.54
+  },
+  "CatBoost": {
+   "mae": 11.786,
+   "wape": 10.26,
+   "sn": 132.7,
+   "agac": 467
+  },
+  "CatBoost kategorik": {
+   "mae": 11.803,
+   "wape": 10.27,
+   "sn": 462.9,
+   "agac": 509
+  }
+ },
+ "2024-11": {
+  "satir": 1651749,
+  "LightGBM": {
+   "mae": 12.848,
+   "wape": 12.47,
+   "sn": 31.7,
+   "agac": 168
+  },
+  "Olağan ortalama": {
+   "mae": 19.928,
+   "wape": 19.34
+  },
+  "CatBoost": {
+   "mae": 13.299,
+   "wape": 12.9,
+   "sn": 132.2,
+   "agac": 330
+  },
+  "CatBoost kategorik": {
+   "mae": 13.428,
+   "wape": 13.03,
+   "sn": 616.0,
+   "agac": 421
+  }
+ }
+}
