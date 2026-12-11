@@ -324,9 +324,9 @@ function MnarKaniti() {
                       x={x + 11}
                       y={204}
                       textAnchor="middle"
-                      className={`text-[11px] ${isSel ? 'fill-ink font-bold' : 'fill-ink-faint'}`}
+                      className={`text-[9px] ${isSel ? 'fill-ink font-bold' : 'fill-ink-faint'}`}
                     >
-                      {String(h.hour).padStart(2, '0')}
+                      {String(h.hour).padStart(2, '0')}:00
                     </text>
                   </g>
                 )
@@ -472,76 +472,7 @@ function TemizlemeHatti() {
       </div>
 
       <Not>
-        <strong>Neden silmedik, kırptık?</strong> Satır silmek o saatteki araç sayısını ve zaman sürekliliğini bozar; kırpma (<em>winsorization</em>) ile gürültü törpülendi, ham hızlar <code className="text-xs">RAW_*</code> sütunlarında korundu.
-      </Not>
-    </article>
-  )
-}
-
-/* ---------------- SLAYT 4: 3 SENARYOLU IMPUTATION BENCHMARK ---------------- */
-function ImputationKarari() {
-  const bm = d.step4.imputation_benchmarks
-
-  const scenarios = [
-    ['MCAR · %2 Rastgele Maskeleme', bm.mcar_random_2pct],
-    ['48 Saatlik Blok Kesinti (15–16 Eki)', bm.block_outage_48h],
-    ['Gece & Kırsal (MNAR, 00–05)', bm.mnar_night_rural],
-  ]
-
-  const maxAll = Math.max(...scenarios.map(([, s]) => s.veh_a_mae))
-
-  return (
-    <article>
-      <div className="text-xs font-bold tracking-[0.2em] text-taxi-ink">IMPUTATION TESTİ VE NİHAİ KARAR</div>
-      <div className="mt-1 flex flex-wrap items-baseline justify-between gap-3">
-        <h2 className="text-3xl font-extrabold">Neden Sentetik Satır Eklemedik?</h2>
-        <span className="text-sm font-semibold text-ink-muted">Araç Sayısı Tahmin Hatası (MAE · araç / hücre·saat)</span>
-      </div>
-
-      <div className="mt-5 rounded-2xl border border-night-700 bg-night-850 p-6">
-        <div className="mb-4 flex flex-wrap items-center gap-x-6 gap-y-1 text-xs text-ink-muted">
-          <span className="inline-flex items-center gap-2"><i className="h-3 w-3 rounded-sm bg-ink-faint/60" />Yöntem A · İlçe × Saat Ortalaması</span>
-          <span className="inline-flex items-center gap-2"><i className="h-3 w-3 rounded-sm bg-taxi" />Yöntem B · Hücre × Gün Tipi × Saat Medyanı</span>
-        </div>
-
-        <div className="divide-y divide-night-700">
-          {scenarios.map(([title, s]) => {
-            const aVal = s.veh_a_mae
-            const bVal = s.veh_b_mae
-            const imp = s.veh_mae_improvement_pct
-            return (
-              <div key={title} className="grid items-center gap-4 py-4 md:grid-cols-[260px_1fr_110px]">
-                <div>
-                  <div className="text-sm font-bold">{title}</div>
-                  <div className="text-xs text-ink-faint num">{fmt(s.test_rows)} test satırı</div>
-                </div>
-                <div className="space-y-2">
-                  <div className="flex items-center gap-3">
-                    <div className="h-3 flex-1 overflow-hidden rounded-full bg-night-800">
-                      <div className="h-full rounded-full bg-ink-faint/60" style={{ width: `${(aVal / maxAll) * 100}%` }} />
-                    </div>
-                    <span className="w-24 text-right text-xs text-ink-muted num">{fmt(aVal, 1)} araç</span>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <div className="h-3 flex-1 overflow-hidden rounded-full bg-night-800">
-                      <div className="h-full rounded-full bg-taxi" style={{ width: `${(bVal / maxAll) * 100}%` }} />
-                    </div>
-                    <span className="w-24 text-right text-xs font-bold text-taxi-ink num">{fmt(bVal, 1)} araç</span>
-                  </div>
-                </div>
-                <div className="text-right">
-                  <span className="inline-block rounded-lg bg-ok/15 px-2.5 py-1 text-xs font-extrabold text-ok num">
-                    -%{fmt(imp, 1)}
-                  </span>
-                </div>
-              </div>
-            )
-          })}
-        </div>
-      </div>
-
-      <Not>
-        Hücre medyanı (Yöntem B) araç yoğunluğu tahmininde <strong>%65–%85</strong> daha düşük hata verse de bu test yalnızca yöntem kıyaslamasıdır; MNAR (araç yokluğu) ve kaynak kesintisi nedeniyle temiz veriye <strong>0 sentetik satır</strong> eklendi.
+        <strong>Neden silmedik, kırptık?</strong> Satır silmek o saatteki araç sayısını ve zaman sürekliliğini bozar; kırpma (<em>winsorization</em>) ile gürültü törpülendi, ham hızlar <code className="text-xs">RAW_*</code> sütunlarında korundu ve temiz veriye <strong>0 sentetik satır</strong> eklendi.
       </Not>
     </article>
   )
@@ -552,7 +483,6 @@ export const SAYFALAR = [
   'Sistemik ve Gizli Kısmi Kesintiler',
   'Araç Geçmeyen Bölgelerin Satırı Yok (MNAR)',
   'Temizleme Hattı ve Kalite Katmanları',
-  '3 Senaryolu Imputation Testi ve Karar',
 ]
 
 export default function Ogrenci2({ slide = 0 }) {
@@ -562,7 +492,6 @@ export default function Ogrenci2({ slide = 0 }) {
       {slide === 1 && <KesintiAnalizi />}
       {slide === 2 && <MnarKaniti />}
       {slide === 3 && <TemizlemeHatti />}
-      {slide === 4 && <ImputationKarari />}
     </>
   )
 }
